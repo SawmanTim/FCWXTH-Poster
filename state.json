@@ -3014,7 +3014,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.db615da23b5d62a1910d5d377834a154a2f68091.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b5c2dbc77f705ded64798429639551fb0605d13.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cdd43913779e33ff413086594277564548fc5489.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.26e4b4c85bd1c96bf88f564fb99035d9863c3301.001.1",
@@ -3413,7 +3412,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.17e10cc0f4e85c4cd00848d13542597ecfdca52d.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1d7a692b08e948b239e88c8b9071ae0d80a5580e.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8d11d382b518945c8601775e999f327aa0176096.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.54d950ed04bb92f5d3c366d65666022eea723a9a.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.54d950ed04bb92f5d3c366d65666022eea723a9a.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6d13edf3f582642b381767569ee30d507f2db4fa.001.1"
  ],
  "wx": {
   "Paden": {
@@ -3999,7 +3999,7 @@
   "cold": 0,
   "card_hour": "2026-11-29T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1795975548.2675114,
+  "last_obs_at": 1795975613.9661129,
   "was_offline": false,
   "outage_starts": [
    1795804562.9187255
@@ -4011,16 +4011,16 @@
    "dewF": 58.2,
    "humidity": 99.0,
    "pressure_in": 29.8,
-   "wind_dir": "SSW",
-   "wind_mph": 3.0,
+   "wind_dir": "S",
+   "wind_mph": 2.0,
    "gust_mph": 4.0,
    "precip_rate": 0.0,
    "precip_accum": 0.71,
    "high_today": 58,
    "low_today": 48,
-   "obs_local": "2026-11-29 12:05:36",
+   "obs_local": "2026-11-29 12:06:48",
    "tz": "CST",
-   "saved": 1795975548
+   "saved": 1795975613
   }
  },
  "community_alerts": [

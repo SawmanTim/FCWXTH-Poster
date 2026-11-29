@@ -3523,7 +3523,8 @@
   "aka2026xnvqjt",
   "us6000ue3p",
   "ci41581136",
-  "ci41581512"
+  "ci41581512",
+  "ci41582168"
  ],
  "apod_fetch_ts": 1795926103.7158308,
  "swpc": [
@@ -3993,7 +3994,7 @@
   "cold": 0,
   "card_hour": "2026-11-28T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1795926819.4819605,
+  "last_obs_at": 1795926911.0981596,
   "was_offline": false,
   "outage_starts": [
    1795804562.9187255
@@ -4005,16 +4006,16 @@
    "dewF": 44.8,
    "humidity": 79.0,
    "pressure_in": 30.04,
-   "wind_dir": "SE",
-   "wind_mph": 1.0,
+   "wind_dir": "S",
+   "wind_mph": 2.0,
    "gust_mph": 4.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 71,
    "low_today": 29,
-   "obs_local": "2026-11-28 22:33:26",
+   "obs_local": "2026-11-28 22:34:56",
    "tz": "CST",
-   "saved": 1795926819
+   "saved": 1795926911
   }
  },
  "community_alerts": [

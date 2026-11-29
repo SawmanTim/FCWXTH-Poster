@@ -3532,7 +3532,7 @@
   "ci41581512",
   "ci41582168"
  ],
- "apod_fetch_ts": 1795993189.508654,
+ "apod_fetch_ts": 1795996235.1866405,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4000,7 +4000,7 @@
   "cold": 0,
   "card_hour": "2026-11-29T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1795996170.0394838,
+  "last_obs_at": 1795996234.48326,
   "was_offline": false,
   "outage_starts": [
    1795804562.9187255
@@ -4013,15 +4013,15 @@
    "humidity": 91.0,
    "pressure_in": 29.85,
    "wind_dir": "W",
-   "wind_mph": 2.0,
+   "wind_mph": 3.0,
    "gust_mph": 4.0,
    "precip_rate": 0.0,
    "precip_accum": 0.87,
    "high_today": 61,
    "low_today": 48,
-   "obs_local": "2026-11-29 17:48:14",
+   "obs_local": "2026-11-29 17:49:26",
    "tz": "CST",
-   "saved": 1795996170
+   "saved": 1795996234
   }
  },
  "community_alerts": [

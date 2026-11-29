@@ -3419,7 +3419,7 @@
   },
   "Franklin": {
    "cond": "clear",
-   "temp": 52,
+   "temp": 50,
    "sun_date": "2026-11-28",
    "station_id": "K1M4"
   }
@@ -3994,7 +3994,7 @@
   "cold": 0,
   "card_hour": "2026-11-28T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1795934457.118966,
+  "last_obs_at": 1795934522.4235518,
   "was_offline": false,
   "outage_starts": [
    1795804562.9187255
@@ -4006,16 +4006,16 @@
    "dewF": 44.3,
    "humidity": 78.0,
    "pressure_in": 30.02,
-   "wind_dir": "S",
-   "wind_mph": 2.0,
-   "gust_mph": 3.0,
+   "wind_dir": "WSW",
+   "wind_mph": 4.0,
+   "gust_mph": 5.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 51,
    "low_today": 50,
-   "obs_local": "2026-11-29 00:39:44",
+   "obs_local": "2026-11-29 00:41:50",
    "tz": "CST",
-   "saved": 1795934457
+   "saved": 1795934522
   }
  },
  "community_alerts": [

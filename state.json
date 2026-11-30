@@ -362,7 +362,6 @@
   "7e82dc2fd80c5fa885850fdbcd2378ff"
  ],
  "https://rss.app/feeds/ooRDmgGkddunF68p.xml": [
-  "09463b18b8b5a7ebccf39bec88744b67",
   "d1a6aadb8b3b41ad41a110f0c3ab5a38",
   "8f6e87204ce96fd0c1c172b92eab8180",
   "ac0127d3b192ad1964396b248167105e",
@@ -761,7 +760,8 @@
   "cee1ed0444b4607a74df00180dba6713",
   "ab9d27e13b309b9110d7c86f59562bd4",
   "45a7da2e69b5c849021722840c85e5ee",
-  "3688e6ab15b5a2219c096a78b7b6068d"
+  "3688e6ab15b5a2219c096a78b7b6068d",
+  "635405d42ae7f5deb780ce9a478f12aa"
  ],
  "https://rss.app/feeds/JBk8eEJRnq97YNin.xml": [
   "ce058d2c684f8a511ea6cb3d97367fc1",
@@ -3535,7 +3535,7 @@
   "attpaoox",
   "us6000uee5"
  ],
- "apod_fetch_ts": 1796036349.9236283,
+ "apod_fetch_ts": 1796039372.6179671,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",

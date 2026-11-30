@@ -1129,6 +1129,15 @@ def _station_offline_watch(stt: dict, status: dict, sc: dict, *, seed: bool) -> 
             "Weather Underground still answers, so this is the station itself, not "
             "the poster: the usual causes are a **dead outdoor sensor battery**, a "
             "**dropped WiFi link**, or the console losing power.\n\n"
+            # Why this is here: the 2026-11-29 outage was a power failure that
+            # left home internet down after the battery backup ran out. The
+            # station came back by itself once the internet did, and restarting
+            # the modem first, then the router, is what brought the internet back.
+            "**Power went out?** Check the home internet first; the station "
+            "reconnects on its own once the internet is back. Unplug the "
+            "modem and the router, wait 60 seconds, plug in the **modem first** "
+            "and wait 2–5 minutes for its lights to go solid, **then** plug in "
+            "the router.\n\n"
             "Station posts (the conditions card and the heat/cold/rain alerts) are "
             "PAUSED until it reports again — they are not being published with stale "
             "numbers. Everything else keeps posting normally.\n\n"

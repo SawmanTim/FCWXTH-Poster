@@ -67,6 +67,14 @@ are the officially supported path and should be on as well — delivered by
 gateways those texts ride on (Sprint 2022, T-Mobile late 2024, AT&T June 2025,
 Verizon phasing out through March 2027), so SMS alerts are silently dropped.
 
+### Home internet: the known fix
+
+The hub needs the home internet, which goes down when a power failure outlasts
+the battery backup (2026-11-29). If Tim mentions router or WiFi trouble, remind
+him of what fixed it last time: **unplug modem and router, wait 60 s, plug in
+the modem first, wait 2–5 min for solid lights, then plug in the router.** Once
+the internet is back, the station reconnects on its own and needs no action.
+
 ## Conventions
 
 - Comments explain **why**, especially where the code looks odd — most oddities

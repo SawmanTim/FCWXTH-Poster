@@ -4003,9 +4003,9 @@
   "card_hour": "2026-11-29T21",
   "health_checked_at": 1788651127.9197035,
   "last_obs_at": 1796015415.4761086,
-  "was_offline": false,
+  "was_offline": true,
   "outage_starts": [
-   1795804562.9187255
+   1796015480.415009
   ],
   "live": {
    "tempF": 47.3,

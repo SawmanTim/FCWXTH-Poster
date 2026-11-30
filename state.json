@@ -3421,8 +3421,8 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "",
-   "temp": 57,
+   "cond": "clear",
+   "temp": 55,
    "sun_date": "2026-11-30",
    "station_id": "KCRX"
   },

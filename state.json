@@ -2364,7 +2364,6 @@
   "6c24207c27a20017e2296faf26ca44b9"
  ],
  "https://www.nhc.noaa.gov/index-at.xml": [
-  "https://www.nhc.noaa.gov/refresh/graphics_at4+shtml/205740.shtml?wsurge",
   "https://www.nhc.noaa.gov/refresh/graphics_at4+shtml/205740.shtml?inundation",
   "https://www.nhc.noaa.gov/refresh/graphics_at4+shtml/205740.shtml?cone",
   "https://www.nhc.noaa.gov/refresh/graphics_at4+shtml/205800.shtml?wsurge",
@@ -2763,7 +2762,8 @@
   "https://www.nhc.noaa.gov/gtwo.php?basin=atlc&202611291119",
   "https://www.nhc.noaa.gov/gtwo.php?basin=atlc&202611291724",
   "https://www.nhc.noaa.gov/gtwo.php?basin=atlc&202611292343",
-  "https://www.nhc.noaa.gov/gtwo.php?basin=atlc&202611300505"
+  "https://www.nhc.noaa.gov/gtwo.php?basin=atlc&202611300505",
+  "https://www.nhc.noaa.gov/gtwo.php?basin=atlc&202611301114"
  ],
  "https://weather.im/iembot-rss/room/hunchat.xml": [
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212126-KHUN-CDUS44-CLIMSL",

@@ -4003,34 +4003,34 @@
  "station": {
   "hilo_date": "2026-11-30",
   "hi": 48,
-  "lo": 38,
+  "lo": 37,
   "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-11-30T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796087964.4821298,
+  "last_obs_at": 1796088030.1945748,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 37.6,
-   "feelsF": 37.6,
+   "tempF": 37.4,
+   "feelsF": 37.4,
    "feels_label": "Feels Like",
-   "dewF": 37.3,
+   "dewF": 37.1,
    "humidity": 99.0,
    "pressure_in": 30.27,
-   "wind_dir": "E",
+   "wind_dir": "ESE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 48,
-   "low_today": 38,
-   "obs_local": "2026-11-30 19:19:11",
+   "low_today": 37,
+   "obs_local": "2026-11-30 19:20:23",
    "tz": "CST",
-   "saved": 1796087964
+   "saved": 1796088030
   }
  },
  "community_alerts": [

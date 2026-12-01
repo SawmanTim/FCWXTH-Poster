@@ -3597,7 +3597,8 @@
   "2026-11-07 06:26:14.357|A20F",
   "2026-11-15 13:34:32.160|A20F",
   "2026-11-24 14:19:26.753|A20F",
-  "2026-11-25 08:33:12.430|A20F"
+  "2026-11-25 08:33:12.430|A20F",
+  "2026-12-01 15:20:22.033|A20F"
  ],
  "usdm_week": "2026-W48",
  "spc_md": [
@@ -4005,35 +4006,35 @@
  "apod_date": "2026-11-30",
  "station": {
   "hilo_date": "2026-12-01",
-  "hi": 50,
+  "hi": 51,
   "lo": 29,
   "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-12-01T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796138468.7879531,
+  "last_obs_at": 1796138533.9449959,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 50.5,
-   "feelsF": 50.5,
+   "tempF": 50.9,
+   "feelsF": 50.9,
    "feels_label": "Feels Like",
-   "dewF": 47.1,
+   "dewF": 47.5,
    "humidity": 88.0,
    "pressure_in": 30.3,
    "wind_dir": "SSE",
-   "wind_mph": 3.0,
-   "gust_mph": 3.0,
+   "wind_mph": 0.0,
+   "gust_mph": 4.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
-   "high_today": 50,
+   "high_today": 51,
    "low_today": 29,
-   "obs_local": "2026-12-01 09:19:50",
+   "obs_local": "2026-12-01 09:21:54",
    "tz": "CST",
-   "saved": 1796138468
+   "saved": 1796138533
   }
  },
  "community_alerts": [

@@ -361,7 +361,8 @@
   "7ad91168369531c384ea43ba4a462d3d",
   "7e82dc2fd80c5fa885850fdbcd2378ff",
   "09ef8fe7a7e4a1fec22f4a4f967c7bf2",
-  "c3c62e32eb98d753c23edc5b5e94e067"
+  "c3c62e32eb98d753c23edc5b5e94e067",
+  "aad3a44cba57dda10386d11e4e4ef764"
  ],
  "https://rss.app/feeds/ooRDmgGkddunF68p.xml": [
   "1f1dcf4ff4342df97613b2e14f9913c4",
@@ -4019,7 +4020,7 @@
   "cold": 0,
   "card_hour": "2026-12-01T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796208730.545131,
+  "last_obs_at": 1796208799.693137,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4038,9 +4039,9 @@
    "precip_accum": 0.0,
    "high_today": 40,
    "low_today": 36,
-   "obs_local": "2026-12-02 04:51:02",
+   "obs_local": "2026-12-02 04:53:08",
    "tz": "CST",
-   "saved": 1796208730
+   "saved": 1796208799
   }
  },
  "community_alerts": [

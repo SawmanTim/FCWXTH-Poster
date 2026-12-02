@@ -3549,7 +3549,7 @@
   "nn00927657",
   "aka2026xuzgkh"
  ],
- "apod_fetch_ts": 1796181870.3851047,
+ "apod_fetch_ts": 1796182206.3586214,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4018,7 +4018,7 @@
   "cold": 0,
   "card_hour": "2026-12-01T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796184830.20498,
+  "last_obs_at": 1796184895.2099907,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4037,9 +4037,9 @@
    "precip_accum": 0.0,
    "high_today": 69,
    "low_today": 29,
-   "obs_local": "2026-12-01 22:12:37",
+   "obs_local": "2026-12-01 22:13:32",
    "tz": "CST",
-   "saved": 1796184830
+   "saved": 1796184895
   }
  },
  "community_alerts": [

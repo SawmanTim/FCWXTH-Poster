@@ -3446,7 +3446,7 @@
    "station_id": "KCRX"
   },
   "Franklin": {
-   "cond": "clear",
+   "cond": "partly cloudy",
    "temp": 61,
    "sun_date": "2026-12-02",
    "station_id": "K1M4"
@@ -3563,7 +3563,7 @@
   "aka2026xvdqji",
   "ci41584824"
  ],
- "apod_fetch_ts": 1796329886.7924893,
+ "apod_fetch_ts": 1796330219.0636883,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4033,7 +4033,7 @@
   "cold": 0,
   "card_hour": "2026-12-03T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796332847.4594069,
+  "last_obs_at": 1796332912.9030437,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4045,16 +4045,16 @@
    "dewF": 56.0,
    "humidity": 87.0,
    "pressure_in": 30.24,
-   "wind_dir": "ESE",
+   "wind_dir": "E",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 62,
    "low_today": 44,
-   "obs_local": "2026-12-03 15:20:29",
+   "obs_local": "2026-12-03 15:21:41",
    "tz": "CST",
-   "saved": 1796332847
+   "saved": 1796332912
   }
  },
  "community_alerts": [

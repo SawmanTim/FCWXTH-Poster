@@ -3444,7 +3444,7 @@
   },
   "Franklin": {
    "cond": "clear",
-   "temp": 46,
+   "temp": 48,
    "sun_date": "2026-12-02",
    "station_id": "K1M4"
   }
@@ -4029,7 +4029,7 @@
   "cold": 0,
   "card_hour": "2026-12-03T06",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796302063.2261698,
+  "last_obs_at": 1796302127.7303667,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4050,7 +4050,7 @@
    "low_today": 44,
    "obs_local": "2026-12-03 06:47:28",
    "tz": "CST",
-   "saved": 1796302063
+   "saved": 1796302127
   }
  },
  "community_alerts": [

@@ -3617,7 +3617,7 @@
   "2026-12-01 15:20:22.033|A20F",
   "2026-12-02 17:03:10.203|A20F"
  ],
- "usdm_week": "2026-W48",
+ "usdm_week": "2026-W49",
  "spc_md": [
   "https://www.spc.noaa.gov/products/md/md2174.html/20260830",
   "https://www.spc.noaa.gov/products/md/md2175.html/20260830",
@@ -4028,30 +4028,30 @@
   "raining": false,
   "heat": 0,
   "cold": 0,
-  "card_hour": "2026-12-03T06",
+  "card_hour": "2026-12-03T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796309992.2630942,
+  "last_obs_at": 1796310060.6983926,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 55.2,
-   "feelsF": 55.2,
+   "tempF": 55.4,
+   "feelsF": 55.4,
    "feels_label": "Feels Like",
-   "dewF": 54.9,
+   "dewF": 55.1,
    "humidity": 99.0,
    "pressure_in": 30.3,
-   "wind_dir": "S",
+   "wind_dir": "SE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 55,
    "low_today": 44,
-   "obs_local": "2026-12-03 08:59:46",
+   "obs_local": "2026-12-03 09:00:58",
    "tz": "CST",
-   "saved": 1796309992
+   "saved": 1796310060
   }
  },
  "community_alerts": [

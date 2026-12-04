@@ -3042,7 +3042,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.52f02d46a89c027dbded22064ba68a2cc098986e.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0e7afdeda62a76302a92b34e95f3068460b5a63f.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4c9ccaaeed9b1e4e39102798a6630a7247bc6ff.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b632163bb8d382a9a8d57ff4b186adbc8be55b7b.001.1",
@@ -3441,7 +3440,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8186e60adde85bc1b7c1a954f891cf90d619ef7e.002.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8186e60adde85bc1b7c1a954f891cf90d619ef7e.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.11284c394cb5e0053026325b2e94027ef2815693.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2f7ab4285b35630ac10bfd56137af77f330ccbf1.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2f7ab4285b35630ac10bfd56137af77f330ccbf1.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ffed3b459d9898cfd8e8fcd0e5044c48256ac65c.001.1"
  ],
  "wx": {
   "Paden": {
@@ -4038,28 +4038,28 @@
   "cold": 0,
   "card_hour": "2026-12-04T06",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796394684.9959729,
+  "last_obs_at": 1796394750.7874343,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 65.8,
-   "feelsF": 65.8,
+   "tempF": 66.0,
+   "feelsF": 66.0,
    "feels_label": "Feels Like",
-   "dewF": 65.5,
+   "dewF": 65.7,
    "humidity": 99.0,
    "pressure_in": 30.17,
-   "wind_dir": "SW",
+   "wind_dir": "SSE",
    "wind_mph": 2.0,
    "gust_mph": 4.0,
    "precip_rate": 0.07,
    "precip_accum": 1.15,
    "high_today": 66,
    "low_today": 59,
-   "obs_local": "2026-12-04 08:30:08",
+   "obs_local": "2026-12-04 08:32:14",
    "tz": "CST",
-   "saved": 1796394684
+   "saved": 1796394750
   }
  },
  "community_alerts": [

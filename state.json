@@ -3566,7 +3566,7 @@
   "aka2026xvdqji",
   "ci41584824"
  ],
- "apod_fetch_ts": 1796340187.707079,
+ "apod_fetch_ts": 1796340517.3144097,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4036,7 +4036,7 @@
   "cold": 0,
   "card_hour": "2026-12-03T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796343148.4632857,
+  "last_obs_at": 1796343212.9126453,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4055,9 +4055,9 @@
    "precip_accum": 0.0,
    "high_today": 62,
    "low_today": 44,
-   "obs_local": "2026-12-03 18:11:13",
+   "obs_local": "2026-12-03 18:12:25",
    "tz": "CST",
-   "saved": 1796343148
+   "saved": 1796343212
   }
  },
  "community_alerts": [

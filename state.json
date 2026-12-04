@@ -4031,12 +4031,12 @@
   "hilo_date": "2026-12-03",
   "hi": 62,
   "lo": 44,
-  "raining": true,
+  "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-12-03T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796360224.2108617,
+  "last_obs_at": 1796360298.1387773,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4048,16 +4048,16 @@
    "dewF": 58.0,
    "humidity": 99.0,
    "pressure_in": 30.19,
-   "wind_dir": "NE",
+   "wind_dir": "SW",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
-   "precip_rate": 0.01,
+   "precip_rate": 0.0,
    "precip_accum": 0.03,
    "high_today": 62,
    "low_today": 44,
-   "obs_local": "2026-12-03 22:56:50",
+   "obs_local": "2026-12-03 22:58:02",
    "tz": "CST",
-   "saved": 1796360224
+   "saved": 1796360298
   }
  },
  "community_alerts": [

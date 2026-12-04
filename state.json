@@ -1174,7 +1174,6 @@
   "dc471f5898bfd487550ed5eb64c75e87"
  ],
  "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml": [
-  "4ff651ef6513daf7b5f5385a0812940a",
   "7d34d4b8412715844ebc15c3294fd4c1",
   "ec3a9b94c03b89b436235e77b297b216",
   "e05fb0070584d49d1b629e8e2ddb4360",
@@ -1573,7 +1572,8 @@
   "afe9e846e3ee03d99c98627c47702211",
   "121db4e1368e72224cd027cc44e7eec9",
   "f054f6d3ac64668b167fcab5e0e2a635",
-  "24479f7d30259dfa3801b3e4d2f210de"
+  "24479f7d30259dfa3801b3e4d2f210de",
+  "a4b077c50c361acc800afbe6aa62044d"
  ],
  "https://rss.app/feeds/hfPdH4pNvoCWmLsu.xml": [
   "76e6e3b05f1c1b151050f79a224be8e2",
@@ -3048,7 +3048,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0e7afdeda62a76302a92b34e95f3068460b5a63f.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b4c9ccaaeed9b1e4e39102798a6630a7247bc6ff.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b632163bb8d382a9a8d57ff4b186adbc8be55b7b.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c5bf74f3b8d79e04763f12847a099a27f7e4b88a.001.1",
@@ -3447,7 +3446,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8186e60adde85bc1b7c1a954f891cf90d619ef7e.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.11284c394cb5e0053026325b2e94027ef2815693.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2f7ab4285b35630ac10bfd56137af77f330ccbf1.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ffed3b459d9898cfd8e8fcd0e5044c48256ac65c.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ffed3b459d9898cfd8e8fcd0e5044c48256ac65c.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.083c287dca732de7e4ac285969a9fac7873f9c1a.001.1"
  ],
  "wx": {
   "Paden": {
@@ -4042,30 +4042,30 @@
   "raining": false,
   "heat": 0,
   "cold": 0,
-  "card_hour": "2026-12-04T12",
+  "card_hour": "2026-12-04T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796417980.106753,
+  "last_obs_at": 1796418059.1262398,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 70.7,
-   "feelsF": 72.1,
+   "tempF": 70.9,
+   "feelsF": 72.3,
    "feels_label": "Feels Like",
-   "dewF": 70.4,
+   "dewF": 70.6,
    "humidity": 99.0,
    "pressure_in": 30.12,
-   "wind_dir": "WNW",
+   "wind_dir": "ENE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 1.16,
    "high_today": 71,
    "low_today": 59,
-   "obs_local": "2026-12-04 14:59:34",
+   "obs_local": "2026-12-04 15:00:46",
    "tz": "CST",
-   "saved": 1796417980
+   "saved": 1796418059
   }
  },
  "community_alerts": [

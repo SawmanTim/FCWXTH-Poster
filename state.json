@@ -3459,14 +3459,14 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "",
-   "temp": 70,
+   "cond": "mostly clear",
+   "temp": 73,
    "sun_date": "2026-12-05",
    "station_id": "KCRX"
   },
   "Franklin": {
    "cond": "clear",
-   "temp": 66,
+   "temp": 75,
    "sun_date": "2026-12-05",
    "station_id": "K1M4"
   }
@@ -3583,7 +3583,7 @@
   "ci41584824",
   "us6000ufsm"
  ],
- "apod_fetch_ts": 1796508713.9666748,
+ "apod_fetch_ts": 1796509068.568668,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4053,7 +4053,7 @@
   "cold": 0,
   "card_hour": "2026-12-05T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796511696.8761435,
+  "last_obs_at": 1796511761.8600276,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4074,7 +4074,7 @@
    "low_today": 65,
    "obs_local": "2026-12-05 17:01:23",
    "tz": "CST",
-   "saved": 1796511696
+   "saved": 1796511761
   }
  },
  "community_alerts": [

@@ -3062,7 +3062,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a562c0c69228ec1bbf758852d905c926cc206eb2.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.49f61112c050da5407cff49a9cdcd30662d2fea3.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b306c186b2fdc2d619d5483ac298dc2abb41b84b.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b2a114c7363c9d0f5c337d218963c6e7fd1c8abb.001.1",
@@ -3461,7 +3460,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.74f5023c7068ed23dadf6ea151d52501ccdc93a0.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cfdf97a94795db9ce596e89a2832146c79c776cd.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9a08c89a931767c93e9ced0db481ddd727e929b7.002.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d3e4f9954a96e0aa8a7de2c97ed26ec0088e0f66.002.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d3e4f9954a96e0aa8a7de2c97ed26ec0088e0f66.002.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5b24760be43121a342b1827da748468f5b0f7a1d.002.1"
  ],
  "wx": {
   "Paden": {
@@ -3471,8 +3471,8 @@
    "station_id": "KCRX"
   },
   "Franklin": {
-   "cond": "light rain",
-   "temp": 69,
+   "cond": "heavy rain and fog/mist",
+   "temp": 66,
    "sun_date": "2026-12-05",
    "station_id": "K1M4"
   }
@@ -4059,7 +4059,7 @@
   "cold": 0,
   "card_hour": "2026-12-06T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796589271.5568871,
+  "last_obs_at": 1796589335.668646,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4078,9 +4078,9 @@
    "precip_accum": 3.92,
    "high_today": 69,
    "low_today": 65,
-   "obs_local": "2026-12-06 14:34:28",
+   "obs_local": "2026-12-06 14:35:22",
    "tz": "CST",
-   "saved": 1796589271
+   "saved": 1796589335
   }
  },
  "community_alerts": [

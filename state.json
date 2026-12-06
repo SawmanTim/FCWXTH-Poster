@@ -777,8 +777,6 @@
   "6744f5564a2babde479de08c922402a9"
  ],
  "https://rss.app/feeds/JBk8eEJRnq97YNin.xml": [
-  "4973bd7ce864fd553abdba41b6b3e204",
-  "681b8d9b02df3011bd8e7187d2131897",
   "01b86b5ef0c19819631b2d66c281f485",
   "dd15164f03e5354b411afa2d895c5c2d",
   "d5d3d06ef847f4dda871b1464c183f67",
@@ -1176,7 +1174,9 @@
   "135d03c60ee06adfdd425a2ba661585e",
   "d711a1f2b72c7c5f0dc869dd919a519a",
   "3ad4878f8ba39cd5cc1bb1a04eb97b01",
-  "b42f37f6aaddc9ef80f7927badfbb4ae"
+  "b42f37f6aaddc9ef80f7927badfbb4ae",
+  "b64d7b47b7ab6f0143589aec81f1fcca",
+  "382b6b74141a38c1858424784152bde0"
  ],
  "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml": [
   "2cabedb82ae1ac06aa5dcc70bc88e0ef",
@@ -3589,7 +3589,7 @@
   "ci41584824",
   "us6000ufsm"
  ],
- "apod_fetch_ts": 1796596621.3165476,
+ "apod_fetch_ts": 1796596966.8928154,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -3648,7 +3648,6 @@
  ],
  "usdm_week": "2026-W49",
  "spc_md": [
-  "https://www.spc.noaa.gov/products/md/20260903",
   "https://www.spc.noaa.gov/products/md/md2210.html/20260903",
   "https://www.spc.noaa.gov/products/md/md2211.html/20260903",
   "https://www.spc.noaa.gov/products/md/md2212.html/20260903",
@@ -4047,7 +4046,8 @@
   "https://www.spc.noaa.gov/products/md/md2514.html/20261206",
   "https://www.spc.noaa.gov/products/md/md2515.html/20261206",
   "https://www.spc.noaa.gov/products/md/md2516.html/20261206",
-  "https://www.spc.noaa.gov/products/md/md2517.html/20261206"
+  "https://www.spc.noaa.gov/products/md/md2517.html/20261206",
+  "https://www.spc.noaa.gov/products/md/md2518.html/20261206"
  ],
  "apod_date": "2026-11-30",
  "station": {
@@ -4059,7 +4059,7 @@
   "cold": 0,
   "card_hour": "2026-12-06T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796599577.9925451,
+  "last_obs_at": 1796599647.221468,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4070,17 +4070,17 @@
    "feels_label": "Feels Like",
    "dewF": 61.8,
    "humidity": 99.0,
-   "pressure_in": 29.82,
-   "wind_dir": "S",
-   "wind_mph": 4.0,
-   "gust_mph": 4.0,
+   "pressure_in": 29.83,
+   "wind_dir": "SSW",
+   "wind_mph": 2.0,
+   "gust_mph": 2.0,
    "precip_rate": 0.01,
    "precip_accum": 3.93,
    "high_today": 69,
    "low_today": 62,
-   "obs_local": "2026-12-06 17:26:04",
+   "obs_local": "2026-12-06 17:27:17",
    "tz": "CST",
-   "saved": 1796599577
+   "saved": 1796599647
   }
  },
  "community_alerts": [

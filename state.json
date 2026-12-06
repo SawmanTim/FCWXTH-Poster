@@ -3643,7 +3643,6 @@
  ],
  "usdm_week": "2026-W49",
  "spc_md": [
-  "https://www.spc.noaa.gov/products/md/md2197.html/20260902",
   "https://www.spc.noaa.gov/products/md/md2198.html/20260902",
   "https://www.spc.noaa.gov/products/md/md2199.html/20260902",
   "https://www.spc.noaa.gov/products/md/md2200.html/20260902",
@@ -4042,7 +4041,8 @@
   "https://www.spc.noaa.gov/products/md/md2501.html/20261206",
   "https://www.spc.noaa.gov/products/md/md2502.html/20261206",
   "https://www.spc.noaa.gov/products/md/20261206",
-  "https://www.spc.noaa.gov/products/md/md2503.html/20261206"
+  "https://www.spc.noaa.gov/products/md/md2503.html/20261206",
+  "https://www.spc.noaa.gov/products/md/md2504.html/20261206"
  ],
  "apod_date": "2026-11-30",
  "station": {
@@ -4054,28 +4054,28 @@
   "cold": 0,
   "card_hour": "2026-12-05T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796548756.9564452,
+  "last_obs_at": 1796548820.9270718,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 66.6,
-   "feelsF": 66.6,
+   "tempF": 66.7,
+   "feelsF": 66.7,
    "feels_label": "Feels Like",
-   "dewF": 66.3,
+   "dewF": 66.4,
    "humidity": 99.0,
    "pressure_in": 29.98,
-   "wind_dir": "S",
+   "wind_dir": "SW",
    "wind_mph": 3.0,
-   "gust_mph": 4.0,
+   "gust_mph": 6.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 67,
    "low_today": 65,
-   "obs_local": "2026-12-06 03:17:54",
+   "obs_local": "2026-12-06 03:18:50",
    "tz": "CST",
-   "saved": 1796548756
+   "saved": 1796548820
   }
  },
  "community_alerts": [

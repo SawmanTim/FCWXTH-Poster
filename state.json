@@ -4054,28 +4054,28 @@
   "cold": 0,
   "card_hour": "2026-12-05T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796530813.1627147,
+  "last_obs_at": 1796530878.4697912,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 64.0,
-   "feelsF": 64.0,
+   "tempF": 64.2,
+   "feelsF": 64.2,
    "feels_label": "Feels Like",
-   "dewF": 63.7,
+   "dewF": 63.9,
    "humidity": 99.0,
    "pressure_in": 30.12,
-   "wind_dir": "SSE",
+   "wind_dir": "SE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 84,
    "low_today": 64,
-   "obs_local": "2026-12-05 22:19:59",
+   "obs_local": "2026-12-05 22:21:12",
    "tz": "CST",
-   "saved": 1796530813
+   "saved": 1796530878
   }
  },
  "community_alerts": [

@@ -3058,7 +3058,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1aa3c851d5cc723863ea7acf8a54c7993ca1a117.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f42a573245e7e24d187695ded5992e76ceda58ca.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4c91f3a68b1c062974b89c34bd36cf700e7675a.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ce86a555901f5ab8bcbedefff583ca11ff012a4.001.1",
@@ -3457,7 +3456,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2c776f5d945d39ce962c1e8121c02d9ef011fb88.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d31f8543ae06aa3fc3045032897f33904429f20e.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7f19190279850f2cf96b76b3f84c5b36c6f2c85c.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.39e8b8685a00ad5b1a8c29666e7d5503d65a3bb2.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.39e8b8685a00ad5b1a8c29666e7d5503d65a3bb2.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc7bfacaaacd4e9b7159df5537baa1c77b849cc3.001.1"
  ],
  "wx": {
   "Paden": {
@@ -3585,7 +3585,7 @@
   "ci41584824",
   "us6000ufsm"
  ],
- "apod_fetch_ts": 1796562849.397913,
+ "apod_fetch_ts": 1796563169.4355268,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4055,7 +4055,7 @@
   "cold": 0,
   "card_hour": "2026-12-06T06",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796565782.157491,
+  "last_obs_at": 1796565851.7655163,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4067,16 +4067,16 @@
    "dewF": 67.3,
    "humidity": 99.0,
    "pressure_in": 29.87,
-   "wind_dir": "W",
-   "wind_mph": 2.0,
+   "wind_dir": "ESE",
+   "wind_mph": 0.0,
    "gust_mph": 3.0,
    "precip_rate": 0.96,
    "precip_accum": 2.0,
    "high_today": 68,
    "low_today": 65,
-   "obs_local": "2026-12-06 08:02:57",
+   "obs_local": "2026-12-06 08:03:51",
    "tz": "CST",
-   "saved": 1796565782
+   "saved": 1796565851
   }
  },
  "community_alerts": [

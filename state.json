@@ -3058,7 +3058,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cc998343a5df083af4e5ff3586e82c1550ab6917.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0646ad9576a3ab0469dedebf8494771bb0ecc921.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9cad00648914e501760bee4924530d58f7f86f02.002.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba29426ea0d6932a99fc28a83872c169b86d9dae.002.1",
@@ -3457,7 +3456,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb9afc6f3f684cc6929ac8bbafc0daaddc5b87b1.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.df8d4fb85af5f9e04960124a9e9b3c0672fb04e6.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.61a99e4d60f11687966fc120ea41ae442b063959.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c17a9789fdf83ac757c3b852ca57b88b6660e2f4.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c17a9789fdf83ac757c3b852ca57b88b6660e2f4.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.740ea7b8950987e3ef0191c9c3379754b3c7adcb.001.1"
  ],
  "wx": {
   "Paden": {
@@ -4055,7 +4055,7 @@
   "cold": 0,
   "card_hour": "2026-12-06T06",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796567495.8037558,
+  "last_obs_at": 1796567567.5443034,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4066,17 +4066,17 @@
    "feels_label": "Feels Like",
    "dewF": 68.1,
    "humidity": 99.0,
-   "pressure_in": 29.89,
-   "wind_dir": "SE",
-   "wind_mph": 1.0,
-   "gust_mph": 5.0,
-   "precip_rate": 0.81,
-   "precip_accum": 2.08,
+   "pressure_in": 29.9,
+   "wind_dir": "S",
+   "wind_mph": 2.0,
+   "gust_mph": 2.0,
+   "precip_rate": 0.85,
+   "precip_accum": 2.12,
    "high_today": 68,
    "low_today": 65,
-   "obs_local": "2026-12-06 08:31:26",
+   "obs_local": "2026-12-06 08:32:39",
    "tz": "CST",
-   "saved": 1796567495
+   "saved": 1796567567
   }
  },
  "community_alerts": [

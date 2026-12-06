@@ -3471,7 +3471,7 @@
    "station_id": "KCRX"
   },
   "Franklin": {
-   "cond": "heavy rain and fog/mist",
+   "cond": "light rain",
    "temp": 66,
    "sun_date": "2026-12-05",
    "station_id": "K1M4"
@@ -3589,7 +3589,7 @@
   "ci41584824",
   "us6000ufsm"
  ],
- "apod_fetch_ts": 1796579368.1789997,
+ "apod_fetch_ts": 1796579705.7535913,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -3648,7 +3648,6 @@
  ],
  "usdm_week": "2026-W49",
  "spc_md": [
-  "https://www.spc.noaa.gov/products/md/md2205.html/20260902",
   "https://www.spc.noaa.gov/products/md/md2206.html/20260902",
   "https://www.spc.noaa.gov/products/md/md2207.html/20260902",
   "https://www.spc.noaa.gov/products/md/md2208.html/20260902",
@@ -4047,7 +4046,8 @@
   "https://www.spc.noaa.gov/products/md/md2508.html/20261206",
   "https://www.spc.noaa.gov/products/md/md2509.html/20261206",
   "https://www.spc.noaa.gov/products/md/md2510.html/20261206",
-  "https://www.spc.noaa.gov/products/md/md2511.html/20261206"
+  "https://www.spc.noaa.gov/products/md/md2511.html/20261206",
+  "https://www.spc.noaa.gov/products/md/md2512.html/20261206"
  ],
  "apod_date": "2026-11-30",
  "station": {
@@ -4059,7 +4059,7 @@
   "cold": 0,
   "card_hour": "2026-12-06T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796582330.9826179,
+  "last_obs_at": 1796582396.8591354,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4071,16 +4071,16 @@
    "dewF": 67.5,
    "humidity": 99.0,
    "pressure_in": 29.83,
-   "wind_dir": "S",
-   "wind_mph": 2.0,
-   "gust_mph": 2.0,
+   "wind_dir": "SSW",
+   "wind_mph": 3.0,
+   "gust_mph": 3.0,
    "precip_rate": 0.01,
    "precip_accum": 3.46,
    "high_today": 69,
    "low_today": 65,
-   "obs_local": "2026-12-06 12:38:39",
+   "obs_local": "2026-12-06 12:39:52",
    "tz": "CST",
-   "saved": 1796582330
+   "saved": 1796582396
   }
  },
  "community_alerts": [

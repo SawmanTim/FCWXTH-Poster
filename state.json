@@ -3058,8 +3058,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91505a44134ab417491b749adeb25dae7f5e519a.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.248eb1e098a6feb4f6df3e4db3b18ca5fd716bda.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e785ad01db0f8f40290a2e11a8ce85c9a35cdd98.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1a3b1e3d4f827a77cc936849b5fb5be90707c601.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46325ff88dbc28f26208079b0dc7ed274f9dca45.001.1",
@@ -3457,7 +3455,9 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.da37bc13dd6a4aa6f722b5bbe82086dbd0df178b.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.16f5763d995da8dc590e5e496031eae03902a5bf.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.82cb8220cc588ad6168970ddafb8fb8163fcad68.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.14de0f057a00405352bf2b24f68188cdaee74bd6.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.14de0f057a00405352bf2b24f68188cdaee74bd6.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.03a873ed6de5884ff14e91935ea20d3c780213d1.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.8f2d764a9322532b4eda98953647e951bde91a91.001.1"
  ],
  "wx": {
   "Paden": {
@@ -3467,8 +3467,8 @@
    "station_id": "KCRX"
   },
   "Franklin": {
-   "cond": "thunderstorms and rain and fog/mist",
-   "temp": 68,
+   "cond": "rain and fog/mist",
+   "temp": 70,
    "sun_date": "2026-12-05",
    "station_id": "K1M4"
   }
@@ -4055,7 +4055,7 @@
   "cold": 0,
   "card_hour": "2026-12-06T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796569225.6889935,
+  "last_obs_at": 1796569353.4624069,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4070,13 +4070,13 @@
    "wind_dir": "SSW",
    "wind_mph": 2.0,
    "gust_mph": 2.0,
-   "precip_rate": 0.45,
-   "precip_accum": 2.45,
+   "precip_rate": 0.47,
+   "precip_accum": 2.47,
    "high_today": 68,
    "low_today": 65,
-   "obs_local": "2026-12-06 09:00:14",
+   "obs_local": "2026-12-06 09:02:21",
    "tz": "CST",
-   "saved": 1796569225
+   "saved": 1796569353
   }
  },
  "community_alerts": [

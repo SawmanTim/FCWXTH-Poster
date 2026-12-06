@@ -3589,7 +3589,7 @@
   "ci41584824",
   "us6000ufsm"
  ],
- "apod_fetch_ts": 1796595617.0324101,
+ "apod_fetch_ts": 1796595946.2603126,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4059,7 +4059,7 @@
   "cold": 0,
   "card_hour": "2026-12-06T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796598577.2342663,
+  "last_obs_at": 1796598641.7023697,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4071,16 +4071,16 @@
    "dewF": 61.8,
    "humidity": 99.0,
    "pressure_in": 29.82,
-   "wind_dir": "SSW",
+   "wind_dir": "SW",
    "wind_mph": 0.0,
    "gust_mph": 2.0,
    "precip_rate": 0.01,
    "precip_accum": 3.93,
    "high_today": 69,
    "low_today": 62,
-   "obs_local": "2026-12-06 17:09:34",
+   "obs_local": "2026-12-06 17:10:28",
    "tz": "CST",
-   "saved": 1796598577
+   "saved": 1796598641
   }
  },
  "community_alerts": [

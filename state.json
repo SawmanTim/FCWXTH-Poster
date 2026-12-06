@@ -3062,7 +3062,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f1f96b40e2bf0d690dcb1cc04b194056ae7f458e.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.da0f3415aca1a91c1e412d33149ce8f7e87261a2.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d60a4d18b718276c947c3322c34bcb15d2e55fc9.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c3a11afb18419125cefcaa69f5c93762538c5f1.001.1",
@@ -3461,7 +3460,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.323e73bd20636eda3e664ecf1f5e2cee6280351a.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e0df9b77fe91d349e6fe5ab87bf683f1542d7bee.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77d547221aa978fbc82e6f415a043b293a37d158.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2a768c7104625ea9fba44a6e64c6ac9b6295d09a.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2a768c7104625ea9fba44a6e64c6ac9b6295d09a.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1dc8d967e6ea09ae9b0ea6e058ccffd2ef857bb8.001.1"
  ],
  "wx": {
   "Paden": {
@@ -4059,7 +4059,7 @@
   "cold": 0,
   "card_hour": "2026-12-06T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796586032.5154643,
+  "last_obs_at": 1796586151.3165,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4070,17 +4070,17 @@
    "feels_label": "Feels Like",
    "dewF": 67.7,
    "humidity": 99.0,
-   "pressure_in": 29.82,
+   "pressure_in": 29.85,
    "wind_dir": "W",
-   "wind_mph": 3.0,
+   "wind_mph": 4.0,
    "gust_mph": 4.0,
-   "precip_rate": 0.08,
-   "precip_accum": 3.54,
+   "precip_rate": 0.21,
+   "precip_accum": 3.67,
    "high_today": 69,
    "low_today": 65,
-   "obs_local": "2026-12-06 13:40:27",
+   "obs_local": "2026-12-06 13:42:16",
    "tz": "CST",
-   "saved": 1796586032
+   "saved": 1796586151
   }
  },
  "community_alerts": [

@@ -3062,7 +3062,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0a5fe4ba872f53caa6790c83938143efe7aafac0.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.649cd5d79a6d416ec9adb94b74e32b6afdbebcb5.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b5f1d2185a137c53b15b7ff6353e034cd3b3a2ad.002.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.054b103d24ea1496a4ce1b452733e3ae5c2b7acd.001.1",
@@ -3461,7 +3460,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9d50b0d7fc6626a6f24dc2b391ba9aa0dfe80fa1.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2768feefaa5f718ee7c9189cbaa77c92191a6e98.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.43e982a10110ff29b2cd426cc0328cbb319390c0.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2687811a7d8ba24ed4d64a2517fd5b248db7b404.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2687811a7d8ba24ed4d64a2517fd5b248db7b404.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3bea80456a77305a2711f2769149ab74ef6943bd.001.1"
  ],
  "wx": {
   "Paden": {
@@ -3589,7 +3589,7 @@
   "ci41584824",
   "us6000ufsm"
  ],
- "apod_fetch_ts": 1796577581.294043,
+ "apod_fetch_ts": 1796577927.973556,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -3648,7 +3648,6 @@
  ],
  "usdm_week": "2026-W49",
  "spc_md": [
-  "https://www.spc.noaa.gov/products/md/md2204.html/20260902",
   "https://www.spc.noaa.gov/products/md/md2205.html/20260902",
   "https://www.spc.noaa.gov/products/md/md2206.html/20260902",
   "https://www.spc.noaa.gov/products/md/md2207.html/20260902",
@@ -4047,7 +4046,8 @@
   "https://www.spc.noaa.gov/products/md/md2507.html/20261206",
   "https://www.spc.noaa.gov/products/md/md2508.html/20261206",
   "https://www.spc.noaa.gov/products/md/md2509.html/20261206",
-  "https://www.spc.noaa.gov/products/md/md2510.html/20261206"
+  "https://www.spc.noaa.gov/products/md/md2510.html/20261206",
+  "https://www.spc.noaa.gov/products/md/md2511.html/20261206"
  ],
  "apod_date": "2026-11-30",
  "station": {
@@ -4059,28 +4059,28 @@
   "cold": 0,
   "card_hour": "2026-12-06T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796580549.4906545,
+  "last_obs_at": 1796580621.134257,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 66.7,
-   "feelsF": 66.7,
+   "tempF": 66.9,
+   "feelsF": 66.9,
    "feels_label": "Feels Like",
-   "dewF": 66.4,
+   "dewF": 66.6,
    "humidity": 99.0,
    "pressure_in": 29.86,
-   "wind_dir": "SE",
-   "wind_mph": 0.0,
-   "gust_mph": 4.0,
+   "wind_dir": "S",
+   "wind_mph": 3.0,
+   "gust_mph": 9.0,
    "precip_rate": 0.01,
    "precip_accum": 3.46,
    "high_today": 69,
    "low_today": 65,
-   "obs_local": "2026-12-06 12:08:58",
+   "obs_local": "2026-12-06 12:10:09",
    "tz": "CST",
-   "saved": 1796580549
+   "saved": 1796580621
   }
  },
  "community_alerts": [

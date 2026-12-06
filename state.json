@@ -375,8 +375,6 @@
   "b21e11b52894e4000f842c082e6109ce"
  ],
  "https://rss.app/feeds/ooRDmgGkddunF68p.xml": [
-  "de9551ba77078fae214dbc7a8bd1f2d4",
-  "016776fb8b4b14124f14fe3348736f12",
   "d2c99364aa5ad86a64e8d540660de851",
   "166e6cbc62058b4f1313990a4ca0744c",
   "7bccfd95f6f249d867aea538ebacd4a8",
@@ -774,7 +772,9 @@
   "88126886a3a6c954c6ab29e579ad0454",
   "0c7e14d92ad0e7d28cf2176931335e8a",
   "c56b216456a41da22940d4a407729626",
-  "f9fb42d0513837d9c9cd40b82284dbf9"
+  "f9fb42d0513837d9c9cd40b82284dbf9",
+  "85378506877e3b30455b0f5235e584a3",
+  "1d46f6afafa0e9f61d398ef66b8391c8"
  ],
  "https://rss.app/feeds/JBk8eEJRnq97YNin.xml": [
   "eff1b2275430e9bb7551246a2c8571cc",
@@ -3062,8 +3062,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7c26c34878b840b52ba3c336ad44b3ea469325ff.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.378ba1219e19385863d273dcfd3615b612adf734.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d8bb10f7b66e2591ea2b8c2d4920c549e2b1f5f5.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1a2b6e9ab13d079b9cd0c5bf557a01fa80546ac3.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.59210e7c758d3a44465286444ea00d342f0cf4d9.001.1",
@@ -3461,7 +3459,9 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4581f7a2d64155ce395c126cc9472fac85467c22.002.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.dec264dafaf94ea46016c37fb2b42d7b2d0036d1.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0873039a704d1c0a9d166d633b7da121e58d1c72.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0c087ca395b6729d92624f68b5e7b78d1a49b547.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0c087ca395b6729d92624f68b5e7b78d1a49b547.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3b694f4645cca2863bda4de6c88405430b620912.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.50cca05be6dc6666ccaa0509db8ef77bde8047ec.002.1"
  ],
  "wx": {
   "Paden": {
@@ -4059,7 +4059,7 @@
   "cold": 0,
   "card_hour": "2026-12-06T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796584070.83546,
+  "last_obs_at": 1796584160.3969998,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4071,16 +4071,16 @@
    "dewF": 66.8,
    "humidity": 99.0,
    "pressure_in": 29.82,
-   "wind_dir": "S",
+   "wind_dir": "SW",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.06,
    "precip_accum": 3.52,
    "high_today": 69,
    "low_today": 65,
-   "obs_local": "2026-12-06 13:07:45",
+   "obs_local": "2026-12-06 13:09:16",
    "tz": "CST",
-   "saved": 1796584070
+   "saved": 1796584160
   }
  },
  "community_alerts": [

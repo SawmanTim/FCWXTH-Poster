@@ -3062,8 +3062,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d60a4d18b718276c947c3322c34bcb15d2e55fc9.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6c3a11afb18419125cefcaa69f5c93762538c5f1.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d971c8eccb4a8078b72363a5cc227cc6c7e6154e.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c2e2001653716a40f6e1abcc976447c35994ff6b.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9b573af9747364ce0acffa394ee95b9e1d41e0f4.001.1",
@@ -3461,7 +3459,9 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.77d547221aa978fbc82e6f415a043b293a37d158.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2a768c7104625ea9fba44a6e64c6ac9b6295d09a.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1dc8d967e6ea09ae9b0ea6e058ccffd2ef857bb8.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.20d9dca31bd3eb9c7813db4994b97f57ee43b8ef.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.20d9dca31bd3eb9c7813db4994b97f57ee43b8ef.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.025b85753135651c4e48d531f445c8d66e27bd6a.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.74f5023c7068ed23dadf6ea151d52501ccdc93a0.001.1"
  ],
  "wx": {
   "Paden": {
@@ -3589,7 +3589,7 @@
   "ci41584824",
   "us6000ufsm"
  ],
- "apod_fetch_ts": 1796584043.707005,
+ "apod_fetch_ts": 1796584418.574369,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4059,28 +4059,28 @@
   "cold": 0,
   "card_hour": "2026-12-06T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796586940.3833785,
+  "last_obs_at": 1796587105.9045904,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 66.7,
-   "feelsF": 66.7,
+   "tempF": 66.6,
+   "feelsF": 66.6,
    "feels_label": "Feels Like",
-   "dewF": 66.4,
+   "dewF": 66.3,
    "humidity": 99.0,
    "pressure_in": 29.84,
-   "wind_dir": "SSW",
-   "wind_mph": 1.0,
-   "gust_mph": 3.0,
-   "precip_rate": 0.33,
-   "precip_accum": 3.84,
+   "wind_dir": "N",
+   "wind_mph": 2.0,
+   "gust_mph": 2.0,
+   "precip_rate": 0.35,
+   "precip_accum": 3.87,
    "high_today": 69,
    "low_today": 65,
-   "obs_local": "2026-12-06 13:55:28",
+   "obs_local": "2026-12-06 13:58:09",
    "tz": "CST",
-   "saved": 1796586940
+   "saved": 1796587105
   }
  },
  "community_alerts": [

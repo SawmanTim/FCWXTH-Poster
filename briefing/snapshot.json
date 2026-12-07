@@ -1,0 +1,539 @@
+{
+ "about": "NWS and SPC data for Franklin County, Alabama and the FCWXTH coverage area, fetched directly from api.weather.gov and spc.noaa.gov by the FCWXTH poster on GitHub Actions. Check generated_at and each section's fetched_at, ok and error before using it. Temperatures °F, wind mph, rain inches, times Central unless the field says utc.",
+ "generated_at": "2026-12-07T09:46:01Z",
+ "generated_at_central": "Mon Dec 7 3:46 AM CST",
+ "home": {
+  "name": "Russellville (Franklin County, Alabama)",
+  "lat": 34.508,
+  "lon": -87.729
+ },
+ "sections": {
+  "spc_outlooks": {
+   "fetched_at": "2026-12-07T09:45:59Z",
+   "ok": true,
+   "data": {
+    "day1": {
+     "issued_central": "Sun Dec 6 11:21 PM CST",
+     "valid_central": "Mon Dec 7 6:00 AM CST",
+     "expires_central": "Tue Dec 8 6:00 AM CST",
+     "issue_utc": "202612070521",
+     "franklin_county": "None",
+     "coverage_area_highest": "None",
+     "by_county": {
+      "Franklin, Alabama (Russellville)": "None",
+      "Colbert, Alabama (Tuscumbia)": "None",
+      "Lauderdale, Alabama (Florence)": "None",
+      "Lawrence, Alabama (Moulton)": "None",
+      "Marion, Alabama (Hamilton)": "None",
+      "Winston, Alabama (Double Springs)": "None",
+      "Limestone, Alabama (Athens)": "None",
+      "Morgan, Alabama (Decatur)": "None",
+      "Cullman, Alabama (Cullman)": "None",
+      "Walker, Alabama (Jasper)": "None",
+      "Fayette, Alabama (Fayette)": "None",
+      "Lamar, Alabama (Vernon)": "None",
+      "Tishomingo, Mississippi (Iuka)": "None",
+      "Alcorn, Mississippi (Corinth)": "None",
+      "Itawamba, Mississippi (Fulton)": "None",
+      "Lee, Mississippi (Tupelo)": "None",
+      "Monroe, Mississippi (Aberdeen)": "None",
+      "Pontotoc, Mississippi (Pontotoc)": "None",
+      "Prentiss, Mississippi (Booneville)": "None",
+      "Union, Mississippi (New Albany)": "None",
+      "Chickasaw, Mississippi (Houston)": "None",
+      "Tippah, Mississippi (Ripley)": "None",
+      "Giles, Tennessee (Pulaski)": "None",
+      "Hardin, Tennessee (Savannah)": "None",
+      "Lawrence, Tennessee (Lawrenceburg)": "None",
+      "McNairy, Tennessee (Selmer)": "None",
+      "Wayne, Tennessee (Waynesboro)": "None"
+     },
+     "probabilities": {
+      "torn": {
+       "franklin_county": {
+        "percent": 0,
+        "significant": false
+       },
+       "coverage_area_highest_percent": 0,
+       "coverage_area_significant": false
+      },
+      "wind": {
+       "franklin_county": {
+        "percent": 0,
+        "significant": false
+       },
+       "coverage_area_highest_percent": 0,
+       "coverage_area_significant": false
+      },
+      "hail": {
+       "franklin_county": {
+        "percent": 0,
+        "significant": false
+       },
+       "coverage_area_highest_percent": 0,
+       "coverage_area_significant": false
+      }
+     },
+     "discussion": "SPC AC 070521\n\n   Day 1 Convective Outlook  \n   NWS Storm Prediction Center Norman OK\n   1121 PM CST Sun Dec 06 2026\n\n   Valid 071200Z - 081200Z\n\n   ...THERE IS A MARGINAL RISK OF SEVERE THUNDERSTORMS ACROSS PARTS OF\n   SOUTHEAST GEORGIA AND THE FAR EASTERN CAROLINAS...\n\n   ...SUMMARY...\n   Isolated severe thunderstorms producing strong gusts may occur from\n   southern Georgia into the far eastern Carolinas, mainly this\n   morning.\n\n   ...Southeast Georgia/Eastern Carolinas...\n   An upper-level trough will move into the Northeast today as flow at\n   mid-levels remains west-southwesterly over much of the eastern U.S.\n   A cold front will advance southeastward into the lower elevations of\n   Georgia and the Carolinas during the morning. Ahead of the front by\n   mid morning, surface temperatures will warm enough for the\n   development of weak instability just inland from the coasts of\n   southeast Georgia and the far Carolinas. Showers and isolated\n   thunderstorms are expected along the western edge of instability\n   during the morning. The stronger cells could be capable of isolated\n   severe wind gusts, before the majority of the convection moves\n   offshore in the afternoon.\n\n   ...New England...\n   The exit region of a 90 to 100 knot mid-level jet will overspread\n   New England today. At low-levels, flow will be from the southwest at\n   35 to 40 knots. Minimal instability will exist with MUCAPE expected\n   to remain below 150 J/kg. The mixing of isolated strong winds will\n   be possible during the morning, but severe gusts related to\n   convection appears unlikely.\n\n   ..Broyles/Weinman.. 12/07/2026\n\n   CLICK TO GET WUUS01 PTSDY1 PRODUCT\n\n   NOTE: THE NEXT DAY 1 OUTLOOK IS SCHEDULED BY 1300Z"
+    },
+    "day2": {
+     "issued_central": "Mon Dec 7 12:32 AM CST",
+     "valid_central": "Tue Dec 8 6:00 AM CST",
+     "expires_central": "Wed Dec 9 6:00 AM CST",
+     "issue_utc": "202612070632",
+     "franklin_county": "None",
+     "coverage_area_highest": "None",
+     "by_county": {
+      "Franklin, Alabama (Russellville)": "None",
+      "Colbert, Alabama (Tuscumbia)": "None",
+      "Lauderdale, Alabama (Florence)": "None",
+      "Lawrence, Alabama (Moulton)": "None",
+      "Marion, Alabama (Hamilton)": "None",
+      "Winston, Alabama (Double Springs)": "None",
+      "Limestone, Alabama (Athens)": "None",
+      "Morgan, Alabama (Decatur)": "None",
+      "Cullman, Alabama (Cullman)": "None",
+      "Walker, Alabama (Jasper)": "None",
+      "Fayette, Alabama (Fayette)": "None",
+      "Lamar, Alabama (Vernon)": "None",
+      "Tishomingo, Mississippi (Iuka)": "None",
+      "Alcorn, Mississippi (Corinth)": "None",
+      "Itawamba, Mississippi (Fulton)": "None",
+      "Lee, Mississippi (Tupelo)": "None",
+      "Monroe, Mississippi (Aberdeen)": "None",
+      "Pontotoc, Mississippi (Pontotoc)": "None",
+      "Prentiss, Mississippi (Booneville)": "None",
+      "Union, Mississippi (New Albany)": "None",
+      "Chickasaw, Mississippi (Houston)": "None",
+      "Tippah, Mississippi (Ripley)": "None",
+      "Giles, Tennessee (Pulaski)": "None",
+      "Hardin, Tennessee (Savannah)": "None",
+      "Lawrence, Tennessee (Lawrenceburg)": "None",
+      "McNairy, Tennessee (Selmer)": "None",
+      "Wayne, Tennessee (Waynesboro)": "None"
+     },
+     "probabilities": {
+      "torn": {
+       "franklin_county": {
+        "percent": 0,
+        "significant": false
+       },
+       "coverage_area_highest_percent": 0,
+       "coverage_area_significant": false
+      },
+      "wind": {
+       "franklin_county": {
+        "percent": 0,
+        "significant": false
+       },
+       "coverage_area_highest_percent": 0,
+       "coverage_area_significant": false
+      },
+      "hail": {
+       "franklin_county": {
+        "percent": 0,
+        "significant": false
+       },
+       "coverage_area_highest_percent": 0,
+       "coverage_area_significant": false
+      }
+     },
+     "discussion": "SPC AC 070632\n\n   Day 2 Convective Outlook  \n   NWS Storm Prediction Center Norman OK\n   1232 AM CST Mon Dec 07 2026\n\n   Valid 081200Z - 091200Z\n\n   ...NO THUNDERSTORM AREAS FORECAST...\n\n   ...SUMMARY...\n   Severe thunderstorms are not expected across the continental United\n   States on Tuesday.\n\n   ...Synopsis...\n   A pair of mid-level troughs will amplify across the Southern Plains\n   and northern Rockies, reinforcing surface high pressure and\n   large-scale subsidence across much of the CONUS, effectively\n   limiting thunderstorm development over most locales. A couple of\n   lightning flashes may occur over the northern Cascades with the\n   passage of a subtle wave, accompanied with some cooling aloft. A\n   stray thunderstorm may also form over the central/southern FL\n   Peninsula amid ample low-level moisture and cold temperatures aloft,\n   but with negligible ascent. In both areas though, thunder coverage\n   appears too low to warrant 10 percent thunderstorm probabilities at\n   this time.\n\n   ..Squitieri.. 12/07/2026\n\n   CLICK TO GET WUUS02 PTSDY2 PRODUCT\n\n   NOTE: THE NEXT DAY 2 OUTLOOK IS SCHEDULED BY 1730Z"
+    },
+    "day3": {
+     "issued_central": "Mon Dec 7 2:18 AM CST",
+     "valid_central": "Wed Dec 9 6:00 AM CST",
+     "expires_central": "Thu Dec 10 6:00 AM CST",
+     "issue_utc": "202612070818",
+     "franklin_county": "None",
+     "coverage_area_highest": "None",
+     "by_county": {
+      "Franklin, Alabama (Russellville)": "None",
+      "Colbert, Alabama (Tuscumbia)": "None",
+      "Lauderdale, Alabama (Florence)": "None",
+      "Lawrence, Alabama (Moulton)": "None",
+      "Marion, Alabama (Hamilton)": "None",
+      "Winston, Alabama (Double Springs)": "None",
+      "Limestone, Alabama (Athens)": "None",
+      "Morgan, Alabama (Decatur)": "None",
+      "Cullman, Alabama (Cullman)": "None",
+      "Walker, Alabama (Jasper)": "None",
+      "Fayette, Alabama (Fayette)": "None",
+      "Lamar, Alabama (Vernon)": "None",
+      "Tishomingo, Mississippi (Iuka)": "None",
+      "Alcorn, Mississippi (Corinth)": "None",
+      "Itawamba, Mississippi (Fulton)": "None",
+      "Lee, Mississippi (Tupelo)": "None",
+      "Monroe, Mississippi (Aberdeen)": "None",
+      "Pontotoc, Mississippi (Pontotoc)": "None",
+      "Prentiss, Mississippi (Booneville)": "None",
+      "Union, Mississippi (New Albany)": "None",
+      "Chickasaw, Mississippi (Houston)": "None",
+      "Tippah, Mississippi (Ripley)": "None",
+      "Giles, Tennessee (Pulaski)": "None",
+      "Hardin, Tennessee (Savannah)": "None",
+      "Lawrence, Tennessee (Lawrenceburg)": "None",
+      "McNairy, Tennessee (Selmer)": "None",
+      "Wayne, Tennessee (Waynesboro)": "None"
+     },
+     "probabilities": {
+      "prob": {
+       "franklin_county": {
+        "percent": 0,
+        "significant": false
+       },
+       "coverage_area_highest_percent": 0,
+       "coverage_area_significant": false
+      }
+     },
+     "discussion": "SPC AC 070818\n\n   Day 3 Convective Outlook  \n   NWS Storm Prediction Center Norman OK\n   0218 AM CST Mon Dec 07 2026\n\n   Valid 091200Z - 101200Z\n\n   ...NO THUNDERSTORM AREAS FORECAST...\n\n   ...SUMMARY...\n   Severe thunderstorms are not expected across the Continental United\n   States on Wednesday.\n\n   ...Synopsis...\n   A positively tilted mid-level trough over the northern Rockies will\n   rapidly translate southeastward and begin merging with a slower\n   eastward progressing upper trough over the southeastern CONUS on\n   Wednesday. Surface high pressure and accompanying stable air will\n   linger over the most of the CONUS, limiting thunderstorm potential.\n   Richer low-level moisture will be confined to the Gulf, with\n   associated thunderstorm potential remaining offshore. A couple of\n   thunderstorms may approach the northern FL Peninsula within the\n   06-12Z Thursday period, but given scant buoyancy, confidence in this\n   scenario is low at this time.\n\n   ..Squitieri.. 12/07/2026\n\n   CLICK TO GET WUUS03 PTSDY3 PRODUCT\n\n   NOTE: THE NEXT DAY 3 OUTLOOK IS SCHEDULED BY 1930Z"
+    }
+   }
+  },
+  "nws_alerts": {
+   "fetched_at": "2026-12-07T09:45:59Z",
+   "ok": true,
+   "data": [
+    {
+     "event": "Flood Warning",
+     "severity": "Severe",
+     "headline": "Flood Warning issued December 7 at 3:07AM CST until December 7 at 11:01AM CST by NWS Memphis TN",
+     "sender": "NWS Memphis TN",
+     "our_counties": [
+      "Union, Mississippi"
+     ],
+     "sent": "2026-12-07T03:07:00-06:00",
+     "onset": "2026-12-07T03:07:00-06:00",
+     "ends": "2026-12-07T11:01:00-06:00",
+     "description": "...The Flood Warning is extended for the following rivers in\nMississippi...\n\nLittle Tallahatchie Canal at Etta affecting Lafayette, Union and\nMarshall Counties.\n\n* WHAT...Minor flooding is occurring.\n\n* WHERE...Little Tallahatchie Canal at Etta.\n\n* WHEN...Until this morning.\n\n* IMPACTS...At 26.0 feet, County Road 47 near Mud Creek and Mill\nCreek has 6 to 12 inches of water over it. Several thousand acres\nof cropland are flooded.\n\n* ADDITIONAL DETAILS...\n- At 3:00 AM CST Monday the stage was 25.8 feet.\n- Bankfull stage is 20.0 feet.\n- Recent Activity...The maximum river stage in the 24 hours ending\nat 3:00 AM CST Monday was 25.8 feet.\n- Forecast...The river is expected to fall below flood stage early\nthis morning and continue falling to 12.5 feet Friday evening.\n- Flood stage is 25.0 feet.\n- Flood History...This crest compares to a previous crest of 25.8\nfeet on 03/10/1992.\n- http://www.w"
+    },
+    {
+     "event": "Flood Warning",
+     "severity": "Severe",
+     "headline": "Flood Warning issued December 6 at 7:28PM CST until December 11 at 10:17AM CST by NWS Memphis TN",
+     "sender": "NWS Memphis TN",
+     "our_counties": [
+      "Monroe, Mississippi"
+     ],
+     "sent": "2026-12-06T19:28:00-06:00",
+     "onset": "2026-12-07T13:12:00-06:00",
+     "ends": "2026-12-11T10:17:00-06:00",
+     "description": "...The Flood Warning is extended for the following rivers in\nMississippi...\n\nButtahatchie River near Aberdeen affecting Lowndes and Monroe\nCounties.\n\nFor the Buttahatchie River...including Aberdeen...Minor flooding is\nforecast.\n\n* WHAT...Minor flooding is forecast.\n\n* WHERE...Buttahatchie River near Aberdeen.\n\n* WHEN...From Monday afternoon to Friday morning.\n\n* IMPACTS...At 15.0 feet, Water is covering a portion of Air Base\nRoad located on the west bank of the river. Low-lying farmland is\nflooded.\n\n* ADDITIONAL DETAILS...\n- At 6:30 PM CST Sunday the stage was 9.6 feet.\n- Bankfull stage is 13.0 feet.\n- Forecast...The river will rise above flood stage early tomorrow\nafternoon to 14.1 feet early Tuesday afternoon. It will then fall\nearly Wednesday morning. It will rise to 14.6 feet Thursday\nmorning. It will then fall below flood stage early Friday\nmorning.\n- Flood stage is 13.0 feet.\n- htt"
+    }
+   ]
+  },
+  "nws_franklin_county": {
+   "fetched_at": "2026-12-07T09:45:59Z",
+   "ok": true,
+   "data": {
+    "office": "HUN",
+    "grid": "22,30",
+    "forecast_issued": "2026-12-07T08:50:17+00:00",
+    "forecast": [
+     {
+      "name": "Overnight",
+      "temp_f": 44,
+      "pop": 1,
+      "wind": "NNW 5 to 10 mph",
+      "short": "Mostly Cloudy",
+      "detailed": "Mostly cloudy, with a low around 44. North northwest wind 5 to 10 mph, with gusts as high as 20 mph."
+     },
+     {
+      "name": "Monday",
+      "temp_f": 53,
+      "pop": 0,
+      "wind": "N 5 to 10 mph",
+      "short": "Partly Sunny",
+      "detailed": "Partly sunny, with a high near 53. North wind 5 to 10 mph, with gusts as high as 25 mph."
+     },
+     {
+      "name": "Monday Night",
+      "temp_f": 29,
+      "pop": 0,
+      "wind": "NNE 0 to 5 mph",
+      "short": "Mostly Clear",
+      "detailed": "Mostly clear, with a low around 29. North northeast wind 0 to 5 mph."
+     },
+     {
+      "name": "Tuesday",
+      "temp_f": 55,
+      "pop": 0,
+      "wind": "NE 0 to 5 mph",
+      "short": "Partly Sunny",
+      "detailed": "Partly sunny, with a high near 55. Northeast wind 0 to 5 mph."
+     },
+     {
+      "name": "Tuesday Night",
+      "temp_f": 36,
+      "pop": 1,
+      "wind": "0 mph",
+      "short": "Mostly Cloudy",
+      "detailed": "Mostly cloudy, with a low around 36. North northeast wind around 0 mph."
+     },
+     {
+      "name": "Wednesday",
+      "temp_f": 53,
+      "pop": 25,
+      "wind": "SW 0 to 5 mph",
+      "short": "Mostly Cloudy then Chance Rain Showers",
+      "detailed": "A chance of rain showers after noon. Mostly cloudy, with a high near 53. Chance of precipitation is 30%."
+     },
+     {
+      "name": "Wednesday Night",
+      "temp_f": 35,
+      "pop": 22,
+      "wind": "0 mph",
+      "short": "Slight Chance Rain Showers then Mostly Cloudy",
+      "detailed": "A slight chance of rain showers before midnight. Mostly cloudy, with a low around 35. Chance of precipitation is 20%."
+     },
+     {
+      "name": "Thursday",
+      "temp_f": 52,
+      "pop": 1,
+      "wind": "W 0 to 15 mph",
+      "short": "Mostly Sunny",
+      "detailed": "Mostly sunny, with a high near 52."
+     },
+     {
+      "name": "Thursday Night",
+      "temp_f": 31,
+      "pop": 3,
+      "wind": "WNW 5 to 10 mph",
+      "short": "Mostly Clear",
+      "detailed": "Mostly clear, with a low around 31."
+     },
+     {
+      "name": "Friday",
+      "temp_f": 53,
+      "pop": 0,
+      "wind": "WSW 0 to 5 mph",
+      "short": "Sunny",
+      "detailed": "Sunny, with a high near 53."
+     }
+    ],
+    "grid_updated": "2026-12-07T08:50:17+00:00",
+    "three_hourly": [
+     {
+      "time_central": "Mon 3 AM",
+      "temp_f": 52,
+      "feels_like_f": 52,
+      "dewpoint_f": 49,
+      "rain_chance_pct": 1,
+      "wind_mph": 7,
+      "wind_dir_deg": 340,
+      "gust_mph": 17,
+      "sky_cover_pct": 74,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Mon 6 AM",
+      "temp_f": 48,
+      "feels_like_f": 43,
+      "dewpoint_f": 46,
+      "rain_chance_pct": 0,
+      "wind_mph": 10,
+      "wind_dir_deg": 350,
+      "gust_mph": 21,
+      "sky_cover_pct": 76,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Mon 9 AM",
+      "temp_f": 49,
+      "feels_like_f": 45,
+      "dewpoint_f": 45,
+      "rain_chance_pct": 0,
+      "wind_mph": 10,
+      "wind_dir_deg": 10,
+      "gust_mph": 20,
+      "sky_cover_pct": 87,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Mon 12 PM",
+      "temp_f": 51,
+      "feels_like_f": 51,
+      "dewpoint_f": 41,
+      "rain_chance_pct": 0,
+      "wind_mph": 9,
+      "wind_dir_deg": 10,
+      "gust_mph": 16,
+      "sky_cover_pct": 57,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Mon 3 PM",
+      "temp_f": 52,
+      "feels_like_f": 52,
+      "dewpoint_f": 37,
+      "rain_chance_pct": 0,
+      "wind_mph": 9,
+      "wind_dir_deg": 10,
+      "gust_mph": 16,
+      "sky_cover_pct": 19,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Mon 6 PM",
+      "temp_f": 45,
+      "feels_like_f": 43,
+      "dewpoint_f": 35,
+      "rain_chance_pct": 0,
+      "wind_mph": 5,
+      "wind_dir_deg": 20,
+      "gust_mph": 14,
+      "sky_cover_pct": 11,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Mon 9 PM",
+      "temp_f": 39,
+      "feels_like_f": 37,
+      "dewpoint_f": 33,
+      "rain_chance_pct": 0,
+      "wind_mph": 3,
+      "wind_dir_deg": 30,
+      "gust_mph": 13,
+      "sky_cover_pct": 17,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Tue 12 AM",
+      "temp_f": 34,
+      "feels_like_f": 34,
+      "dewpoint_f": 32,
+      "rain_chance_pct": 0,
+      "wind_mph": 2,
+      "wind_dir_deg": 30,
+      "gust_mph": 10,
+      "sky_cover_pct": 11,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Tue 3 AM",
+      "temp_f": 32,
+      "feels_like_f": 32,
+      "dewpoint_f": 31,
+      "rain_chance_pct": 0,
+      "wind_mph": 2,
+      "wind_dir_deg": 30,
+      "gust_mph": 10,
+      "sky_cover_pct": 18,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Tue 6 AM",
+      "temp_f": 30,
+      "feels_like_f": 30,
+      "dewpoint_f": 30,
+      "rain_chance_pct": 0,
+      "wind_mph": 2,
+      "wind_dir_deg": 40,
+      "gust_mph": 10,
+      "sky_cover_pct": 14,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Tue 9 AM",
+      "temp_f": 39,
+      "feels_like_f": 37,
+      "dewpoint_f": 34,
+      "rain_chance_pct": 0,
+      "wind_mph": 3,
+      "wind_dir_deg": 50,
+      "gust_mph": 9,
+      "sky_cover_pct": 32,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Tue 12 PM",
+      "temp_f": 52,
+      "feels_like_f": 52,
+      "dewpoint_f": 38,
+      "rain_chance_pct": 0,
+      "wind_mph": 2,
+      "wind_dir_deg": 60,
+      "gust_mph": 6,
+      "sky_cover_pct": 64,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Tue 3 PM",
+      "temp_f": 55,
+      "feels_like_f": 55,
+      "dewpoint_f": 41,
+      "rain_chance_pct": 0,
+      "wind_mph": 2,
+      "wind_dir_deg": 40,
+      "gust_mph": 5,
+      "sky_cover_pct": 67,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     },
+     {
+      "time_central": "Tue 6 PM",
+      "temp_f": 47,
+      "feels_like_f": 47,
+      "dewpoint_f": 41,
+      "rain_chance_pct": 0,
+      "wind_mph": 1,
+      "wind_dir_deg": 40,
+      "gust_mph": 6,
+      "sky_cover_pct": 80,
+      "rain_in_3h": 0.0,
+      "snow_in_3h": 0.0
+     }
+    ],
+    "observation": {
+     "station": "K1M4",
+     "time": "2026-12-07T09:00:00+00:00",
+     "text": "Mostly Cloudy",
+     "temp_f": 54,
+     "dewpoint_f": 48,
+     "wind_mph": 5,
+     "gust_mph": null,
+     "wind_dir_deg": 320,
+     "wind_chill_f": null,
+     "heat_index_f": null
+    }
+   }
+  },
+  "spc_mesoscale_discussions": {
+   "fetched_at": "2026-12-07T09:46:00Z",
+   "ok": true,
+   "data": []
+  },
+  "nws_products": {
+   "fetched_at": "2026-12-07T09:46:00Z",
+   "ok": true,
+   "data": {
+    "AFD_HUN": {
+     "issued": "2026-12-07T06:12:00+00:00",
+     "text": "\n000\nFXUS64 KHUN 070612\nAFDHUN\n\nArea Forecast Discussion\nNational Weather Service Huntsville AL\n1212 AM CST Mon Dec 7 2026\n\n...New AVIATION...\n\n.KEY MESSAGES...\nUpdated at 921 PM CST Sun Dec 6 2026\n\n - Residual flooding along area rivers and streams is forecast to\n   continue overnight.\n\n - Low to medium chances for rain return Wednesday into Thursday.\n\n&&\n\n.NEAR TERM...\n(Rest of tonight and Monday)\nIssued at 921 PM CST Sun Dec 6 2026\n\nA strong system that developed along a prefrontal trough axis has\nnow moved east of the local forecast area. Precip has come to an\nend, but very heavy rainfall from earlier this afternoon \ncontinues to cause flooding impacts tonight as the water slowly\ndrains. As a result, areal flood warnings continue and local \nrivers are forecast to rise through the night. Based on sfc obs, \nthe cold front has made it into western TN as is evident by a wind\nshift to the NW and dewpoints in the upper 40s to lower 50s. The \nfront should arrive into the local forecast area overnight with \nthe main impact being gusty winds 15-20 mph.\n\nA chilly day is in store on Monday as strong CAA and breezy\nnortherly winds will keep temperatures from rising much above 50\ndegrees. Cloud cover should persist through at least the first\nhalf of the day before high pressure to our west begins to settle\nin clearing out the clouds from west to east.  \n\n&&\n\n.SHORT TERM...\n(Monday night through Wednesday night)\nIssued at 921 PM CST Sun Dec 6 2026\n\nAs the aforementioned sfc high moves into the local area, clear\nskies and light winds will make for ideal radiational cooling\nconditions. Overnight lows will drop below freezing into the upper\n20s. One thing we will have to watch is the potential for\nfog/freezing fog given very wet soils from the recent rainfall.\nNot sure how widespread the fog will be, but for now have added it\ninto our latest forecast primarily along the area rivers and in\nsheltered valleys.\n\nHigh pressure continues to shift to the east towards the Mid-\nAtlantic as an upper level trough digs down across the Rockies.\nSfc low pressure is forecast to develop along the base of the\ntrough in the western Gulf. Dry weather will persist through \nTuesday before rain chances increase as the sfc low ejects\nnortheastward into the Southeast. Latest model trends continue to\nkeep the bulk of the moisture to our south. However, blended \nguidance keeps a low to medium (20-40%) chance of showers \nWednesday afternoon into early Thursday morning with highest \nchances south of the TN River. \n\n&&\n\n.LONG TERM...\n(Thursday through Sunday) \nIssued at 921 PM CST Sun Dec 6 2026\n\nDry weather returns to the local forecast area to start the long\nterm period on Thursday. The one caveat would be a clipper system\nthat drops down across the Ohio River Valley. This may provide a\nlow chance of some light rain, especially across the Cumberland \nPlateau. Otherwise, seasonably cool weather is forecast through\nthe first half of the weekend. Expect afternoon highs in the mid\n50s Thursday and Friday and near 60F on Saturday. Overnight lows\nare forecast to drop into the upper 20s to lower 30s. Another\nshortwave is progged to eject northeast out of Texas towards the\nTennessee Valley on Sunday. This may bring another round of \nprecip to the local area, but confidence in timing with this \nfeature is low. Therefore, we will keep the blended guidance of \nlow to medium precip chances.\n\n&&\n\n.AVIATION...\n(06Z TAFS)\nIssued at 1212 AM CST Mon Dec 7 2026\n\nVFR conditions will hold out until an incoming low cloud deck \n(bringing MVFR CIGs) overspreads the region over the next couple \nof hours. These clouds and subsequent low CIGs are forecast to \npersist through the morning and begin clearing by the early \nafternoon. Otherwise, no rain is anticipated through the day. \nExpect breezy conditions and a wind shift as a cold front sweeps \nthrough the region. Westerly winds tonight will become northerly \nthrough mid-morning, with sustained winds around 10 knots or so \nand gusts up to 18 knots. Winds will then begin to subside \nthrough the late afternoon.\n\n&&\n\n.HUN WATCHES/WARNINGS/ADVISORIES...\nAL...None.\nTN...None.\n&&\n\n$$\n\nNEAR TERM...GH\nSHORT TERM....GH\nLONG TERM....GH\nAVIATION...26\n"
+    },
+    "AFD_MEG": {
+     "issued": "2026-12-07T05:23:00+00:00",
+     "text": "\n000\nFXUS64 KMEG 070523\nAFDMEG\n\nArea Forecast Discussion\nNational Weather Service Memphis TN\n1123 PM CST Sun Dec 6 2026\n\n...New DISCUSSION, AVIATION, FIRE WEATHER...\n\n.KEY MESSAGES...\nIssued at 1120 PM CST Sun Dec 6 2026\n\n- Dry and cooler weather conditions will settle over the Mid-South\n  to begin the work week.\n\n- A system along the Gulf Coast may result in a few showers\n  midweek in northern Mississippi Wednesday, but otherwise dry\n  conditions are expected through Friday.\n\n- A more organized weather system will bring a return of showers\n  and thunderstorms area-wide next weekend.\n\n&&\n\n.DISCUSSION...\n(Tonight through next Sunday)\nIssued at 1120 PM CST Sun Dec 6 2026\n\nThe weekend storm system is now behind us as a cold front shifts\nacross Alabama and the eastern two-thirds of Tennessee. Strong\nnorth winds behind the front will usher in a cooler and drier air\nmass across the Mid-South over the next 24 hours. Morning\ntemperatures will be about 20 degrees cooler today (generally in\nthe upper 30s to middle 40s) compared to Sunday, but it will take\nanother 12 to 24 hours for the coldest air to arrive. Our coldest\nmorning this week will be Tuesday, when all of the Mid-South is\nexpected to fall below freezing. Portions of West Tennessee may\ndip into the middle 20s, but most of the region should range from\nthe upper 20s to low 30s.\n\nCurrent satellite imagery shows a large area of cloud cover along\nand northwest of the Interstate 40 corridor moving rapidly to the\nsoutheast. This is associated with a shortwave rounding the base\nof the larger longwave trough moving through the Appalachians.\nExpect a cloudy but cool morning across the Mid-South. As the\nshortwave shifts east, clouds should clear the region today as\nquickly as they moved in overnight. Monday afternoon will be\nclear, cool, and breezy.\n\nTuesday into Wednesday, a deep trough will dig over the Four\nCorners area, setting up a southwesterly flow from Mexico along\nthe northern Gulf Coast. The subtropical jet will become active\nby Wednesday. A low-pressure system will likely develop along the\nnatural baroclinic zone near the east coast of Texas and then\ntrack northeast. The mean storm track should keep most showers\nand any thunderstorms to our south, though weak isentropic lift\nmay result in a few showers across northern Mississippi.\nTemperatures Wednesday through Saturday will trend a few degrees\nwarmer each day. High temperatures on Friday should reach the\n50s, with low 60s returning by Saturday.\n\nOur next potential storm system begins to develop to our west\nFriday as a synoptic trough shifts across the Rockies. Details\nare uncertain at this point, but another high-shear, low (or\nmoderate) instability system will likely impact the region over\nthe weekend.  As a result, expect another round of widespread\nshowers and thunderstorms followed by another cool-down.\n\n&&\n\n.AVIATION...\n(06Z TAFS)\nIssued at 1120 PM CST Sun Dec 6 2026\n\nExpect MVFR ceiling height to improve before sunrise at JBR and\nMEM and before noon at MKL and TUP. North winds at 10-15 kts will\nremain gusty through the morning. Wind speeds and gusts will\nslowly decrease tonight, but sustained speeds around 10 kts will\ncontinue tomorrow. Light winds are expected tomorrow night as a\nsurface high shifts over the Mississippi River Valley.\n\nAMD NOT SKED at TUP due to missing observation.\n\n&&\n\n.FIRE WEATHER...\nIssued at 1120 PM CST Sun Dec 6 2026\n\nFire weather concerns will remain minimal over the next several\ndays due to recent heavy rainfall, cooler temperatures, and high\nrelative humidity. North winds around 10 mph today will gradually\nveer and become light by Wednesday. A few showers are possible in\nnorth Mississippi Wednesday with more widespread showers and\nthunderstorms next weekend.\n\n&&\n\n\n.MEG WATCHES/WARNINGS/ADVISORIES...\nAR...None.\nMO...None.\nMS...None.\nTN...None.\n&&\n\n$$\n\nPUBLIC FORECAST...JDS\nAVIATION...JDS\n"
+    },
+    "HWO_HUN": {
+     "error": "none issued"
+    },
+    "HWO_MEG": {
+     "error": "none issued"
+    }
+   }
+  }
+ }
+}

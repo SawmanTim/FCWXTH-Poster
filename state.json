@@ -4054,34 +4054,34 @@
  "station": {
   "hilo_date": "2026-12-07",
   "hi": 55,
-  "lo": 53,
+  "lo": 52,
   "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-12-06T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796627695.9545512,
+  "last_obs_at": 1796627760.9394135,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 52.7,
-   "feelsF": 52.7,
+   "tempF": 52.5,
+   "feelsF": 52.5,
    "feels_label": "Feels Like",
-   "dewF": 52.4,
+   "dewF": 52.2,
    "humidity": 99.0,
    "pressure_in": 30.01,
-   "wind_dir": "S",
+   "wind_dir": "NW",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 55,
-   "low_today": 53,
-   "obs_local": "2026-12-07 01:14:43",
+   "low_today": 52,
+   "obs_local": "2026-12-07 01:15:54",
    "tz": "CST",
-   "saved": 1796627695
+   "saved": 1796627760
   }
  },
  "community_alerts": [

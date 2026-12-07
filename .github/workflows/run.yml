@@ -48,6 +48,7 @@ on:
       - feeds.yaml
       - requirements.txt
       - alert.py
+      - briefing.py
       - .github/workflows/run.yml
 
 permissions:
@@ -188,8 +189,12 @@ jobs:
                 echo "::warning::heartbeat ping failed (poller itself is fine)"
               fi
             fi
-            if ! git diff --quiet -- state.json; then
+            # briefing/snapshot.json (NWS/SPC relay for the Duet briefings) rides
+            # along on the same commit. `git status --porcelain` rather than
+            # `git diff` so the very first, still-untracked snapshot is seen too.
+            if [ -n "$(git status --porcelain -- state.json briefing/snapshot.json)" ]; then
               git add state.json
+              if [ -f briefing/snapshot.json ]; then git add briefing/snapshot.json; fi
               git commit -m "update state [skip ci]" >/dev/null 2>&1 || true
               # -X theirs: if state.json conflicts, keep OUR (newest) values.
               # If the rebase still fails, ABORT it — never leave conflict

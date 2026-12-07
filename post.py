@@ -1774,6 +1774,12 @@ def main() -> int:
     step("usdm", process_usdm, cfg, fb, state, seed=args.seed)
     step("spc_md", process_spc_md, cfg, fb, state, seed=args.seed)
 
+    # NWS/SPC snapshot for the private Claude Duet briefings (see briefing.py).
+    # Deliberately NOT a step(): refresh() swallows its own errors, so a NOAA
+    # outage can never count as a posting failure and fire the Facebook alarm.
+    import briefing
+    briefing.refresh(cfg, ROOT, log, dry_run=args.dry_run)
+
     if args.dry_run:
         log("Done (dry-run — state NOT saved).")
     else:

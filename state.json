@@ -3068,7 +3068,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.43b9a7646c76e1c7dee63982e80f842c27f77f00.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d70261a84e77116cd524b685c71fb16bf91f6dd7.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bcc786fc761224a1ede2da449ed4cfbee307491e.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.00ff3fe482df165a065677d050dd879c1324adfe.001.1",
@@ -3467,7 +3466,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d876729e628bb88011ef1bf43cd72bf13a904f40.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.16aae4446a7ffebeb465a5585890639c6673d309.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.97eabf3bb8a57216d28297efa9b83cf97c4012c5.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5ff237f32aa6edff50440d3bc75f96914cdb8ddd.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5ff237f32aa6edff50440d3bc75f96914cdb8ddd.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6e37d886ebc69b697f47c15e7eac61b7cc24fba1.001.1"
  ],
  "wx": {
   "Paden": {
@@ -4065,7 +4065,7 @@
   "cold": 0,
   "card_hour": "2026-12-07T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796693062.3844216,
+  "last_obs_at": 1796693135.1669686,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4074,19 +4074,19 @@
    "tempF": 37.9,
    "feelsF": 37.9,
    "feels_label": "Feels Like",
-   "dewF": 37.4,
-   "humidity": 98.0,
+   "dewF": 37.6,
+   "humidity": 99.0,
    "pressure_in": 30.31,
-   "wind_dir": "SE",
+   "wind_dir": "NW",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 64,
    "low_today": 38,
-   "obs_local": "2026-12-07 19:24:02",
+   "obs_local": "2026-12-07 19:25:32",
    "tz": "CST",
-   "saved": 1796693062
+   "saved": 1796693135
   }
  },
  "community_alerts": [

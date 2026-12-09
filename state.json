@@ -3074,7 +3074,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b046d7358716b20c1253a237b024dd56ca016336.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.501494537ce713b1106d5483a082b9d987eb3ac6.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b2914c06c53cec6c888926a1142a011a2f698475.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.15e1bdc78c1cf81eaefa72155b32e849af64e563.001.1",
@@ -3473,7 +3472,8 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.065da2c578ea27ca7bd0526e3d166ced5db87427.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6cfea7efeb577f19c6436d8c22ac8b929817b828.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1a67bdf3162c7ac43bd5541344240f629307cb09.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5eff03d3ead893e0e7898972d41c1a395e1a313c.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5eff03d3ead893e0e7898972d41c1a395e1a313c.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9ce6d5af418cc2aa410d06a306d69fd5b006db7f.001.1"
  ],
  "wx": {
   "Paden": {
@@ -4072,7 +4072,7 @@
   "cold": 0,
   "card_hour": "2026-12-09T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796835620.4361048,
+  "last_obs_at": 1796835690.8623166,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4081,19 +4081,19 @@
    "tempF": 52.2,
    "feelsF": 52.2,
    "feels_label": "Feels Like",
-   "dewF": 47.8,
-   "humidity": 85.0,
+   "dewF": 48.1,
+   "humidity": 86.0,
    "pressure_in": 30.21,
-   "wind_dir": "NE",
+   "wind_dir": "WNW",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 52,
    "low_today": 45,
-   "obs_local": "2026-12-09 11:00:07",
+   "obs_local": "2026-12-09 11:01:19",
    "tz": "CST",
-   "saved": 1796835620
+   "saved": 1796835690
   }
  },
  "community_alerts": [

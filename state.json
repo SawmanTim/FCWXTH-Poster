@@ -2359,7 +2359,8 @@
   "1f71cfa492e0caddd2727387cfbfbec8",
   "f88c34bae94cf1b0888fd114848c755b",
   "c7b6120ffb584ecce6962bff42147f7d",
-  "d7e8b8ecd3ef6b799ab9ee23eaf2356e"
+  "d7e8b8ecd3ef6b799ab9ee23eaf2356e",
+  "10f90fc7847d17d51fd207cf38cf37a7"
  ],
  "https://rss.app/feeds/eUaNPnoNqUFJFUYv.xml": [
   "ef354fda682a7577253ab06ef0284f7a",
@@ -3484,7 +3485,7 @@
   },
   "Franklin": {
    "cond": "light rain",
-   "temp": 50,
+   "temp": 46,
    "sun_date": "2026-12-08",
    "station_id": "K1M4"
   }
@@ -3602,7 +3603,7 @@
   "us6000ufsm",
   "ci41586944"
  ],
- "apod_fetch_ts": 1796845563.6619952,
+ "apod_fetch_ts": 1796845912.5672154,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4072,28 +4073,28 @@
   "cold": 0,
   "card_hour": "2026-12-09T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796848528.7532177,
+  "last_obs_at": 1796848600.843395,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 47.1,
-   "feelsF": 47.1,
+   "tempF": 46.9,
+   "feelsF": 46.9,
    "feels_label": "Feels Like",
-   "dewF": 46.8,
+   "dewF": 46.6,
    "humidity": 99.0,
    "pressure_in": 30.16,
-   "wind_dir": "ESE",
-   "wind_mph": 1.0,
-   "gust_mph": 2.0,
+   "wind_dir": "SSW",
+   "wind_mph": 2.0,
+   "gust_mph": 4.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 54,
    "low_today": 45,
-   "obs_local": "2026-12-09 14:35:12",
+   "obs_local": "2026-12-09 14:36:23",
    "tz": "CST",
-   "saved": 1796848528
+   "saved": 1796848600
   }
  },
  "community_alerts": [

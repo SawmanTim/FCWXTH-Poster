@@ -3482,13 +3482,13 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "clear",
+   "cond": "",
    "temp": 36,
    "sun_date": "2026-12-09",
    "station_id": "KCRX"
   },
   "Franklin": {
-   "cond": "cloudy",
+   "cond": "",
    "temp": 41,
    "sun_date": "2026-12-09",
    "station_id": "K1M4"
@@ -4077,7 +4077,7 @@
   "cold": 0,
   "card_hour": "2026-12-09T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796880603.9149952,
+  "last_obs_at": 1796880687.007539,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4096,9 +4096,9 @@
    "precip_accum": 0.01,
    "high_today": 54,
    "low_today": 40,
-   "obs_local": "2026-12-09 23:29:48",
+   "obs_local": "2026-12-09 23:31:18",
    "tz": "CST",
-   "saved": 1796880603
+   "saved": 1796880687
   }
  },
  "community_alerts": [

@@ -1185,7 +1185,6 @@
   "0a6cb9ae28affc0ca657b4d98558fac0"
  ],
  "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml": [
-  "6a71ae0ff6a86336af72299059a3a3a3",
   "86cf17bd8a9f363fd80f3f3b2f2cd559",
   "01e7dc39ab9b82bd64ad8162d0b011f1",
   "a996cb8e840f884d407eb85bbf911513",
@@ -1584,7 +1583,8 @@
   "43a8789091dc4811f794ee7f7da8dbe4",
   "e2778a021d598d6c40a36f10f8a4f045",
   "4ceb689b750139939c75622d8cffe6f9",
-  "704b93af2d881d42d87200931dd34b61"
+  "704b93af2d881d42d87200931dd34b61",
+  "e7750e780751377e74a934158af8a10c"
  ],
  "https://rss.app/feeds/hfPdH4pNvoCWmLsu.xml": [
   "76e6e3b05f1c1b151050f79a224be8e2",
@@ -3495,7 +3495,7 @@
   },
   "Franklin": {
    "cond": "clear",
-   "temp": 30,
+   "temp": 28,
    "sun_date": "2026-12-10",
    "station_id": "K1M4"
   }
@@ -4084,7 +4084,7 @@
   "cold": 1,
   "card_hour": "2026-12-11T06",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1796992893.0954256,
+  "last_obs_at": 1796992991.6700664,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4096,16 +4096,16 @@
    "dewF": 27.8,
    "humidity": 99.0,
    "pressure_in": 30.26,
-   "wind_dir": "S",
+   "wind_dir": "SSE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 35,
    "low_today": 28,
-   "obs_local": "2026-12-11 06:40:21",
+   "obs_local": "2026-12-11 06:43:03",
    "tz": "CST",
-   "saved": 1796992893
+   "saved": 1796992991
   }
  },
  "community_alerts": [

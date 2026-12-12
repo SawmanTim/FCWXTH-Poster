@@ -3622,7 +3622,7 @@
   "ci41586944",
   "aka2026yltogv"
  ],
- "apod_fetch_ts": 1797106753.441238,
+ "apod_fetch_ts": 1797107113.7127004,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4092,28 +4092,28 @@
   "cold": 0,
   "card_hour": "2026-12-12T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797109724.1564593,
+  "last_obs_at": 1797109790.5025134,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 60.3,
-   "feelsF": 60.3,
+   "tempF": 60.1,
+   "feelsF": 60.1,
    "feels_label": "Feels Like",
-   "dewF": 44.5,
+   "dewF": 44.3,
    "humidity": 56.0,
    "pressure_in": 30.15,
    "wind_dir": "SSW",
-   "wind_mph": 2.0,
+   "wind_mph": 4.0,
    "gust_mph": 6.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 63,
    "low_today": 35,
-   "obs_local": "2026-12-12 15:08:39",
+   "obs_local": "2026-12-12 15:09:32",
    "tz": "CST",
-   "saved": 1797109724
+   "saved": 1797109790
   }
  },
  "community_alerts": [

@@ -1031,6 +1031,23 @@ def _raise_alert(title: str, body: str, label: str) -> bool:
         return False
 
 
+def _resolve_alert(label: str, comment: str) -> None:
+    """Close the label's open alarm issue once the problem has cleared.
+
+    WHY: an open issue dedupes every later alarm of its label. On 2026-11-30
+    the station came back but issue #7 stayed open, so the next 12 days of
+    station alarms would have been swallowed. Closing it ourselves re-arms
+    the alarm, and the closing @mention tells Tim it's fixed. Never fatal."""
+    if not (os.environ.get("GH_TOKEN") and os.environ.get("GITHUB_REPOSITORY")):
+        return
+    try:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("alert.py")),
+                        "--resolve", "--label", label, "--comment", comment],
+                       check=True, timeout=60)
+    except (subprocess.SubprocessError, OSError) as exc:
+        log(f"  [station] closing the {label} issue failed: {scrub_secrets(exc)}")
+
+
 def _station_flap_watch(stt: dict, sc: dict) -> None:
     """Warn when the station keeps dropping out and coming back.
 
@@ -1272,11 +1289,18 @@ def process_station(cfg, fb, state, *, seed):
                 if time.time() - ts < window_h * 3600]:
             stt["flap_alerted"] = False
             log("[station] steady again — flap alarm re-armed")
+            _resolve_alert("station-flapping",
+                           f"The weather station has been steady for {window_h} "
+                           "hours with no dropouts.")
     # Fresh data again — re-arm the alarm so the NEXT outage also notifies.
-    if stt.pop("offline_alerted", None):
-        log("[station] back online — observations are fresh again")
     tz = ZoneInfo(sc.get("tz", "America/Chicago"))
     now = datetime.now(tz)
+    if stt.pop("offline_alerted", None):
+        log("[station] back online — observations are fresh again")
+        _resolve_alert("station-offline",
+                       "The weather station is back online — fresh reading at "
+                       f"{now.strftime('%I:%M %p').lstrip('0')} "
+                       f"{now.strftime('%m/%d')}. Station posts have resumed.")
     page = sc.get("page", "FCWXTH")
     loc = sc.get("location", "")
     attribution = sc.get("attribution", "")

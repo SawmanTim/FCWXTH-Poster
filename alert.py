@@ -4,9 +4,11 @@ repo owner. GitHub Mobile pushes @mentions to the phone immediately, so this
 acts like an instant text message the moment a cycle fails (no waiting for the
 6-hour job window to end).
 
-Skips creating a duplicate if an alert issue is already open, so a long outage
-raises ONE alarm, not one per minute. Close the issue after fixing; a fresh one
-opens automatically if posting ever fails again.
+Never opens a duplicate: if an alert issue is already open, it COMMENTS on it
+instead (another phone buzz), at most once per RENOTIFY_HOURS — so an open
+issue can't silence a new alarm, and a long outage can't spam either.
+`--resolve --label X --comment "..."` closes X's open issue(s) when the
+problem clears; post.py does that for the station alarms.
 
 Called from run.yml. Needs env GH_TOKEN (the workflow's github.token) and the
 workflow permission `issues: write`. Pass --test for a harmless test alert;
@@ -22,6 +24,7 @@ import os
 import re
 import sys
 import urllib.request
+from datetime import datetime, timezone
 
 
 def error_excerpt(path: str, limit: int = 2500) -> str:
@@ -59,16 +62,61 @@ LOG_PATH = _arg("--log")
 LABEL = _arg("--label", "poster-alert")
 CUSTOM_TITLE = _arg("--title")
 CUSTOM_BODY = _arg("--body")
-
-# One alarm at a time: if an alert issue is already open, don't pile on.
-req = urllib.request.Request(f"{API}?state=open&labels={LABEL}", headers=HDRS)
-if json.load(urllib.request.urlopen(req, timeout=30)):
-    print("alert issue already open — not creating another")
-    sys.exit(0)
+# --resolve closes this label's open issue(s) with --comment as the closing
+# note. post.py calls it the moment the problem clears (station back online).
+RESOLVE = "--resolve" in sys.argv
+RESOLVE_COMMENT = _arg("--comment")
+# An open issue must never silence an alarm for good (2026-11-30 incident: the
+# station came back, nobody closed issue #7, and every later station alarm
+# was swallowed for 12 days). So an alarm that fires while an old issue is
+# still open COMMENTS on it (the @mention buzzes the phone) instead of
+# skipping -- but at most once per this many hours, so a long outage that
+# re-fires can't turn into a comment storm.
+RENOTIFY_HOURS = 6
 
 owner = REPO.split("/")[0]
 run_url = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
            f"{REPO}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
+
+
+def _call(url: str, payload: dict | None = None, method: str | None = None):
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(url, data=data, headers=HDRS, method=method)
+    return json.load(urllib.request.urlopen(req, timeout=30))
+
+
+open_issues = _call(f"{API}?state=open&labels={LABEL}")
+
+if RESOLVE:
+    for iss in open_issues:
+        _call(f"{API}/{iss['number']}/comments",
+              {"body": f"@{owner} — ✅ {RESOLVE_COMMENT}\n\n"
+                       "Closed automatically; a new alarm opens if it happens "
+                       f"again.\n\nRun: {run_url}"})
+        _call(f"{API}/{iss['number']}",
+              {"state": "closed", "state_reason": "completed"}, method="PATCH")
+        print(f"alert issue #{iss['number']} resolved and closed")
+    if not open_issues:
+        print(f"no open {LABEL} issue — nothing to resolve")
+    sys.exit(0)
+
+if open_issues:
+    iss = open_issues[0]
+    updated = datetime.strptime(iss["updated_at"], "%Y-%m-%dT%H:%M:%SZ") \
+        .replace(tzinfo=timezone.utc)
+    age_h = (datetime.now(timezone.utc) - updated).total_seconds() / 3600
+    if age_h < RENOTIFY_HOURS:
+        print(f"alert issue #{iss['number']} already open and recent "
+              f"({age_h:.1f}h) — not notifying again")
+        sys.exit(0)
+    what = CUSTOM_TITLE or ("TEST alarm" if TEST else "posting FAILURE")
+    _call(f"{API}/{iss['number']}/comments",
+          {"body": f"@{owner} — ⚠️ this alarm fired AGAIN ({what}) while this "
+                   f"issue was still open (last activity {age_h:.0f}h ago). "
+                   "If the earlier problem was fixed, this is a NEW one.\n\n"
+                   f"Run: {run_url}"})
+    print(f"alert issue #{iss['number']} still open — re-notified with a comment")
+    sys.exit(0)
 
 if CUSTOM_TITLE:
     title = CUSTOM_TITLE

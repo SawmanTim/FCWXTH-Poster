@@ -36,7 +36,10 @@ Diagnostics: `wu_test.py` (Weather Underground pull), `acurite_test.py`
   public weather-safety page. `fetch_wu_station` enforces a staleness limit.
 - **Alarms dedupe by label**, one per label: `poster-alert` (posting failure),
   `station-offline`, `station-battery`, `station-signal`. Never share a label
-  between unrelated failures — an open issue silences the others.
+  between unrelated failures — an open issue silences the others. Since
+  2026-12-12 an open issue no longer silences its OWN label forever: a repeat
+  alarm comments on it (max once per 6h, `RENOTIFY_HOURS`), and the station
+  alarms close their own issue on recovery (`_resolve_alert`, `alert.py --resolve`).
 - **"No data" is not "all clear."** `_heat_level_hyst` won't let a blank sample
   de-arm a heat/cold tier, and `_aggregate` won't let an unreadable sensor value
   count as a recovery. Preserve that three-state logic in anything you add.

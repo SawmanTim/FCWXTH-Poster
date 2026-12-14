@@ -3500,7 +3500,7 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "cloudy",
+   "cond": "",
    "temp": 54,
    "sun_date": "2026-12-13",
    "station_id": "KCRX"
@@ -3686,10 +3686,6 @@
  ],
  "usdm_week": "2026-W50",
  "spc_md": [
-  "https://www.spc.noaa.gov/products/md/md2233.html/20260904",
-  "https://www.spc.noaa.gov/products/md/md2234.html/20260904",
-  "https://www.spc.noaa.gov/products/md/md2235.html/20260904",
-  "https://www.spc.noaa.gov/products/md/md2236.html/20260904",
   "https://www.spc.noaa.gov/products/md/md2237.html/20260905",
   "https://www.spc.noaa.gov/products/md/20260905",
   "https://www.spc.noaa.gov/products/md/md2238.html/20260905",
@@ -4085,7 +4081,11 @@
   "https://www.spc.noaa.gov/products/md/md2532.html/20261213",
   "https://www.spc.noaa.gov/products/md/md2533.html/20261213",
   "https://www.spc.noaa.gov/products/md/md2534.html/20261213",
-  "https://www.spc.noaa.gov/products/md/md2535.html/20261213"
+  "https://www.spc.noaa.gov/products/md/md2535.html/20261213",
+  "https://www.spc.noaa.gov/products/md/md2533.html/20261214",
+  "https://www.spc.noaa.gov/products/md/md2534.html/20261214",
+  "https://www.spc.noaa.gov/products/md/md2535.html/20261214",
+  "https://www.spc.noaa.gov/products/md/md2536.html/20261214"
  ],
  "apod_date": "2026-11-30",
  "station": {
@@ -4097,7 +4097,7 @@
   "cold": 0,
   "card_hour": "2026-12-13T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797208146.8019629,
+  "last_obs_at": 1797208216.1071749,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4116,9 +4116,9 @@
    "precip_accum": 0.0,
    "high_today": 60,
    "low_today": 49,
-   "obs_local": "2026-12-13 18:28:53",
+   "obs_local": "2026-12-13 18:30:05",
    "tz": "CST",
-   "saved": 1797208146
+   "saved": 1797208216
   }
  },
  "community_alerts": [

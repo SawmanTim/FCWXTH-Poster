@@ -3627,7 +3627,7 @@
   "aka2026yltogv",
   "us7000u61t"
  ],
- "apod_fetch_ts": 1797234136.8119414,
+ "apod_fetch_ts": 1797234458.8450685,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4097,16 +4097,16 @@
   "cold": 0,
   "card_hour": "2026-12-13T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797237093.8988273,
+  "last_obs_at": 1797237157.5424895,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 56.5,
-   "feelsF": 56.5,
+   "tempF": 56.3,
+   "feelsF": 56.3,
    "feels_label": "Feels Like",
-   "dewF": 56.2,
+   "dewF": 56.0,
    "humidity": 99.0,
    "pressure_in": 29.8,
    "wind_dir": "E",
@@ -4116,9 +4116,9 @@
    "precip_accum": 0.0,
    "high_today": 57,
    "low_today": 56,
-   "obs_local": "2026-12-14 02:30:25",
+   "obs_local": "2026-12-14 02:31:20",
    "tz": "CST",
-   "saved": 1797237093
+   "saved": 1797237157
   }
  },
  "community_alerts": [

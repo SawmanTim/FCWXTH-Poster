@@ -3507,7 +3507,7 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "",
+   "cond": "clear",
    "temp": 43,
    "sun_date": "2026-12-14",
    "station_id": "KCRX"
@@ -3634,7 +3634,7 @@
   "aka2026yltogv",
   "us7000u61t"
  ],
- "apod_fetch_ts": 1797355128.718763,
+ "apod_fetch_ts": 1797355455.0327606,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4104,16 +4104,16 @@
   "cold": 0,
   "card_hour": "2026-12-15T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797358087.0206306,
+  "last_obs_at": 1797358152.7857122,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 47.8,
-   "feelsF": 47.8,
+   "tempF": 47.5,
+   "feelsF": 47.5,
    "feels_label": "Feels Like",
-   "dewF": 35.8,
+   "dewF": 35.5,
    "humidity": 63.0,
    "pressure_in": 30.05,
    "wind_dir": "WNW",
@@ -4123,9 +4123,9 @@
    "precip_accum": 0.02,
    "high_today": 52,
    "low_today": 33,
-   "obs_local": "2026-12-15 12:06:45",
+   "obs_local": "2026-12-15 12:09:09",
    "tz": "CST",
-   "saved": 1797358087
+   "saved": 1797358152
   }
  },
  "community_alerts": [

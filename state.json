@@ -3637,7 +3637,7 @@
   "aka2026yltogv",
   "us7000u61t"
  ],
- "apod_fetch_ts": 1797387283.1802025,
+ "apod_fetch_ts": 1797387645.1311827,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4107,7 +4107,7 @@
   "cold": 1,
   "card_hour": "2026-12-15T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797390278.4761703,
+  "last_obs_at": 1797390344.5112023,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4126,9 +4126,9 @@
    "precip_accum": 0.02,
    "high_today": 52,
    "low_today": 32,
-   "obs_local": "2026-12-15 21:04:22",
+   "obs_local": "2026-12-15 21:05:34",
    "tz": "CST",
-   "saved": 1797390278
+   "saved": 1797390344
   }
  },
  "community_alerts": [

@@ -3698,7 +3698,8 @@
   "2026-11-24 14:19:26.753|A20F",
   "2026-11-25 08:33:12.430|A20F",
   "2026-12-01 15:20:22.033|A20F",
-  "2026-12-02 17:03:10.203|A20F"
+  "2026-12-02 17:03:10.203|A20F",
+  "2026-12-17 08:36:08.173|A20F"
  ],
  "usdm_week": "2026-W50",
  "spc_md": [
@@ -4113,7 +4114,7 @@
   "cold": 0,
   "card_hour": "2026-12-16T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797496585.9303386,
+  "last_obs_at": 1797496649.5609224,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
@@ -4125,16 +4126,16 @@
    "dewF": 34.9,
    "humidity": 81.0,
    "pressure_in": 30.22,
-   "wind_dir": "SSW",
+   "wind_dir": "SW",
    "wind_mph": 2.0,
    "gust_mph": 4.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 40,
    "low_today": 38,
-   "obs_local": "2026-12-17 02:35:02",
+   "obs_local": "2026-12-17 02:36:14",
    "tz": "CST",
-   "saved": 1797496585
+   "saved": 1797496649
   }
  },
  "community_alerts": [

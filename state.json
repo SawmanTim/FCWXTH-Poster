@@ -3654,7 +3654,7 @@
   "attq8rv9",
   "us7000u727"
  ],
- "apod_fetch_ts": 1797630069.0903928,
+ "apod_fetch_ts": 1797630404.968301,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4128,28 +4128,28 @@
   "cold": 0,
   "card_hour": "2026-12-18T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797633033.0052984,
+  "last_obs_at": 1797633101.818717,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 42.4,
-   "feelsF": 42.4,
+   "tempF": 42.3,
+   "feelsF": 42.3,
    "feels_label": "Feels Like",
-   "dewF": 32.2,
-   "humidity": 67.0,
+   "dewF": 32.5,
+   "humidity": 68.0,
    "pressure_in": 30.16,
-   "wind_dir": "ESE",
+   "wind_dir": "ENE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 54,
    "low_today": 26,
-   "obs_local": "2026-12-18 16:30:18",
+   "obs_local": "2026-12-18 16:31:31",
    "tz": "CST",
-   "saved": 1797633033
+   "saved": 1797633101
   }
  },
  "community_alerts": [

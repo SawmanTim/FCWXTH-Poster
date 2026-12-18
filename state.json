@@ -3528,7 +3528,7 @@
   "Paden": {
    "cond": "",
    "temp": 48,
-   "sun_date": "2026-12-17",
+   "sun_date": "2026-12-18",
    "station_id": "KCRX"
   },
   "Franklin": {
@@ -4128,28 +4128,28 @@
   "cold": 0,
   "card_hour": "2026-12-18T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797633852.5968833,
+  "last_obs_at": 1797633921.5618527,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 41.0,
-   "feelsF": 41.0,
+   "tempF": 40.8,
+   "feelsF": 40.8,
    "feels_label": "Feels Like",
-   "dewF": 32.3,
+   "dewF": 32.1,
    "humidity": 71.0,
    "pressure_in": 30.17,
-   "wind_dir": "NNW",
+   "wind_dir": "NW",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 54,
    "low_today": 26,
-   "obs_local": "2026-12-18 16:44:06",
+   "obs_local": "2026-12-18 16:45:18",
    "tz": "CST",
-   "saved": 1797633852
+   "saved": 1797633921
   }
  },
  "community_alerts": [

@@ -2405,7 +2405,8 @@
   "66878ecae6eade602c0f3c54fb1360c1",
   "effdbdd3792f0087c17d868bdae7d106",
   "0e972843999d8f4401223cc03d4158a4",
-  "a058f0c39138bc79977f5662b13a33b6"
+  "a058f0c39138bc79977f5662b13a33b6",
+  "7a79a8df424654b5de2f4c9d8155314a"
  ],
  "https://rss.app/feeds/eUaNPnoNqUFJFUYv.xml": [
   "ef354fda682a7577253ab06ef0284f7a",
@@ -4119,35 +4120,35 @@
  "apod_date": "2026-11-30",
  "station": {
   "hilo_date": "2026-12-18",
-  "hi": 49,
+  "hi": 50,
   "lo": 26,
   "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-12-18T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797610789.9745102,
+  "last_obs_at": 1797610882.9816813,
   "was_offline": false,
   "outage_starts": [
    1796015480.415009
   ],
   "live": {
-   "tempF": 49.1,
-   "feelsF": 49.1,
-   "feels_label": "Feels Like",
-   "dewF": 37.8,
-   "humidity": 65.0,
+   "tempF": 50.0,
+   "feelsF": 48.9,
+   "feels_label": "Wind Chill",
+   "dewF": 38.3,
+   "humidity": 64.0,
    "pressure_in": 30.26,
    "wind_dir": "ENE",
-   "wind_mph": 0.0,
-   "gust_mph": 0.0,
+   "wind_mph": 4.0,
+   "gust_mph": 4.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
-   "high_today": 49,
+   "high_today": 50,
    "low_today": 26,
-   "obs_local": "2026-12-18 10:18:35",
+   "obs_local": "2026-12-18 10:21:19",
    "tz": "CST",
-   "saved": 1797610789
+   "saved": 1797610882
   }
  },
  "community_alerts": [

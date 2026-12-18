@@ -3534,7 +3534,7 @@
   "Franklin": {
    "cond": "clear",
    "temp": 48,
-   "sun_date": "2026-12-17"
+   "sun_date": "2026-12-18"
   }
  },
  "usgs_quakes": [
@@ -4128,7 +4128,7 @@
   "cold": 0,
   "card_hour": "2026-12-18T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797633769.4689088,
+  "last_obs_at": 1797633852.5968833,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4137,19 +4137,19 @@
    "tempF": 41.0,
    "feelsF": 41.0,
    "feels_label": "Feels Like",
-   "dewF": 32.0,
-   "humidity": 70.0,
+   "dewF": 32.3,
+   "humidity": 71.0,
    "pressure_in": 30.17,
-   "wind_dir": "WNW",
+   "wind_dir": "NNW",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 54,
    "low_today": 26,
-   "obs_local": "2026-12-18 16:42:36",
+   "obs_local": "2026-12-18 16:44:06",
    "tz": "CST",
-   "saved": 1797633769
+   "saved": 1797633852
   }
  },
  "community_alerts": [

@@ -4127,9 +4127,9 @@
   "card_hour": "2026-12-18T12",
   "health_checked_at": 1788651127.9197035,
   "last_obs_at": 1797618288.4726925,
-  "was_offline": false,
+  "was_offline": true,
   "outage_starts": [
-   1796015480.415009
+   1797618408.9762976
   ],
   "live": {
    "tempF": 53.8,

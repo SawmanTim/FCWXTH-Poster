@@ -4129,7 +4129,7 @@
   "cold": 1,
   "card_hour": "2026-12-18T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797645947.327144,
+  "last_obs_at": 1797646012.8701122,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4141,16 +4141,16 @@
    "dewF": 31.1,
    "humidity": 98.0,
    "pressure_in": 30.2,
-   "wind_dir": "S",
+   "wind_dir": "SE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 54,
    "low_today": 26,
-   "obs_local": "2026-12-18 20:05:42",
+   "obs_local": "2026-12-18 20:06:36",
    "tz": "CST",
-   "saved": 1797645947
+   "saved": 1797646012
   }
  },
  "community_alerts": [

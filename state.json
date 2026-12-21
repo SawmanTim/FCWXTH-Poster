@@ -1202,7 +1202,6 @@
   "1aad4c657616c86efdc98ac748fcf9c1"
  ],
  "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml": [
-  "c55cb3c39aabb3de264f92b1fd46696a",
   "11ef0ce1ad67a3fee47c1680572fc8d9",
   "68c8451cac6b158ea2ff0d707dd95e51",
   "85d0afcc8f0077c04d4d94e18b5797e6",
@@ -1601,7 +1600,8 @@
   "ffa157a6ee7d44c868f777076fd00971",
   "9099388b38eee301c2a576aa2834e1b9",
   "a478e72961f2021192921388f20b2002",
-  "34dc3361852f0ba76bbec1e2caa53a41"
+  "34dc3361852f0ba76bbec1e2caa53a41",
+  "2188c15ee210a9541106d1facf7e8a44"
  ],
  "https://rss.app/feeds/hfPdH4pNvoCWmLsu.xml": [
   "76e6e3b05f1c1b151050f79a224be8e2",
@@ -4137,7 +4137,7 @@
   "cold": 0,
   "card_hour": "2026-12-20T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797829595.1578555,
+  "last_obs_at": 1797829664.6699705,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4156,9 +4156,9 @@
    "precip_accum": 0.0,
    "high_today": 68,
    "low_today": 26,
-   "obs_local": "2026-12-20 23:06:23",
+   "obs_local": "2026-12-20 23:07:35",
    "tz": "CST",
-   "saved": 1797829595
+   "saved": 1797829664
   }
  },
  "community_alerts": [

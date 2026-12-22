@@ -802,7 +802,6 @@
   "95ff3131e8a996d32778c2699f010f26"
  ],
  "https://rss.app/feeds/JBk8eEJRnq97YNin.xml": [
-  "bc651b45a6270448b9b7738c0877aae0",
   "6b8ce4be476963cec6dd82a96ad2282c",
   "31cca8bab699841ff1248d006406c48d",
   "5c38ce866ac855d5f5eefeab2c4e1615",
@@ -1201,7 +1200,8 @@
   "9203dcb1b222113914ecb08188b9e57d",
   "1aad4c657616c86efdc98ac748fcf9c1",
   "feea37d7922431dcc8c1051043b37e9e",
-  "3d4c82a39d49d25153cad1fb660ea3b4"
+  "3d4c82a39d49d25153cad1fb660ea3b4",
+  "b47189124356e96d55941f4ad3444939"
  ],
  "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml": [
   "668c81a8e0b7f64f7e8ecac5689bb93a",
@@ -3541,7 +3541,7 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "clear",
+   "cond": "",
    "temp": 48,
    "sun_date": "2026-12-21",
    "station_id": "KCRX"
@@ -3670,7 +3670,7 @@
   "us7000u727",
   "us7000u7bn"
  ],
- "apod_fetch_ts": 1797907132.007185,
+ "apod_fetch_ts": 1797907480.8938432,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4144,7 +4144,7 @@
   "cold": 0,
   "card_hour": "2026-12-21T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797910084.2124808,
+  "last_obs_at": 1797910150.7028124,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4163,9 +4163,9 @@
    "precip_accum": 0.0,
    "high_today": 71,
    "low_today": 30,
-   "obs_local": "2026-12-21 21:26:49",
+   "obs_local": "2026-12-21 21:28:55",
    "tz": "CST",
-   "saved": 1797910084
+   "saved": 1797910150
   }
  },
  "community_alerts": [

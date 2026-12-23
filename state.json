@@ -3155,8 +3155,6 @@
   "https://mesonet.agron.iastate.edu/p.php?pid=202606212115-KOHX-CDUS44-CLIBNA"
  ],
  "county_alerts": [
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.45692e3c3ced3ff9e3157cf553ca274337037c7d.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0c619b282dbc65e48923a598db1a89e3c38bc6cf.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e69629066e24ed875625bda524f270d2382483ea.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.08552c740e66b8a086385c521e4ce800a01b7f7c.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f70e5d6a321729ba64e55797eb40d62fa7883dca.001.1",
@@ -3554,7 +3552,9 @@
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0f0de2785c391caf7f75e5a5c80ad1dec72edff1.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7ed9f334511394788e2e58da1bae45a51fbb14bf.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce1e909a5dc0e0671e8369abec2d7ae50d35f2c2.001.1",
-  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c5a0428329082fac204e854f5f617b2e047e04a2.001.1"
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c5a0428329082fac204e854f5f617b2e047e04a2.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5f55684b459815202941e2aeecd2b5cc18f003db.001.1",
+  "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6fe2e9fcea0f792a592ece99f436aefa295f3bc8.001.1"
  ],
  "wx": {
   "Paden": {
@@ -3687,7 +3687,7 @@
   "us7000u727",
   "us7000u7bn"
  ],
- "apod_fetch_ts": 1798047094.580139,
+ "apod_fetch_ts": 1798047473.0417008,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4162,7 +4162,7 @@
   "cold": 0,
   "card_hour": "2026-12-23T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798050062.4555607,
+  "last_obs_at": 1798050171.9716086,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4174,16 +4174,16 @@
    "dewF": 62.5,
    "humidity": 99.0,
    "pressure_in": 29.64,
-   "wind_dir": "SSW",
-   "wind_mph": 3.0,
-   "gust_mph": 4.0,
+   "wind_dir": "S",
+   "wind_mph": 2.0,
+   "gust_mph": 3.0,
    "precip_rate": 0.2,
    "precip_accum": 0.66,
    "high_today": 63,
    "low_today": 58,
-   "obs_local": "2026-12-23 12:20:57",
+   "obs_local": "2026-12-23 12:22:45",
    "tz": "CST",
-   "saved": 1798050062
+   "saved": 1798050171
   }
  },
  "community_alerts": [

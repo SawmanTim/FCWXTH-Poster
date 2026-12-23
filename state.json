@@ -1205,7 +1205,6 @@
   "055a8f10ad3766bab6911492ede2fe50"
  ],
  "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml": [
-  "4bad826e4ba780bcadbb26778cbf6587",
   "3b2b9833d8acf0ce7f9b03602d01a67b",
   "14fa0797a9a895caf7992b1b96af40fd",
   "9a292d4924c57d104c28874d76ba9398",
@@ -1604,7 +1603,8 @@
   "d7f94429da88eb5bfb7278be30d5f225",
   "fa4bae51c870253be1d5c83228b1498f",
   "e9cc8aaa388ae6dd27bbd1fae9ca6644",
-  "7cb5463ba1d48ed00e3f284e57946cd6"
+  "7cb5463ba1d48ed00e3f284e57946cd6",
+  "a86fd4a55f089dd5f2ac5c65b2089257"
  ],
  "https://rss.app/feeds/hfPdH4pNvoCWmLsu.xml": [
   "76e6e3b05f1c1b151050f79a224be8e2",
@@ -4155,7 +4155,7 @@
   "cold": 0,
   "card_hour": "2026-12-22T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797987149.9476519,
+  "last_obs_at": 1797987221.452785,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4166,17 +4166,17 @@
    "feels_label": "Feels Like",
    "dewF": 56.5,
    "humidity": 88.0,
-   "pressure_in": 29.9,
-   "wind_dir": "SE",
-   "wind_mph": 1.0,
-   "gust_mph": 6.0,
+   "pressure_in": 29.91,
+   "wind_dir": "SSW",
+   "wind_mph": 6.0,
+   "gust_mph": 7.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 68,
    "low_today": 41,
-   "obs_local": "2026-12-22 18:51:09",
+   "obs_local": "2026-12-22 18:53:33",
    "tz": "CST",
-   "saved": 1797987149
+   "saved": 1797987221
   }
  },
  "community_alerts": [

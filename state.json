@@ -3553,7 +3553,7 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "",
+   "cond": "cloudy",
    "temp": 63,
    "sun_date": "2026-12-22",
    "station_id": "KCRX"
@@ -4157,7 +4157,7 @@
   "cold": 0,
   "card_hour": "2026-12-23T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798038256.3470623,
+  "last_obs_at": 1798038325.0464697,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4169,16 +4169,16 @@
    "dewF": 61.4,
    "humidity": 99.0,
    "pressure_in": 29.7,
-   "wind_dir": "S",
-   "wind_mph": 2.0,
-   "gust_mph": 3.0,
+   "wind_dir": "SSW",
+   "wind_mph": 1.0,
+   "gust_mph": 4.0,
    "precip_rate": 0.0,
    "precip_accum": 0.46,
    "high_today": 62,
    "low_today": 58,
-   "obs_local": "2026-12-23 09:04:08",
+   "obs_local": "2026-12-23 09:05:19",
    "tz": "CST",
-   "saved": 1798038256
+   "saved": 1798038325
   }
  },
  "community_alerts": [

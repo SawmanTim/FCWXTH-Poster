@@ -3744,7 +3744,6 @@
  ],
  "usdm_week": "2026-W51",
  "spc_md": [
-  "https://www.spc.noaa.gov/products/md/md2268.html/20260908",
   "https://www.spc.noaa.gov/products/md/20260908",
   "https://www.spc.noaa.gov/products/md/md2269.html/20260908",
   "https://www.spc.noaa.gov/products/md/md2270.html/20260908",
@@ -4143,7 +4142,8 @@
   "https://www.spc.noaa.gov/products/md/md2565.html/20261222",
   "https://www.spc.noaa.gov/products/md/md2564.html/20261223",
   "https://www.spc.noaa.gov/products/md/md2565.html/20261223",
-  "https://www.spc.noaa.gov/products/md/md2566.html/20261223"
+  "https://www.spc.noaa.gov/products/md/md2566.html/20261223",
+  "https://www.spc.noaa.gov/products/md/md2567.html/20261223"
  ],
  "apod_date": "2026-11-30",
  "station": {
@@ -4155,7 +4155,7 @@
   "cold": 0,
   "card_hour": "2026-12-22T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1797985850.6201305,
+  "last_obs_at": 1797985915.4491956,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4176,7 +4176,7 @@
    "low_today": 41,
    "obs_local": "2026-12-22 18:30:45",
    "tz": "CST",
-   "saved": 1797985850
+   "saved": 1797985915
   }
  },
  "community_alerts": [

@@ -4157,34 +4157,34 @@
  "station": {
   "hilo_date": "2026-12-23",
   "hi": 64,
-  "lo": 53,
+  "lo": 52,
   "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-12-23T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798073789.5651765,
+  "last_obs_at": 1798073855.7117047,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 52.7,
-   "feelsF": 52.7,
+   "tempF": 52.5,
+   "feelsF": 52.5,
    "feels_label": "Feels Like",
-   "dewF": 52.4,
+   "dewF": 52.2,
    "humidity": 99.0,
    "pressure_in": 29.72,
-   "wind_dir": "SSE",
+   "wind_dir": "NE",
    "wind_mph": 0.0,
-   "gust_mph": 4.0,
+   "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.8,
    "high_today": 64,
-   "low_today": 53,
-   "obs_local": "2026-12-23 18:56:22",
+   "low_today": 52,
+   "obs_local": "2026-12-23 18:57:16",
    "tz": "CST",
-   "saved": 1798073789
+   "saved": 1798073855
   }
  },
  "community_alerts": [

@@ -4160,35 +4160,35 @@
  "apod_date": "2026-11-30",
  "station": {
   "hilo_date": "2026-12-25",
-  "hi": 37,
+  "hi": 38,
   "lo": 22,
   "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-12-25T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798212354.6426141,
+  "last_obs_at": 1798212436.846753,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 36.7,
-   "feelsF": 36.7,
+   "tempF": 37.8,
+   "feelsF": 37.8,
    "feels_label": "Feels Like",
-   "dewF": 27.5,
-   "humidity": 69.0,
+   "dewF": 27.1,
+   "humidity": 65.0,
    "pressure_in": 30.44,
-   "wind_dir": "S",
+   "wind_dir": "W",
    "wind_mph": 0.0,
-   "gust_mph": 1.0,
+   "gust_mph": 2.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
-   "high_today": 37,
+   "high_today": 38,
    "low_today": 22,
-   "obs_local": "2026-12-25 09:24:41",
+   "obs_local": "2026-12-25 09:27:05",
    "tz": "CST",
-   "saved": 1798212354
+   "saved": 1798212436
   }
  },
  "community_alerts": [

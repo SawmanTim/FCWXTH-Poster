@@ -4162,34 +4162,34 @@
  "station": {
   "hilo_date": "2026-12-26",
   "hi": 35,
-  "lo": 33,
+  "lo": 32,
   "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-12-25T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798274527.184562,
+  "last_obs_at": 1798274592.4927955,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 32.7,
-   "feelsF": 32.7,
+   "tempF": 32.5,
+   "feelsF": 32.5,
    "feels_label": "Feels Like",
-   "dewF": 25.7,
+   "dewF": 25.5,
    "humidity": 75.0,
    "pressure_in": 30.46,
-   "wind_dir": "SSW",
+   "wind_dir": "SE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 35,
-   "low_today": 33,
-   "obs_local": "2026-12-26 02:41:48",
+   "low_today": 32,
+   "obs_local": "2026-12-26 02:42:59",
    "tz": "CST",
-   "saved": 1798274527
+   "saved": 1798274592
   }
  },
  "community_alerts": [

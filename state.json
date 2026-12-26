@@ -3564,7 +3564,7 @@
  "wx": {
   "Paden": {
    "cond": "clear",
-   "temp": 34,
+   "temp": 37,
    "sun_date": "2026-12-25",
    "station_id": "KCRX"
   },
@@ -4168,7 +4168,7 @@
   "cold": 0,
   "card_hour": "2026-12-26T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798297796.0378022,
+  "last_obs_at": 1798297860.9227393,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4189,7 +4189,7 @@
    "low_today": 29,
    "obs_local": "2026-12-26 09:09:44",
    "tz": "CST",
-   "saved": 1798297796
+   "saved": 1798297860
   }
  },
  "community_alerts": [

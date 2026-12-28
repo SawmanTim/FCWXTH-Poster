@@ -3695,7 +3695,7 @@
   "us7000u727",
   "us7000u7bn"
  ],
- "apod_fetch_ts": 1798449661.5795398,
+ "apod_fetch_ts": 1798449993.3940346,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4171,7 +4171,7 @@
   "cold": 0,
   "card_hour": "2026-12-27T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798452623.5802178,
+  "last_obs_at": 1798452688.9463584,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4190,9 +4190,9 @@
    "precip_accum": 0.0,
    "high_today": 42,
    "low_today": 35,
-   "obs_local": "2026-12-28 04:10:06",
+   "obs_local": "2026-12-28 04:11:19",
    "tz": "CST",
-   "saved": 1798452623
+   "saved": 1798452688
   }
  },
  "community_alerts": [

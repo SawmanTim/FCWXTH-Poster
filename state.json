@@ -3701,7 +3701,7 @@
   "us7000u727",
   "us7000u7bn"
  ],
- "apod_fetch_ts": 1798568339.7901688,
+ "apod_fetch_ts": 1798568671.8176897,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4177,7 +4177,7 @@
   "cold": 0,
   "card_hour": "2026-12-29T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798571303.2431579,
+  "last_obs_at": 1798571369.1413743,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4186,19 +4186,19 @@
    "tempF": 57.2,
    "feelsF": 57.2,
    "feels_label": "Feels Like",
-   "dewF": 41.6,
-   "humidity": 56.0,
+   "dewF": 42.1,
+   "humidity": 57.0,
    "pressure_in": 30.19,
-   "wind_dir": "SW",
-   "wind_mph": 1.0,
+   "wind_dir": "W",
+   "wind_mph": 0.0,
    "gust_mph": 3.0,
    "precip_rate": 0.0,
    "precip_accum": 0.01,
    "high_today": 59,
    "low_today": 24,
-   "obs_local": "2026-12-29 13:08:04",
+   "obs_local": "2026-12-29 13:09:15",
    "tz": "CST",
-   "saved": 1798571303
+   "saved": 1798571369
   }
  },
  "community_alerts": [

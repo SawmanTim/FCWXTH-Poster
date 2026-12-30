@@ -3573,7 +3573,7 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "",
+   "cond": "clear",
    "temp": 34,
    "sun_date": "2026-12-29",
    "station_id": "KCRX"
@@ -3768,7 +3768,6 @@
  ],
  "usdm_week": "2026-W52",
  "spc_md": [
-  "https://www.spc.noaa.gov/products/md/md2307.html/20260918",
   "https://www.spc.noaa.gov/products/md/md2308.html/20260918",
   "https://www.spc.noaa.gov/products/md/md2309.html/20260919",
   "https://www.spc.noaa.gov/products/md/md2310.html/20260919",
@@ -4167,7 +4166,8 @@
   "https://www.spc.noaa.gov/products/md/20261229",
   "https://www.spc.noaa.gov/products/md/md2607.html/20261229",
   "https://www.spc.noaa.gov/products/md/md2608.html/20261229",
-  "https://www.spc.noaa.gov/products/md/md2609.html/20261229"
+  "https://www.spc.noaa.gov/products/md/md2609.html/20261229",
+  "https://www.spc.noaa.gov/products/md/20261230"
  ],
  "apod_date": "2026-11-30",
  "station": {
@@ -4179,7 +4179,7 @@
   "cold": 1,
   "card_hour": "2026-12-29T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798598829.522373,
+  "last_obs_at": 1798598893.8994758,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4198,9 +4198,9 @@
    "precip_accum": 0.01,
    "high_today": 59,
    "low_today": 24,
-   "obs_local": "2026-12-29 20:45:53",
+   "obs_local": "2026-12-29 20:47:06",
    "tz": "CST",
-   "saved": 1798598829
+   "saved": 1798598893
   }
  },
  "community_alerts": [

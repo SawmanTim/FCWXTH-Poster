@@ -3595,7 +3595,7 @@
    "sun_date": "2026-12-29",
    "station_id": "KMSL",
    "station_at": 1798645686,
-   "obs_at": 1798662900
+   "obs_at": 1798663200
   }
  },
  "usgs_quakes": [
@@ -4194,7 +4194,7 @@
   "cold": 0,
   "card_hour": "2026-12-30T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798664440.164411,
+  "last_obs_at": 1798664524.5659134,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4206,16 +4206,16 @@
    "dewF": 22.6,
    "humidity": 35.0,
    "pressure_in": 30.34,
-   "wind_dir": "E",
+   "wind_dir": "SSW",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 55,
    "low_today": 26,
-   "obs_local": "2026-12-30 15:00:36",
+   "obs_local": "2026-12-30 15:01:48",
    "tz": "CST",
-   "saved": 1798664440
+   "saved": 1798664524
   }
  },
  "community_alerts": [

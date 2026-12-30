@@ -59,7 +59,7 @@ for _stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "feeds.yaml"
 STATE_PATH = ROOT / "state.json"
-GRAPH_VERSION = os.environ.get("GRAPH_VERSION", "v21.0")
+GRAPH_VERSION = os.environ.get("GRAPH_VERSION", "v26.0")   # v21.0 is removed 2027-01-21
 ALERTS_API = "https://api.weather.gov/alerts/active"
 USER_AGENT = "FCWXTH-Poster (contact: sawmantim@hotmail.com)"
 
@@ -214,6 +214,12 @@ def append_seen(state: dict, key: str, new_ids: list) -> None:
 # --------------------------------------------------------------------------- #
 FB_RETRIES = 3                 # total attempts for a TRANSIENT Graph failure
 FB_RETRY_BACKOFF = (3, 8)      # seconds to wait before attempts 2 and 3
+OUTBOX_KEY = "fb_outbox"       # state.json list of posts waiting for another try
+OUTBOX_MAX = 150
+OUTBOX_ROUTINE_PER_CYCLE = 10  # after an outage, don't dump a day of posts at once
+# Problems with the PAGE (token, permission, rate limit), not with one post:
+# every other post to that page would fail the same way, so stop and wait.
+_FB_PAGE_CODES = {4, 10, 17, 32, 102, 190, 341, 368, 613}
 
 
 def _fb_transient(resp) -> bool:
@@ -225,14 +231,35 @@ def _fb_transient(resp) -> bool:
     retried: retrying those just burns cycles and hides the true cause."""
     if resp.status_code >= 500:
         return True
+    return _fb_code(resp) in (1, 2)
+
+
+def _fb_code(resp) -> int | None:
     try:
-        return resp.json().get("error", {}).get("code") in (1, 2)
-    except ValueError:
-        return False
+        return (resp.json().get("error") or {}).get("code")
+    except (ValueError, AttributeError):
+        return None
+
+
+def _never_sent(exc) -> bool:
+    """True when the connection was never made, so Facebook cannot have the post."""
+    return (isinstance(exc, requests.exceptions.ConnectTimeout)
+            or any(w in str(exc) for w in ("NewConnectionError", "NameResolutionError",
+                                           "getaddrinfo")))
+
+
+def _same_text(a: str, b: str) -> bool:
+    def norm(t):
+        return re.sub(r"\W+", "", t or "")
+    return bool(norm(a)) and norm(a) == norm(b)
 
 
 class Facebook:
-    def __init__(self, page_ids: dict, dry_run: bool = False):
+    def __init__(self, page_ids: dict, dry_run: bool = False,
+                 state: dict | None = None, checkpoint=None):
+        self.state = state if state is not None else {}
+        self.checkpoint = checkpoint or (lambda: None)   # saves state.json
+        self.down: set = set()   # pages Facebook is refusing THIS cycle
         self.page_ids = page_ids                 # {"FCWXTH": "4237...", ...}
         self.dry_run = dry_run
         self.tokens = {k: os.environ.get(f"FB_TOKEN_{k}") for k in page_ids}
@@ -272,111 +299,276 @@ class Facebook:
                 return False
             log(f"  [{page_key}] OK — unpublished PHOTO draft created "
                 f"(id={r.json().get('id','?')}). Check Meta Business Suite drafts.")
+            # The duplicate-post guard reads the page's recent posts back.
+            readable = self._recent_posts(page_key) is not None
+            log(f"  [{page_key}] duplicate guard: "
+                + ("OK — can read recent posts" if readable else
+                   "WARNING — cannot read recent posts (pages_read_engagement?)"))
             return True
         except requests.RequestException as exc:
             log(f"  [{page_key}] ERROR: {exc}")
             return False
 
-    def _graph_post(self, url: str, **kwargs):
-        """POST to the Graph API, retrying transient server-side failures with
-        backoff. Returns the final Response for the caller to inspect; a network
-        exception on the last attempt propagates to the caller's handler."""
-        for attempt in range(1, FB_RETRIES + 1):
-            last = attempt == FB_RETRIES
+    def _recent_posts(self, page_key: str) -> list | None:
+        """The page's latest posts, or None if Facebook won't say."""
+        try:
+            r = requests.get(
+                f"https://graph.facebook.com/{GRAPH_VERSION}/"
+                f"{self.page_ids[page_key]}/published_posts",
+                params={"fields": "message,created_time", "limit": 25,
+                        "access_token": self._token(page_key)}, timeout=20)
+            if r.status_code != 200:
+                return None
+            data = r.json().get("data")
+            return data if isinstance(data, list) else None
+        except (requests.RequestException, ValueError, AttributeError):
+            return None    # never log the exception: its URL carries the token
+
+    def _landed(self, page_key: str, message: str, since: float) -> bool | None:
+        """Did this post reach the page after all? True / False / None (can't tell).
+
+        WHY: when Facebook answers too slowly the post is often already up.
+        Blindly sending it again is what put up to 3 copies on the page."""
+        for wait in (3, 6):          # a new post can take a moment to be listed
+            time.sleep(wait)
+            posts = self._recent_posts(page_key)
+            if posts is None:
+                return None
+            for p in posts:
+                try:
+                    made = datetime.strptime(p.get("created_time", ""),
+                                             "%Y-%m-%dT%H:%M:%S%z").timestamp()
+                except ValueError:
+                    continue
+                if made >= since - 120 and _same_text(p.get("message", ""), message):
+                    return True
+        return False
+
+    def _graph_post(self, page_key: str, message: str, edge: str, attempts: int,
+                    **kwargs) -> tuple:
+        """POST to the page. Returns (result, response):
+        "ok", "http" (Facebook refused it; see response), "unsent" (it certainly
+        did not go out) or "unsure" (it may have; do NOT just send it again)."""
+        url = f"https://graph.facebook.com/{GRAPH_VERSION}/{self.page_ids[page_key]}/{edge}"
+        started = time.time()
+        result, r = "unsent", None
+        for attempt in range(1, attempts + 1):
+            if attempt > 1:
+                time.sleep(FB_RETRY_BACKOFF[min(attempt - 2, len(FB_RETRY_BACKOFF) - 1)])
+                log(f"  retrying Facebook ({attempt}/{attempts})")
             try:
                 r = requests.post(url, **kwargs)
+            except requests.RequestException as exc:
+                r = None
+                log(f"  no answer from Facebook: {type(exc).__name__}")
+                result = "unsent"
+                if _never_sent(exc):
+                    continue
+                landed = self._landed(page_key, message, started)
+                if landed:
+                    log("  the post did go through — not sending it again")
+                    return "ok", None
+                if landed is None:
+                    return "unsure", None
+                continue
+            if r.status_code < 400:
+                return "ok", r
+            result = "http"
+            if _fb_code(r) == 506:      # "Duplicate status message": it's already up
+                log("  Facebook says this is already posted")
+                return "ok", None
+            if not _fb_transient(r):
+                return result, r
+            log(f"  transient Graph error {r.status_code}")
+            if self._landed(page_key, message, started):
+                log("  the post did go through — not sending it again")
+                return "ok", None
+        return result, r
+
+    @staticmethod
+    def _fetch_image(image_url) -> tuple:
+        """Download the first image that works. Returns (response or None,
+        url worth handing to Facebook to try itself, or None)."""
+        urls = [image_url] if isinstance(image_url, str) else list(image_url or [])
+        leftover = None
+        for u in urls:
+            try:
+                im = requests.get(u, timeout=30, headers={"User-Agent": USER_AGENT})
             except requests.RequestException:
-                if last:
-                    raise
-            else:
-                if last or r.status_code < 400 or not _fb_transient(r):
-                    return r
-                log(f"  transient Graph error {r.status_code} — "
-                    f"retrying ({attempt + 1}/{FB_RETRIES})")
-            time.sleep(FB_RETRY_BACKOFF[min(attempt - 1, len(FB_RETRY_BACKOFF) - 1)])
+                leftover = leftover or u
+                continue
+            if im.status_code == 200 and \
+                    im.headers.get("content-type", "").startswith("image"):
+                return im, None
+            if im.status_code not in (400, 404, 410):   # those mean: no such image
+                leftover = leftover or u
+        return None, leftover
 
-    def post(self, page_key: str, message: str, image_url: str | None) -> bool:
-        page_id = self.page_ids[page_key]
+    def _send(self, page_key: str, message: str, image_url=None,
+              image_bytes: bytes | None = None, attempts: int = FB_RETRIES) -> str:
+        """One delivery. Returns "ok", "unsure", "retry" (page or network trouble)
+        or "reject" (Facebook refused this particular post)."""
         token = self._token(page_key)
-        if self.dry_run or not token:
-            tag = "DRY-RUN" if self.dry_run else "NO-TOKEN(skipped)"
-            log(f"  [{tag}] -> {page_key}: {message[:90]!r} "
+        if not token:
+            log(f"  NO TOKEN for {page_key} — add secret FB_TOKEN_{page_key}")
+            self.down.add(page_key)
+            return "retry"
+        photo = None
+        if image_bytes is not None:
+            photo = dict(data={"caption": message, "access_token": token},
+                         files={"source": ("card.png", image_bytes, "image/png")},
+                         timeout=60)
+        elif image_url:
+            # Upload the actual BYTES (multipart "source"). Far more reliable than
+            # url= and hoping Facebook's scraper fetches it — dynamic images like
+            # the IEM maps often fail via url=.
+            im, leftover = self._fetch_image(image_url)
+            if im is not None:
+                photo = dict(data={"caption": message, "access_token": token},
+                             files={"source": ("map.png", im.content,
+                                               im.headers.get("content-type", "image/png"))},
+                             timeout=60)
+            elif leftover:
+                photo = dict(data={"url": leftover, "caption": message,
+                                   "access_token": token}, timeout=30)
+            else:
+                log("  no map/image available — posting as text")
+        result, r = "http", None
+        if photo:
+            result, r = self._graph_post(page_key, message, "photos", attempts, **photo)
+            if result == "http" and image_bytes is None and not self._page_trouble(r):
+                log(f"  photo post failed ({r.status_code}); retrying as text")
+                photo = None
+        if not photo:
+            result, r = self._graph_post(
+                page_key, message, "feed", attempts,
+                data={"message": message, "access_token": token}, timeout=30)
+        if result == "ok":
+            pid = "?"
+            try:
+                pid = r.json().get("id", "?") if r is not None else "?"
+            except (ValueError, AttributeError):
+                pass
+            log(f"  posted to {page_key} (id={pid})")
+            return "ok"
+        if result == "http":
+            log(f"  ERROR posting to {page_key}: {r.status_code} "
+                f"{scrub_secrets(r.text[:200])}")
+            if not self._page_trouble(r) and not _fb_transient(r):
+                return "reject"
+        else:
+            log(f"  ERROR posting to {page_key}: "
+                + ("Facebook could not be reached" if result == "unsent" else
+                   "no answer, and could not check whether the post went up"))
+        self.down.add(page_key)
+        return "unsure" if result == "unsure" else "retry"
+
+    @staticmethod
+    def _page_trouble(resp) -> bool:
+        code = _fb_code(resp)
+        return (resp.status_code in (401, 429) or code in _FB_PAGE_CODES
+                or (isinstance(code, int) and 200 <= code <= 299))
+
+    def post(self, page_key: str, message: str, image_url=None, *,
+             ttl: float = 86400, expires: float | None = None,
+             urgent: bool = False, alert_id: str = "") -> bool:
+        """Post, or on failure keep it in the outbox (state.json) for later cycles.
+
+        Callers mark an item as seen whether or not this succeeds — before the
+        outbox existed, a Facebook outage during a tornado warning therefore lost
+        the warning for good. `ttl`/`expires` say when it is too old to be worth
+        posting. `image_url` may be a list: the first one that works is used."""
+        if self.dry_run:
+            log(f"  [DRY-RUN] -> {page_key}: {message[:90]!r} "
                 f"{'(+image)' if image_url else ''}")
-            if not self.dry_run:
-                self.failures += 1   # missing token = post silently dropped
-            return self.dry_run  # in dry-run we count it as 'handled'
-        try:
-            if image_url:
-                endpoint = f"https://graph.facebook.com/{GRAPH_VERSION}/{page_id}/photos"
-                # Download the image and upload the actual BYTES (multipart "source").
-                # Far more reliable than passing url= and hoping Facebook's scraper
-                # fetches it — dynamic images like the IEM maps often fail via url=.
-                im = None
-                try:
-                    im = requests.get(image_url, timeout=30,
-                                      headers={"User-Agent": USER_AGENT})
-                except requests.RequestException:
-                    im = None
-                if im is not None and im.status_code == 200 and \
-                        im.headers.get("content-type", "").startswith("image"):
-                    r = self._graph_post(
-                        endpoint,
-                        data={"caption": message, "access_token": token},
-                        files={"source": ("map.png", im.content,
-                                          im.headers.get("content-type", "image/png"))},
-                        timeout=60)
-                else:
-                    r = self._graph_post(
-                        endpoint,
-                        data={"url": image_url, "caption": message, "access_token": token},
-                        timeout=30)
-            else:
-                endpoint = f"https://graph.facebook.com/{GRAPH_VERSION}/{page_id}/feed"
-                r = self._graph_post(
-                    endpoint,
-                    data={"message": message, "access_token": token}, timeout=30)
-            if r.status_code >= 400:
-                # if a photo post fails (e.g. bad image), retry as plain text
-                if image_url:
-                    log(f"  photo post failed ({r.status_code}); retrying as text")
-                    return self.post(page_key, message, None)
-                self.failures += 1
-                log(f"  ERROR posting to {page_key}: {r.status_code} {r.text[:200]}")
-                return False
-            log(f"  posted to {page_key} (id={r.json().get('id', '?')})")
             return True
-        except requests.RequestException as exc:
+        result = "retry" if page_key in self.down else \
+            self._send(page_key, message, image_url)
+        if result != "ok":
             self.failures += 1
-            log(f"  ERROR posting to {page_key}: {exc}")
-            return False
+            now = time.time()
+            box = self.state.setdefault(OUTBOX_KEY, [])
+            box.append({"page": page_key, "message": message, "image": image_url,
+                        "created": int(now), "expires": int(expires or now + ttl),
+                        "urgent": urgent, "alert_id": alert_id, "tries": 1,
+                        "next": int(now + (0 if urgent else 120)),
+                        "check": result == "unsure"})
+            while len(box) > OUTBOX_MAX:      # drop the oldest routine post first
+                box.remove(next((x for x in box if not x["urgent"]), box[0]))
+            log(f"  saved for another try ({len(box)} waiting)")
+        self.checkpoint()
+        return result == "ok"
 
-    def post_bytes(self, page_key: str, message: str, image_bytes: bytes,
-                   filename: str = "card.png") -> bool:
-        """Post a locally-generated image (raw PNG bytes) with a caption."""
-        page_id = self.page_ids[page_key]
-        token = self._token(page_key)
-        if self.dry_run or not token:
-            tag = "DRY-RUN" if self.dry_run else "NO-TOKEN(skipped)"
-            log(f"  [{tag}] -> {page_key}: {message[:80]!r} (+generated image)")
-            if not self.dry_run:
+    def drop_inactive_alerts(self, prefix: str, active_ids: set) -> None:
+        """A waiting alert that NWS has since cancelled, replaced or let expire
+        must not go up late."""
+        box = self.state.get(OUTBOX_KEY)
+        if not box:
+            return
+        keep = [x for x in box if not x["alert_id"].startswith(prefix)
+                or x["alert_id"][len(prefix):] in active_ids]
+        if len(keep) != len(box):
+            log(f"[outbox] {len(box) - len(keep)} waiting alert(s) no longer active — dropped")
+            self.state[OUTBOX_KEY] = keep
+
+    def flush_outbox(self) -> None:
+        """Retry waiting posts, alerts first. Called once per cycle."""
+        box = self.state.get(OUTBOX_KEY)
+        if not box or self.dry_run:
+            return
+        routine = 0
+        for x in sorted(box, key=lambda x: (not x["urgent"], x["created"])):
+            now = time.time()
+            page = x["page"]
+            if now >= x["expires"] or page not in self.page_ids:
+                log(f"[outbox] ERROR: gave up on a {page} post (too old now): "
+                    f"{x['message'][:70]!r}")
                 self.failures += 1
-            return self.dry_run
-        try:
-            r = self._graph_post(
-                f"https://graph.facebook.com/{GRAPH_VERSION}/{page_id}/photos",
-                data={"caption": message, "access_token": token},
-                files={"source": (filename, image_bytes, "image/png")},
-                timeout=60)
-            if r.status_code >= 400:
+                box.remove(x)
+                continue
+            if page in self.down or now < x["next"]:
+                continue
+            if not x["urgent"]:
+                if routine >= OUTBOX_ROUTINE_PER_CYCLE:
+                    continue
+                routine += 1
+            log(f"[outbox] trying again on {page}: {x['message'][:70]!r}")
+            result = None
+            if x["check"]:
+                landed = self._landed(page, x["message"], x["created"])
+                if landed:
+                    log("  it was already on the page")
+                    result = "ok"
+                elif landed is None and not x["urgent"]:
+                    result = "unsure"    # a missing routine post beats a double one
+            if result is None:           # a missing WARNING is the worse mistake
+                result = self._send(page, x["message"], x["image"], attempts=1)
+            if result == "ok":
+                box.remove(x)
+            else:
                 self.failures += 1
-                log(f"  ERROR posting image to {page_key}: {r.status_code} {r.text[:200]}")
-                return False
-            log(f"  posted image to {page_key} (id={r.json().get('id', '?')})")
+                x["tries"] += 1
+                x["check"] = x["check"] or result == "unsure"
+                x["next"] = int(time.time() + (
+                    0 if x["urgent"] else min(60 * 2 ** min(x["tries"], 6), 900)))
+                if result == "reject" and x["tries"] >= 4:
+                    log("[outbox] ERROR: Facebook keeps refusing this post — gave up")
+                    box.remove(x)
+            self.checkpoint()
+
+    def post_bytes(self, page_key: str, message: str, image_bytes: bytes) -> bool:
+        """Post a locally-generated image (raw PNG bytes) with a caption. Not kept
+        in the outbox: the conditions card retries itself with FRESH numbers."""
+        if self.dry_run:
+            log(f"  [DRY-RUN] -> {page_key}: {message[:80]!r} (+generated image)")
             return True
-        except requests.RequestException as exc:
+        result = "retry" if page_key in self.down else \
+            self._send(page_key, message, image_bytes=image_bytes)
+        if result != "ok":
             self.failures += 1
-            log(f"  ERROR posting image to {page_key}: {exc}")
-            return False
+        # "unsure" counts as done: the retry would carry a new time, so it could
+        # not be recognised as the same card and would go up twice.
+        return result in ("ok", "unsure")
 
 
 # --------------------------------------------------------------------------- #
@@ -400,12 +592,14 @@ def process_simple_feed(item, fb, state, *, seed, attach_image,
     parsed = fetch_feed(item["url"])
     if not parsed:
         return
-    new_ids = []
     for entry in reversed(parsed.entries):       # oldest first
         uid = entry_uid(entry)
         if not uid or uid in seen:
             continue
-        new_ids.append(uid)
+        # Remember it NOW: if a later entry crashes this loop, the ones already
+        # posted must not come around again on the next cycle.
+        seen.add(uid)
+        append_seen(state, key, [uid])
 
         title = strip_html(getattr(entry, "title", ""))
         body = ""
@@ -438,9 +632,6 @@ def process_simple_feed(item, fb, state, *, seed, attach_image,
             footer = FOOTERS.get(pk, "")
             msg = f"{base}\n\n{footer}" if footer else base
             fb.post(pk, msg, img)
-
-    if new_ids:
-        append_seen(state, key, new_ids)
 
 
 def zone_from_url(u: str) -> str:
@@ -495,17 +686,44 @@ def ibw_tags(props: dict) -> list[str]:
     return tags
 
 
-def iem_map_url(props: dict) -> str | None:
-    """Build the IEM Autoplot #208 map image URL from the alert's VTEC code."""
+def _iso_epoch(value) -> float | None:
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def iem_map_url(props: dict) -> list | None:
+    """IEM Autoplot #208 map image URL(s) from the alert's VTEC code, best first.
+
+    IEM files an event under the year it was ISSUED. The start time in the code
+    can't give that: an update to an event already under way carries
+    000000T0000Z, which used to ask for the year 2000 and lost the map."""
     for v in (props.get("parameters") or {}).get("VTEC", []) or []:
-        m = re.search(r"/[A-Z]\.[A-Z]{3}\.([A-Z]{4})\.([A-Z]{2})\.([A-Z])\.(\d{4})\.(\d{2})\d{4}T", v)
-        if m:
-            office, ph, sig, etn, yy = m.groups()
-            wfo = office[1:] if len(office) == 4 else office   # KHUN -> HUN
-            year = 2000 + int(yy)
-            return ("https://mesonet.agron.iastate.edu/plotting/auto/plot/208/"
-                    f"network:WFO::wfo:{wfo}::year:{year}::phenomenav:{ph}::"
-                    f"significancev:{sig}::etn:{etn}::opt:single::_r:t::dpi:100.png")
+        m = re.search(r"/[A-Z]\.[A-Z]{3}\.([A-Z]{4})\.([A-Z]{2})\.([A-Z])\.(\d{4})\."
+                      r"(\d{2})(\d{4})T\d{4}Z-(\d{2})(\d{4})T", v)
+        if not m:
+            continue
+        office, ph, sig, etn, y1, md1, y2, md2 = m.groups()
+        wfo = office[1:]                        # KHUN -> HUN
+        years = [2000 + int(y1)] if md1 != "0000" else []
+        for field in ("sent", "onset"):
+            ts = _iso_epoch(props.get(field))
+            if ts:
+                years.append(datetime.fromtimestamp(ts, timezone.utc).year)
+        if not years:
+            years = [2000 + int(y2) if md2 != "0000"
+                     else datetime.now(timezone.utc).year]
+        year = min(years)
+        tries = [year]
+        sent = datetime.fromtimestamp(_iso_epoch(props.get("sent")) or time.time(),
+                                      timezone.utc)
+        if sent.month == 1 and sent.year == year:
+            tries.append(year - 1)              # still running from last year?
+        return ["https://mesonet.agron.iastate.edu/plotting/auto/plot/208/"
+                f"network:WFO::wfo:{wfo}::year:{y}::phenomenav:{ph}::"
+                f"significancev:{sig}::etn:{etn}::opt:single::_r:t::dpi:100.png"
+                for y in tries]
     return None
 
 
@@ -549,50 +767,156 @@ def build_alert_message(props: dict, county_names: list[str], page_key: str) -> 
     return re.sub(r"\n{3,}", "\n\n", "\n\n".join(p for p in parts if p)).strip()
 
 
-def process_county_alerts(cfg, fb, state, *, seed):
+_STATE_FIPS = {"AL": "01", "MS": "28", "TN": "47"}
+
+
+def alert_counties(props: dict, counties: list) -> list:
+    """Which of OUR counties does this alert cover?
+
+    Warnings list counties (ALC059). Wind, fog, winter, heat and special weather
+    statements list forecast ZONES (ALZ011) instead, so matching only on county
+    codes silently dropped every one of them. Both kinds also carry SAME codes,
+    which always name counties: portion digit + state + county, e.g. 001059."""
+    zones = {zone_from_url(z) for z in props.get("affectedZones") or []}
+    same = {str(c)[-5:] for c in (props.get("geocode") or {}).get("SAME") or []}
+    return [c for c in counties if c["zone"] in zones
+            or _STATE_FIPS.get(c["zone"][:2], "??") + c["zone"][3:] in same]
+
+
+def is_test_alert(props: dict) -> bool:
+    """NWS sends test and exercise messages through the live feed. They read like
+    the real thing, so they must never reach the page."""
+    if (props.get("status") or "Actual").lower() != "actual":
+        return True
+    if re.search(r"\btest\b", props.get("event") or "", re.I):
+        return True
+    vtec = (props.get("parameters") or {}).get("VTEC") or []
+    # VTEC product class T = test
+    return isinstance(vtec, list) and any(str(v).startswith("/T.") for v in vtec)
+
+
+def alert_expiry(props: dict) -> float:
+    """When a delayed alert is too old to post."""
+    return (_iso_epoch(props.get("ends")) or _iso_epoch(props.get("expires"))
+            or time.time() + 6 * 3600)
+
+
+def fetch_alerts(params: dict) -> list:
+    """Active alerts from NWS. Raises on ANY bad answer — an error page must not
+    be mistaken for "no alerts right now"."""
+    r = requests.get(ALERTS_API, params=params, timeout=40,
+                     headers={"User-Agent": USER_AGENT,
+                              "Accept": "application/geo+json"})
+    r.raise_for_status()
+    data = r.json()
+    if not isinstance(data, dict) or not isinstance(data.get("features"), list):
+        raise ValueError("NWS answer has no alert list")
+    return [f for f in data["features"] if isinstance(f, dict)]
+
+
+def _alert_source_watch(state: dict, key: str, ok: bool, what: str, label: str,
+                        after_min: float, *, quiet: bool) -> None:
+    """Phone alarm when NWS alerts can't be read for `after_min` minutes.
+
+    WHY: a failed fetch looks exactly like a quiet day. Without this, warnings
+    would stop and nothing would say so — the heartbeat only proves the poller
+    is running. Separate label per source; closes itself on recovery."""
+    if quiet:
+        return
+    watch = state.setdefault("alert_source_watch", {})
+    if ok:
+        old = watch.pop(key, None)
+        if old and old.get("alerted"):
+            _resolve_alert(label, f"{what} can be read again. Alerts are posting.")
+        return
+    w = watch.setdefault(key, {"since": int(time.time()), "fails": 0})
+    w["fails"] += 1
+    mins = (time.time() - w["since"]) / 60
+    # At least 3 misses too: one miss, a runner outage and another miss is not
+    # a long NWS outage.
+    if w.get("alerted") or mins < after_min or w["fails"] < 3:
+        return
+    if _raise_alert(
+            f"\u26A0\uFE0F {what} can't be read",
+            f"the poster has not been able to read **{what}** for "
+            f"**{mins:.0f} minutes**. New alerts are NOT reaching Facebook.\n\n"
+            "Watch weather.gov directly until this clears. The poster keeps trying "
+            "every minute, and this issue closes itself when it works again.", label):
+        w["alerted"] = True
+        log(f"[{key}] alarm raised: alerts unreadable for {mins:.0f} min")
+
+
+def process_county_alerts(cfg, fb, state, *, seed, skip_events=()):
     """Group D — pull all zones in ONE api.weather.gov call, consolidate by event."""
     counties = cfg["counties"]
-    by_zone = {c["zone"]: c for c in counties}
-    zones = ",".join(by_zone)
     key = "county_alerts"
     seen = set(state.get(key, []))
+    after = cfg.get("fetch_alarm_after_min", 10)
+    skip_events = {e.lower() for e in skip_events}
+    what, label = "The NWS county alert feed", "nws-alerts-unreachable"
 
     try:
-        r = requests.get(ALERTS_API, params={"zone": zones}, timeout=40,
-                         headers={"User-Agent": USER_AGENT,
-                                  "Accept": "application/geo+json"})
-        r.raise_for_status()
-        features = r.json().get("features", [])
+        features = fetch_alerts({"zone": ",".join(c["zone"] for c in counties)})
     except (requests.RequestException, ValueError) as exc:
         log(f"[county_alerts] fetch failed: {exc}")
+        _alert_source_watch(state, key, False, what, label, after,
+                            quiet=seed or fb.dry_run)
         return
+    _alert_source_watch(state, key, True, what, label, after,
+                        quiet=seed or fb.dry_run)
+    fb.drop_inactive_alerts("county:", {f.get("id") for f in features})
 
-    new_ids = []
     for feat in features:
         alert_id = feat.get("id", "")
         if not alert_id or alert_id in seen:
             continue
-        new_ids.append(alert_id)
+        # Remembered one at a time and BEFORE posting: one malformed alert used to
+        # abort the loop unsaved, so the good alert ahead of it re-posted forever.
+        seen.add(alert_id)
+        append_seen(state, key, [alert_id])
         if seed:
             continue
+        try:
+            _post_county_alert(feat, alert_id, counties, fb, skip_events)
+        except Exception as exc:  # noqa: BLE001 — the next alert must still go out
+            log(f"[county_alerts] UNEXPECTED ERROR in {alert_id} "
+                f"({type(exc).__name__}): {scrub_secrets(exc)}")
+            fb.failures += 1
 
-        props = feat.get("properties", {})
-        # which of OUR counties does this alert touch?
-        hit_zones = {zone_from_url(z) for z in props.get("affectedZones", [])}
-        matched = [by_zone[z] for z in hit_zones if z in by_zone]
-        if not matched:
-            continue
 
-        county_names = sorted({f"{c['county']}, {c['state']}" for c in matched})
-        pages = sorted({p for c in matched for p in c["pages"]})
+def _post_county_alert(feat, alert_id, counties, fb, skip_events) -> None:
+    props = feat.get("properties") or {}
+    event = props.get("event") or "alert"
+    matched = alert_counties(props, counties)
+    if not matched:
+        return
+    if is_test_alert(props):
+        log(f"[county_alerts] {event}: TEST message — not posted")
+        return
+    if event.lower() in skip_events:     # the Community Service Alerts post it
+        return
+    county_names = sorted({f"{c['county']}, {c['state']}" for c in matched})
+    pages = sorted({p for c in matched for p in c["pages"]})
+    try:
         img = iem_map_url(props)   # IEM Autoplot map of the warning polygon
-        log(f"[county_alerts] {props.get('event','alert')} -> "
-            f"{len(county_names)} counties, pages={pages}, map={'yes' if img else 'no'}")
-        for pk in pages:
-            fb.post(pk, build_alert_message(props, county_names, pk), img)
-
-    if new_ids:
-        append_seen(state, key, new_ids)
+    except Exception as exc:  # noqa: BLE001 — no map is no reason to lose a warning
+        log(f"[county_alerts] map skipped: {exc}")
+        img = None
+    log(f"[county_alerts] {event} -> "
+        f"{len(county_names)} counties, pages={pages}, map={'yes' if img else 'no'}")
+    for pk in pages:
+        try:
+            msg = build_alert_message(props, county_names, pk)
+        except Exception as exc:  # noqa: BLE001 — send the essentials instead
+            log(f"[county_alerts] odd alert data, posting the short form: {exc}")
+            msg = "\n\n".join([
+                "***Affected Counties: " + "; ".join(county_names) + "***",
+                "***NWS ALERT for Your LOCATION***",
+                str(props.get("headline") or event),
+                "Full details: https://www.weather.gov",
+                FOOTERS.get(pk, FOOTERS["FCWXTH"])])
+        fb.post(pk, msg, img, expires=alert_expiry(props), urgent=True,
+                alert_id="county:" + alert_id)
 
 
 # --------------------------------------------------------------------------- #
@@ -631,35 +955,44 @@ def process_community_alerts(cfg, fb, state, *, seed):
     pages = csa.get("pages", [])
     key = "community_alerts"
     seen = set(state.get(key, []))
-    ua = {"User-Agent": USER_AGENT, "Accept": "application/geo+json"}
-
-    features = []
+    after = (cfg.get("county_alert_feeds") or {}).get("fetch_alarm_after_min", 10)
+    features, ok = [], True
     for stt in csa.get("states", []):
         try:
-            r = requests.get(ALERTS_API, params={"area": stt}, headers=ua, timeout=40)
-            r.raise_for_status()
-            features += r.json().get("features", [])
+            features += fetch_alerts({"area": stt})
         except (requests.RequestException, ValueError) as exc:
             log(f"[community_alerts] {stt} fetch failed: {exc}")
+            ok = False
+    _alert_source_watch(state, key, ok, "The NWS statewide emergency feed",
+                        "nws-emergencies-unreachable", after,
+                        quiet=seed or fb.dry_run)
+    if ok:
+        fb.drop_inactive_alerts("community:", {f.get("id") for f in features})
 
-    new_ids, handled = [], set()
     for feat in features:
         aid = feat.get("id", "")
-        props = feat.get("properties", {})
+        props = feat.get("properties") or {}
         if (props.get("event") or "").lower() not in events:
             continue                      # weather / non-emergency -> skip
-        if not aid or aid in seen or aid in handled:
+        if not aid or aid in seen:
             continue                      # dedupe (alerts can span states)
-        new_ids.append(aid)
-        handled.add(aid)
+        seen.add(aid)
+        append_seen(state, key, [aid])
         if seed:
             continue
-        log(f"[community_alerts] {props.get('event','alert')} -> pages={pages}")
-        for pk in pages:
-            fb.post(pk, build_community_message(props, pk), None)
-
-    if new_ids:
-        append_seen(state, key, new_ids)
+        try:
+            if is_test_alert(props):
+                log(f"[community_alerts] {props.get('event')}: TEST message — not posted")
+                continue
+            log(f"[community_alerts] {props.get('event','alert')} -> pages={pages}")
+            for pk in pages:
+                fb.post(pk, build_community_message(props, pk), None,
+                        expires=alert_expiry(props), urgent=True,
+                        alert_id="community:" + aid)
+        except Exception as exc:  # noqa: BLE001 — the next alert must still go out
+            log(f"[community_alerts] UNEXPECTED ERROR in {aid} "
+                f"({type(exc).__name__}): {scrub_secrets(exc)}")
+            fb.failures += 1
 
 
 # --------------------------------------------------------------------------- #
@@ -813,11 +1146,30 @@ def fetch_wu_station(station_id: str, max_age_min: int = 30,
         return None
 
 
+def _temp_crossed(st: dict, trig: str, temp, limit, buf, *, above: bool) -> bool:
+    """True once when temp passes `limit`; re-arms only after it comes back by
+    `buf` degrees, so hovering at the line can't post over and over."""
+    past = (lambda v: v > limit) if above else (lambda v: v < limit)
+    held = st.setdefault("held", {})
+    if trig not in held:                       # first run: carry over the old memory
+        held[trig] = st.get("temp") is not None and past(st["temp"])
+    if past(temp):
+        fire, held[trig] = not held[trig], True
+        return fire
+    if (temp <= limit - buf) if above else (temp >= limit + buf):
+        held[trig] = False
+    return False
+
+
 def process_weather_conditions(cfg, fb, state, *, seed):
     locs = cfg.get("weather_locations", {})
     posts = cfg.get("weather_condition_posts", [])
     if not posts:
         return
+    rules = cfg.get("weather_condition_rules") or {}
+    dry_s = float(rules.get("rearm_dry_hours", 6)) * 3600
+    buf = float(rules.get("temp_rearm_f", 3))
+    max_age_s = float(rules.get("max_obs_age_min", 120)) * 60
     wx = state.setdefault("wx", {})
     obs = {}
     for name, l in locs.items():
@@ -827,6 +1179,15 @@ def process_weather_conditions(cfg, fb, state, *, seed):
             st["station_id"] = o["station"]   # cache — skips 2 of 3 API calls next cycle
         elif st.get("station_id"):
             st.pop("station_id", None)        # cached station may have died; re-resolve
+        if o:
+            # NWS servers sometimes hand back an OLDER reading for a minute, then
+            # the newer one again (Paden, 2026-12-29: rain, cloudy, rain inside 5
+            # minutes). Only move forward in time, and never report a stale one.
+            at = _iso_epoch(o["time"])
+            if at and (at < st.get("obs_at", 0) or time.time() - at > max_age_s):
+                o = None
+            else:
+                o["at"] = at or time.time()
         obs[name] = o
 
     for p in posts:
@@ -845,22 +1206,24 @@ def process_weather_conditions(cfg, fb, state, *, seed):
         if trig.startswith("condition:"):
             want = trig.split(":", 1)[1].lower()
             if o and o["cond"]:
-                if want in o["cond"].lower() and want not in st.get("cond", ""):
-                    fire = True
+                if want in o["cond"].lower():
+                    # New only after `rearm_dry_hours` without it — showers come
+                    # and go all day, and that is ONE rain event, not ten.
+                    last = st.setdefault("last_seen", {}).get(want)
+                    if last is None and want in st.get("cond", ""):
+                        last = o["at"]        # already raining when this went live
+                    fire = last is None or o["at"] - last >= dry_s
+                    st["last_seen"][want] = int(o["at"])
                 fields = {"time": _fmt_dt(o["time"], tz), "condition": o["cond"]}
         elif trig.startswith("temp_above:"):
             t = float(trig.split(":", 1)[1])
             if o and o["tempF"] is not None:
-                prev = st.get("temp")
-                if o["tempF"] > t and (prev is None or prev <= t):
-                    fire = True
+                fire = _temp_crossed(st, trig, o["tempF"], t, buf, above=True)
                 fields = {"time": _fmt_dt(o["time"], tz), "tempF": o["tempF"]}
         elif trig.startswith("temp_below:"):
             t = float(trig.split(":", 1)[1])
             if o and o["tempF"] is not None:
-                prev = st.get("temp")
-                if o["tempF"] < t and (prev is None or prev >= t):
-                    fire = True
+                fire = _temp_crossed(st, trig, o["tempF"], t, buf, above=False)
                 fields = {"time": _fmt_dt(o["time"], tz), "tempF": o["tempF"]}
         elif trig == "sunset":
             now = datetime.now(ZoneInfo(tz))
@@ -886,12 +1249,13 @@ def process_weather_conditions(cfg, fb, state, *, seed):
             if footer:
                 msg = f"{msg}\n\n{footer}"
             log(f"[wx] {p['loc']} {trig} -> posting to {page}")
-            fb.post(page, msg, None)
+            fb.post(page, msg, None, ttl=3600)
 
     # update baselines AFTER all triggers are evaluated (so edges compare to prior)
     for name, o in obs.items():
         if o:
             st = wx.setdefault(name, {})
+            st["obs_at"] = int(o["at"])
             # An empty condition CLEARS the baseline — otherwise a stale
             # "light rain" baseline would suppress the next real onset post.
             st["cond"] = (o["cond"] or "").lower()
@@ -920,7 +1284,7 @@ def _station_post(fb, page, body, attribution, image_bytes=None, disclaimer="") 
     msg = "\n\n".join(p for p in (body, attribution, disclaimer, footer) if p)
     if image_bytes is not None:
         return fb.post_bytes(page, msg, image_bytes)
-    return fb.post(page, msg, None)
+    return fb.post(page, msg, None, ttl=1200)   # "now falling" is untrue after 20 min
 
 
 def _heat_level(temp, hi) -> int:
@@ -1412,13 +1776,20 @@ def process_station(cfg, fb, state, *, seed):
             except Exception as exc:  # noqa: BLE001 — never let the card break the loop
                 log(f"  [station] card render/post failed: {exc}")
 
-    # Rain onset (edge: not raining -> raining). A null precipRate means "no
-    # data", not "dry" — leave the latch untouched so one blank sample can't
-    # re-fire the onset post in the middle of the same storm.
+    # Rain onset. "New" rain means none for rain_rearm_dry_hours: showers stop and
+    # start, and posting every restart put "RAIN is now falling" up 5 times in 18
+    # hours (2026-12-22). A null precipRate means "no data", not "dry", and
+    # doesn't touch the clock.
     if sc.get("rain") and data["precip_rate"] is not None:
-        if not first and raining and not stt.get("raining"):
-            _station_post(fb, page, fmt("rain"), attribution, disclaimer=disc)
-            log("[station] rain onset posted")
+        if raining:
+            last_wet = stt.get("rain_last_wet")
+            if last_wet is None and stt.get("raining"):
+                last_wet = time.time()          # already raining when this went live
+            dry_s = float(sc.get("rain_rearm_dry_hours", 6)) * 3600
+            if not first and (last_wet is None or time.time() - last_wet >= dry_s):
+                _station_post(fb, page, fmt("rain"), attribution, disclaimer=disc)
+                log("[station] rain onset posted")
+            stt["rain_last_wet"] = int(time.time())
         stt["raining"] = raining
 
     # Buffer (°F) a reading must clear past a threshold before that tier re-arms.
@@ -1499,15 +1870,20 @@ def process_usgs_quakes(cfg, fb, state, *, seed):
         log(f"[usgs] fetch failed: {exc}")
         return
 
-    new_ids = []
+    if first_time:
+        state[key] = []
     for f in feats:
         eid = f.get("id", "")
         if not eid or eid in seen:
             continue
-        new_ids.append(eid)
-        if seed or first_time:
+        p = f.get("properties") or {}
+        # USGS can rename a quake when another network takes it over. `ids` lists
+        # every name it has had, so a renamed quake isn't posted a second time.
+        known = bool(seen & set((p.get("ids") or "").split(",")))
+        seen.add(eid)
+        append_seen(state, key, [eid])
+        if seed or first_time or known:
             continue
-        p = f.get("properties", {})
         coords = (f.get("geometry") or {}).get("coordinates") or []
         depth = coords[2] if len(coords) > 2 else None
         info = ["Notable earthquake — preliminary info:",
@@ -1526,9 +1902,6 @@ def process_usgs_quakes(cfg, fb, state, *, seed):
         log(f"[usgs] M{p.get('mag')} {p.get('place', '')[:40]} -> map={'yes' if img else 'no'}")
         for pk in pages:
             fb.post(pk, f"{body}\n\n{FOOTERS.get(pk, FOOTERS['FCWXTH'])}", img)
-
-    if new_ids or first_time:
-        append_seen(state, key, new_ids)
 
 
 # --------------------------------------------------------------------------- #
@@ -1596,19 +1969,21 @@ def process_swpc(cfg, fb, state, *, seed):
     if not isinstance(alerts, list):   # an error object here would crash the loop
         log(f"[swpc] unexpected response type ({type(alerts).__name__}) — skipping")
         return
-    new_ids = []
+    if first_time:
+        state[key] = []
     for a in alerts:
         sid = f"{a.get('issue_datetime', '')}|{a.get('product_id', '')}"
         if sid in seen:
             continue
-        low = a.get("message", "").lower()
+        low = (a.get("message") or "").lower()
         geo = ("geomagnetic storm category g" in low                       # predicted (watch/warning)
                or bool(re.search(r"geomagnetic k-index of [789]", low)))   # sudden strong storm (G3+)
         radio = bool(re.search(r"radio blackout.*?r[345]", low, re.S))
         solar = bool(re.search(r"solar radiation storm.*?s[345]", low, re.S))
         if not (geo or radio or solar):
             continue
-        new_ids.append(sid)
+        seen.add(sid)
+        append_seen(state, key, [sid])
         if seed or first_time:
             continue
         body = "***SPACE WEATHER ALERT***\n\n" + _clean_swpc(a.get("message", ""))
@@ -1616,8 +1991,6 @@ def process_swpc(cfg, fb, state, *, seed):
         log(f"[swpc] {a.get('product_id')} -> posting (aurora={'y' if geo else 'n'})")
         for pk in c["pages"]:
             fb.post(pk, f"{body}\n\n{FOOTERS.get(pk, FOOTERS['FCWXTH'])}", img)
-    if new_ids or first_time:
-        append_seen(state, key, new_ids)
 
 
 def process_usdm(cfg, fb, state, *, seed):
@@ -1663,18 +2036,59 @@ def _truncate(text: str, limit: int) -> str:
 
 def _mentions_area(text: str, terms: list) -> bool:
     low = text.lower()
-    for t in terms:
-        t = t.lower()
-        if len(t) <= 3:
-            if re.search(r"\b" + re.escape(t) + r"\b", low):
+    return any(re.search(r"\b" + re.escape(t.lower()) + r"\b", low) for t in terms)
+
+
+def _md_polygon(text: str) -> list:
+    """[(lon, lat), ...] from a discussion's LAT...LON block: each 8-digit group is
+    lat then lon in hundredths, with the leading 1 dropped west of 100W."""
+    m = re.search(r"LAT\.\.\.LON\s+((?:\d{8}\s*)+)", text)
+    pts = []
+    for g in re.findall(r"\d{8}", m.group(1)) if m else []:
+        lon = int(g[4:]) / 100
+        pts.append((-(lon + 100 if lon < 50 else lon), int(g[:4]) / 100))
+    return pts if len(pts) >= 3 else []
+
+
+def _inside(pt, poly) -> bool:
+    x, y = pt
+    hit = False
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            hit = not hit
+    return hit
+
+
+def _areas_overlap(a: list, b: list) -> bool:
+    def side(o, p, q):
+        return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0])
+
+    def cross(p, q, r, s):
+        return (side(p, q, r) > 0) != (side(p, q, s) > 0) and \
+               (side(r, s, p) > 0) != (side(r, s, q) > 0)
+    return (any(_inside(p, b) for p in a) or any(_inside(p, a) for p in b)
+            or any(cross(p, q, r, s) for p, q in zip(a, a[1:] + a[:1])
+                   for r, s in zip(b, b[1:] + b[:1])))
+
+
+def _md_seen_before(num: str, day: str, seen) -> bool:
+    """Was this discussion already handled? The feed puts TODAY's date in the id,
+    so the same discussion gets a second id at midnight UTC. Same number within 2
+    days = same discussion (numbers only repeat a year later)."""
+    for uid in seen:
+        m = re.search(r"md0*(\d+)\.html/(\d{8})$", uid)
+        if m and int(m.group(1)) == int(num):
+            try:
+                gap = datetime.strptime(day, "%Y%m%d") - datetime.strptime(m.group(2), "%Y%m%d")
+            except ValueError:
+                continue
+            if abs(gap.days) <= 2:
                 return True
-        elif t in low:
-            return True
     return False
 
 
 def process_spc_md(cfg, fb, state, *, seed):
-    """SPC Mesoscale Discussions that mention our area (pre-watch heads-up)."""
+    """SPC Mesoscale Discussions that touch our counties (pre-watch heads-up)."""
     c = cfg.get("spc_mesoscale")
     if not c:
         return
@@ -1684,37 +2098,47 @@ def process_spc_md(cfg, fb, state, *, seed):
     parsed = fetch_feed(c["feed"])
     if not parsed:
         return
-    terms = c.get("match", [])
-    new_ids = []
+    if first_time:
+        state[key] = []
+    area = [tuple(p) for p in c.get("area", [])]
     for e in reversed(parsed.entries):
         uid = entry_uid(e)
-        if not uid or uid in seen:
+        m = re.search(r"md0*(\d+)\.html/(\d{8})$", uid)
+        if not m or uid in seen:          # no number = the "No MDs in effect" line
             continue
-        new_ids.append(uid)
-        if seed or first_time:
+        num, day = m.group(1).zfill(4), m.group(2)
+        if seed or first_time or _md_seen_before(num, day, seen):
+            seen.add(uid)
+            append_seen(state, key, [uid])
             continue
         title = strip_html(getattr(e, "title", ""))
-        m = re.search(r"(\d{3,4})", title + " " + getattr(e, "link", ""))
-        num = m.group(1) if m else None
-        disc, page_html = strip_html(getattr(e, "summary", "")), ""
-        if num:
-            try:
-                page_html = requests.get(f"https://www.spc.noaa.gov/products/md/md{num}.html",
-                                         headers={"User-Agent": USER_AGENT}, timeout=20).text
-                pm = re.search(r"<pre[^>]*>(.*?)</pre>", page_html, re.S | re.I)
-                if pm:
-                    disc = strip_html(pm.group(1))
-            except requests.RequestException:
-                pass
-        if terms and not _mentions_area(disc, terms):
-            continue        # not our area
-        img = f"https://www.spc.noaa.gov/products/md/mcd{num}.png" if num else None
+        try:
+            r = requests.get(f"https://www.spc.noaa.gov/products/md/md{num}.html",
+                             headers={"User-Agent": USER_AGENT}, timeout=20)
+            pm = re.search(r"<pre[^>]*>(.*?)</pre>", r.text, re.S | re.I) \
+                if r.status_code == 200 else None
+        except requests.RequestException:
+            pm = None
+        if not pm:       # can't tell where it is: not marked seen, so try next cycle
+            log(f"[spc_md] {num}: text not available yet — will try again")
+            continue
+        seen.add(uid)
+        append_seen(state, key, [uid])
+        disc = strip_html(pm.group(1))
+        shape = _md_polygon(disc)
+        if shape and area:
+            ours = _areas_overlap(shape, area)
+        else:            # no usable outline: go by the "Areas affected" line
+            am = re.search(r"Areas affected\.*(.*?)(?:Concerning|Valid|\n\s*\n)", disc, re.S)
+            ours = _mentions_area(am.group(1) if am else disc, c.get("match", []))
+        if not ours:
+            log(f"[spc_md] {num}: outside our counties — not posted")
+            continue
+        img = f"https://www.spc.noaa.gov/products/md/mcd{num}.png"
         body = f"{c.get('prefix', '***SPC MESOSCALE DISCUSSION***')}\n\n{_truncate(disc, 1800)}"
         log(f"[spc_md] {title} -> posting (our area)")
         for pk in c["pages"]:
-            fb.post(pk, f"{body}\n\n{FOOTERS.get(pk, FOOTERS['FCWXTH'])}", img)
-    if new_ids or first_time:
-        append_seen(state, key, new_ids)
+            fb.post(pk, f"{body}\n\n{FOOTERS.get(pk, FOOTERS['FCWXTH'])}", img, ttl=7200)
 
 
 # --------------------------------------------------------------------------- #
@@ -1733,7 +2157,8 @@ def main() -> int:
     cfg = load_config()
     state = load_state()
     attach_image = bool(cfg.get("defaults", {}).get("attach_image", True))
-    fb = Facebook(cfg["pages"], dry_run=args.dry_run)
+    fb = Facebook(cfg["pages"], dry_run=args.dry_run, state=state,
+                  checkpoint=lambda: save_state(state))
 
     if args.selftest:
         log("SELF-TEST — creating one unpublished draft post per page.")
@@ -1774,14 +2199,22 @@ def main() -> int:
     # Group D
     county_cfg = cfg.get("county_alert_feeds")
     if county_cfg:
+        # Emergencies the Community Service Alerts already cover are skipped here,
+        # or one in our own counties would go up twice on FCWXTH.
+        csa = cfg.get("community_service_alerts") or {}
         step("county_alerts", process_county_alerts, county_cfg, fb, state,
-             seed=args.seed)
+             seed=args.seed, skip_events=csa.get("events", []) if csa.get("pages") else ())
 
     # USGS earthquakes (official feed + ShakeMap image)
     step("usgs_quakes", process_usgs_quakes, cfg, fb, state, seed=args.seed)
 
     # Group G — Community Service Alerts (state-wide non-weather emergencies)
     step("community_alerts", process_community_alerts, cfg, fb, state, seed=args.seed)
+
+    # Posts Facebook refused earlier. After the two alert sources, which first
+    # clear out any waiting alert NWS has cancelled or replaced.
+    if not args.seed:
+        step("outbox", fb.flush_outbox)
 
     # Group E — weather-condition & sunrise/sunset posts
     step("weather_conditions", process_weather_conditions, cfg, fb, state, seed=args.seed)

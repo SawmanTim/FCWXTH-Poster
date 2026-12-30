@@ -4196,17 +4196,17 @@
   "cold": 0,
   "card_hour": "2026-12-30T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798673380.9343584,
+  "last_obs_at": 1798673448.8645039,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 37.4,
-   "feelsF": 37.4,
+   "tempF": 37.2,
+   "feelsF": 37.2,
    "feels_label": "Feels Like",
-   "dewF": 27.1,
-   "humidity": 66.0,
+   "dewF": 26.5,
+   "humidity": 65.0,
    "pressure_in": 30.34,
    "wind_dir": "ENE",
    "wind_mph": 0.0,
@@ -4215,16 +4215,21 @@
    "precip_accum": 0.0,
    "high_today": 55,
    "low_today": 26,
-   "obs_local": "2026-12-30 17:29:24",
+   "obs_local": "2026-12-30 17:30:36",
    "tz": "CST",
-   "saved": 1798673380
+   "saved": 1798673448
   }
  },
  "community_alerts": [
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.01791a67b6d6e77940a2dd7ec7d49936c4f4fea2.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1db021635d44924497626ead66559cb0c4cc0aa3.001.1"
  ],
- "alert_source_watch": {},
+ "alert_source_watch": {
+  "county_alerts": {
+   "since": 1798673445,
+   "fails": 1
+  }
+ },
  "https://www.nasa.gov/blogs/watch-the-skies/feed/": [
   "https://www.nasa.gov/?post_type=nasa-blog&p=858954",
   "https://www.nasa.gov/?post_type=nasa-blog&p=893715",

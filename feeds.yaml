@@ -29,22 +29,22 @@ defaults:
 # above the longest normal gap seen June-December 2026 (in the comment beside it).
 rss_app_feeds:
   - name: "FB NWS Nashville TN"
-    quiet_after_days: 7   # longest seen: 6
+    quiet_after_days: 4   # longest seen: 2.4
     url: "https://rss.app/feeds/X4PxTL5pNLLifD0D.xml"
     pages: [FCWXTH]
     template: "From the NWS Forecast Office in Nashville, TN.\n\n{content}"
   - name: "FB NWS Memphis TN"
-    quiet_after_days: 7   # longest seen: 6
+    quiet_after_days: 2   # longest seen: 1.0
     url: "https://rss.app/feeds/ooRDmgGkddunF68p.xml"
     pages: [FCWXTH, PVFD]
     template: "From the NWS Forecast Office in Memphis, TN.\n\n{content}"
   - name: "FB NWS Birmingham AL"
-    quiet_after_days: 7   # longest seen: 6
+    quiet_after_days: 2   # longest seen: 1.1
     url: "https://rss.app/feeds/JBk8eEJRnq97YNin.xml"
     pages: [FCWXTH]
     template: "From the NWS Forecast Office in Birmingham, AL.\n\n{content}"
   - name: "FB NWS Huntsville AL"
-    quiet_after_days: 7   # longest seen: 6
+    quiet_after_days: 2   # longest seen: 1.0
     url: "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml"
     pages: [FCWXTH]
     template: "From the NWS Forecast Office in Huntsville, AL.\n\n{content}"
@@ -54,29 +54,29 @@ rss_app_feeds:
     pages: [FCWXTH]
     template: "From the US National Weather Service Southern Region HQ.\n\n{content}"
   - name: "FB SPC (Storm Prediction Center)"
-    quiet_after_days: 35   # longest seen: 24
+    quiet_after_days: 26   # longest seen: 23.7
     url: "https://rss.app/feeds/UwFNrScpM7qJxVzU.xml"
     pages: [FCWXTH]
     template: "From the NOAA NWS Storm Prediction Center.\n\n{content}"
   - name: "FB Branches.Church"
-    quiet_after_days: 28   # longest seen: 17
+    quiet_after_days: 16   # longest seen: 14.0
     url: "https://rss.app/feeds/pOYz2pLU9sUdSfvb.xml"
     pages: [FCWXTH]
     template: "Here is an Important Branches Church Community Service Announcement from Your FCWXTH Staff.\n\n{content}"
   - name: "FB Ready.Gov"
-    quiet_after_days: 14   # longest seen: 6
+    quiet_after_days: 7   # longest seen: 4.9
     url: "https://rss.app/feeds/un6FWJkZkkU7OdHO.xml"
     pages: [FCWXTH]
     template: "Here is an Important Community Service Preparedness Message from Your FCWXTH Staff.\n\n{content}"
   - name: "FB NASA Marshall Space Flight Center"
-    quiet_after_days: 10   # longest seen: 6
+    quiet_after_days: 4   # longest seen: 2.1
     url: "https://rss.app/feeds/WHUa4Hr2dHd9DKIR.xml"
     pages: [FCWXTH]
     template: "Just for You, Space Lovers, from Your FCWXTH Staff.\n\n{content}"
   # NASA closed its Meteor Watch Facebook page in June 2025. The same team's Watch the
   # Skies blog carries meteor and fireball news now (NASA's own feed, no RSS.app slot).
   - name: "NASA Watch the Skies (meteors & fireballs)"
-    quiet_after_days: 240   # longest seen: 161
+    quiet_after_days: 180   # longest seen: 161
     url: "https://www.nasa.gov/blogs/watch-the-skies/feed/"
     pages: [FCWXTH]
     text: summary         # the full entry is a whole article
@@ -353,7 +353,7 @@ nasa_apod:                       # daily NASA Astronomy Picture of the Day
 
 swpc_space_weather:              # NOAA space weather: geomagnetic storms / aurora / blackouts
   pages: [FCWXTH]
-  quiet_after_days: 14    # normally several bulletins a week
+  quiet_after_days: 5     # longest seen: 2.4 (December 2026 only)
   aurora_image: "https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg"
 
 usdm_drought:                    # weekly U.S. Drought Monitor (released Thursdays)

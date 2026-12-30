@@ -3576,7 +3576,13 @@
    "cond": "clear",
    "temp": 27,
    "sun_date": "2026-12-29",
-   "station_id": "KCRX"
+   "station_id": "KCRX",
+   "held": {
+    "temp_above:100": false,
+    "temp_below:32": true,
+    "temp_below:20": false
+   },
+   "obs_at": 1798640100
   },
   "Franklin": {
    "cond": "clear",
@@ -3702,7 +3708,7 @@
   "us7000u727",
   "us7000u7bn"
  ],
- "apod_fetch_ts": 1798641453.9388998,
+ "apod_fetch_ts": 1798641785.836412,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4179,7 +4185,7 @@
   "cold": 0,
   "card_hour": "2026-12-30T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798644417.5572186,
+  "last_obs_at": 1798644469.0351527,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4200,11 +4206,12 @@
    "low_today": 26,
    "obs_local": "2026-12-30 09:26:41",
    "tz": "CST",
-   "saved": 1798644417
+   "saved": 1798644469
   }
  },
  "community_alerts": [
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.01791a67b6d6e77940a2dd7ec7d49936c4f4fea2.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1db021635d44924497626ead66559cb0c4cc0aa3.001.1"
- ]
+ ],
+ "alert_source_watch": {}
 }

@@ -25,46 +25,58 @@ defaults:
 # ---------------------------------------------------------------------
 # GROUP A — Agency Facebook pages reposted via RSS.app  (the "scrape" feeds)
 # ---------------------------------------------------------------------
+# quiet_after_days: phone alarm when nothing new appears for this long. Each number is
+# above the longest normal gap seen June-December 2026 (in the comment beside it).
 rss_app_feeds:
   - name: "FB NWS Nashville TN"
+    quiet_after_days: 7   # longest seen: 6
     url: "https://rss.app/feeds/X4PxTL5pNLLifD0D.xml"
     pages: [FCWXTH]
     template: "From the NWS Forecast Office in Nashville, TN.\n\n{content}"
   - name: "FB NWS Memphis TN"
+    quiet_after_days: 7   # longest seen: 6
     url: "https://rss.app/feeds/ooRDmgGkddunF68p.xml"
     pages: [FCWXTH, PVFD]
     template: "From the NWS Forecast Office in Memphis, TN.\n\n{content}"
   - name: "FB NWS Birmingham AL"
+    quiet_after_days: 7   # longest seen: 6
     url: "https://rss.app/feeds/JBk8eEJRnq97YNin.xml"
     pages: [FCWXTH]
     template: "From the NWS Forecast Office in Birmingham, AL.\n\n{content}"
   - name: "FB NWS Huntsville AL"
+    quiet_after_days: 7   # longest seen: 6
     url: "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml"
     pages: [FCWXTH]
     template: "From the NWS Forecast Office in Huntsville, AL.\n\n{content}"
   - name: "FB US NWS Southern Region HQ"
+    quiet_after_days: 180   # longest seen: 32; silent since 8/30/26, which Tim knows
     url: "https://rss.app/feeds/hfPdH4pNvoCWmLsu.xml"
     pages: [FCWXTH]
     template: "From the US National Weather Service Southern Region HQ.\n\n{content}"
   - name: "FB SPC (Storm Prediction Center)"
+    quiet_after_days: 35   # longest seen: 24
     url: "https://rss.app/feeds/UwFNrScpM7qJxVzU.xml"
     pages: [FCWXTH]
     template: "From the NOAA NWS Storm Prediction Center.\n\n{content}"
   - name: "FB Branches.Church"
+    quiet_after_days: 28   # longest seen: 17
     url: "https://rss.app/feeds/pOYz2pLU9sUdSfvb.xml"
     pages: [FCWXTH]
     template: "Here is an Important Branches Church Community Service Announcement from Your FCWXTH Staff.\n\n{content}"
   - name: "FB Ready.Gov"
+    quiet_after_days: 14   # longest seen: 6
     url: "https://rss.app/feeds/un6FWJkZkkU7OdHO.xml"
     pages: [FCWXTH]
     template: "Here is an Important Community Service Preparedness Message from Your FCWXTH Staff.\n\n{content}"
   - name: "FB NASA Marshall Space Flight Center"
+    quiet_after_days: 10   # longest seen: 6
     url: "https://rss.app/feeds/WHUa4Hr2dHd9DKIR.xml"
     pages: [FCWXTH]
     template: "Just for You, Space Lovers, from Your FCWXTH Staff.\n\n{content}"
   # NASA closed its Meteor Watch Facebook page in June 2025. The same team's Watch the
   # Skies blog carries meteor and fireball news now (NASA's own feed, no RSS.app slot).
   - name: "NASA Watch the Skies (meteors & fireballs)"
+    quiet_after_days: 240   # longest seen: 161
     url: "https://www.nasa.gov/blogs/watch-the-skies/feed/"
     pages: [FCWXTH]
     text: summary         # the full entry is a whole article
@@ -84,9 +96,11 @@ usgs_quakes:
   feed: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson"
   pages: [FCWXTH]
   prefix: "Just for You, Earthquake Followers!"
+  quiet_after_days: 1     # the file itself is rebuilt every few minutes
 
 official_feeds:
   - name: "Atlantic Basin Tropical Cyclones (NHC)"
+    quiet_after_days: 2   # longest seen: rebuilt all day long
     url: "https://www.nhc.noaa.gov/index-at.xml"
     pages: [FCWXTH]
     clean: nws            # strip WMO/AWIPS headers + $$ footer
@@ -339,10 +353,12 @@ nasa_apod:                       # daily NASA Astronomy Picture of the Day
 
 swpc_space_weather:              # NOAA space weather: geomagnetic storms / aurora / blackouts
   pages: [FCWXTH]
+  quiet_after_days: 14    # normally several bulletins a week
   aurora_image: "https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg"
 
 usdm_drought:                    # weekly U.S. Drought Monitor (released Thursdays)
   pages: [FCWXTH]
+  quiet_after_days: 12    # new maps every Thursday
   # One post + state map each, for our 3-state coverage area. {state} fills in below.
   states:
     - {name: Alabama,     image: "https://droughtmonitor.unl.edu/data/png/current/current_al_trd.png"}
@@ -354,6 +370,7 @@ spc_mesoscale:                   # SPC Mesoscale Discussions that mention our ar
   feed: "https://www.spc.noaa.gov/products/spcmdrss.xml"
   pages: [FCWXTH]
   prefix: "***SPC MESOSCALE DISCUSSION***"
+  quiet_after_days: 1     # the feed is rebuilt all day, even with nothing in effect
   # Posts only when the discussion's outline touches this shape [lon, lat] = the outer
   # edge of our 27 counties (from the NWS county maps). Matching on state names let in
   # discussions for Louisiana and Florida.
@@ -364,6 +381,14 @@ spc_mesoscale:                   # SPC Mesoscale Discussions that mention our ar
          [-89.02, 35.00]]
   # Used only if a discussion has no outline: names to look for in "Areas affected".
   match: [Alabama, Tennessee, Mississippi]
+
+# ---------------------------------------------------------------------
+# SOURCE ALARMS — phone alert when a source fails, or (quiet_after_days above) stops
+#   publishing. The NWS alert feeds, the NASA picture and a silent home station have
+#   their own faster alarms and are not covered by this number.
+# ---------------------------------------------------------------------
+source_alarms:
+  unreachable_after_hours: 6    # long enough that a website's bad hour stays quiet
 
 # ---------------------------------------------------------------------
 # GROUP F — IFTTT applets intentionally NOT rebuilt (turned OFF in IFTTT)

@@ -96,6 +96,7 @@ def alert(event="Tornado Warning", zones=("ALC059",), same=("001059",), id="a1",
 class Base(unittest.TestCase):
     def setUp(self):
         self.w, self.state, self.raised, self.resolved = World(), {}, [], []
+        post.SOURCES.seen.clear()
         self.log = []
         for tgt, val in (
                 ("requests.post", self.w.post), ("requests.get", self.w.get),
@@ -492,6 +493,96 @@ class NewFeed(Base):
         go(["b", "a"]); self.assertEqual(self.w.page, [])
         go(["c", "b", "a"]); go(["c", "b", "a"]); self.assertEqual(len(self.w.page), 1)
         self.assertIn("T c\n\nshort c\n\nRead more: https://l/c", self.msgs[0]); self.assertNotIn("LONG", self.msgs[0])
+
+
+class SourceAlarms(Base):
+    RSS = "https://rss.app/feeds/%d.xml"
+
+    def setUp(self):
+        super().setUp()
+        # noon Central, so the no-night-buzz rule doesn't depend on when tests run
+        self.w.now = datetime(2026, 12, 30, 18, tzinfo=timezone.utc).timestamp()
+
+    def go(self, minutes=60, **sources):
+        """sources: name=(ok, url, age of newest in days, quiet_days)"""
+        self.w.now += minutes * 60
+        post.SOURCES.seen.clear()
+        for n, (ok, url, age, q) in sources.items():
+            post.SOURCES.report(n, ok, url=url, quiet_days=q,
+                                newest=None if age is None else self.w.now - age * 86400)
+        post.check_sources(CFG, self.state); json.dumps(self.state)
+
+    def test_unreachable_six_hours_then_clears(self):
+        for _ in range(6): self.go(usgs=(False, "https://u/x", None, None))
+        self.assertEqual(self.raised, [])
+        for _ in range(5): self.go(usgs=(False, "https://u/x", None, None))
+        self.assertEqual(self.raised, ["down-usgs"])
+        self.go(usgs=(True, "https://u/x", 0, 1)); self.go(usgs=(True, "https://u/x", 0, 1))
+        self.assertEqual(self.resolved, ["down-usgs"])
+
+    def test_one_good_reading_restarts_the_clock(self):
+        for _ in range(4):
+            for _ in range(5): self.go(a=(False, "https://u/x", None, None))
+            self.go(a=(True, "https://u/x", 0, 9))
+        self.assertEqual(self.raised, [])
+
+    def test_poster_outage_is_not_blamed_on_a_source(self):
+        self.go(a=(False, "https://u/x", None, None))
+        for _ in range(4): self.go(minutes=600 if _ == 0 else 1, a=(False, "https://u/x", None, None))
+        self.assertEqual(self.raised, [])
+
+    def test_whole_website_down_is_one_alarm(self):
+        bad = {f"f{i}": (False, self.RSS % i, None, 7) for i in range(9)}
+        for _ in range(12): self.go(other=(True, "https://u/x", 0, 1), **bad)
+        self.assertEqual(self.raised, ["down-rss-app"])
+        good = {n: (True, u, 0, 7) for n, (_, u, _, _) in bad.items()}
+        self.go(**{**good, "f1": bad["f1"]})
+        self.assertEqual((self.raised, self.resolved), (["down-rss-app", "down-f1"], ["down-rss-app"]))
+        self.go(**good); self.assertEqual(self.resolved, ["down-rss-app", "down-f1"])
+        self.assertEqual(self.state["source_health"], {"failing": {}, "alarms": {}})
+
+    def test_quiet_once_then_clears_on_a_new_post(self):
+        for d in (5, 6.9): self.go(p=(True, self.RSS % 1, d, 7))
+        self.assertEqual(self.raised, [])
+        for d in (7.1, 7.2, 9): self.go(p=(True, self.RSS % 1, d, 7))
+        self.assertEqual(self.raised, ["quiet-p"])
+        self.go(p=(False, self.RSS % 1, None, 7)); self.go(other=(True, "https://u/x", 0, 1))
+        self.assertEqual(self.resolved, [])             # a failed read is not "back"
+        self.go(p=(True, self.RSS % 1, 0, 7)); self.assertEqual(self.resolved, ["quiet-p"])
+
+    def test_quiet_never_buzzes_at_night(self):
+        self.go(minutes=12 * 60, p=(True, self.RSS % 1, 30, 7)); self.assertEqual(self.raised, [])
+        self.go(minutes=9 * 60, p=(True, self.RSS % 1, 30, 7)); self.assertEqual(self.raised, ["quiet-p"])
+
+    def test_failed_phone_alarm_is_tried_again(self):
+        with mock.patch.object(post, "_raise_alert", lambda *a: False):
+            self.go(p=(True, self.RSS % 1, 30, 7))
+        self.go(p=(True, self.RSS % 1, 30, 7)); self.assertEqual(self.raised, ["quiet-p"])
+
+    def test_weather_underground_refusing_our_key(self):
+        cfg = {"station": dict(CFG["station"])}
+        def run(code):
+            self.w.pages["https://api.weather.com/v2/pws/observations/current"] = Resp(code, {}, text="x")
+            with mock.patch.dict(os.environ, {"WU_API_KEY": "k"}):
+                post.process_station(cfg, post.Facebook(CFG["pages"], state=self.state), self.state, seed=False)
+            return next(v["ok"] for k, v in post.SOURCES.seen.items() if "Underground" in k)
+        self.assertFalse(run(401)); self.assertFalse(run(503)); self.assertTrue(run(204))
+
+    def test_drought_maps(self):
+        def head(u, **k):
+            r = Resp(self.code, ctype="image/png"); r.headers["last-modified"] = self.mod; return r
+        self.mod, self.code = "Wed, 23 Dec 2026 19:56:12 GMT", 200
+        with mock.patch.object(post.requests, "head", head):
+            post.check_usdm_source(CFG, self.state)
+            r = post.SOURCES.seen["U.S. Drought Monitor maps"]
+            self.assertTrue(r["ok"]); self.assertEqual(r["newest"], datetime(2026, 12, 23, 19, 56, 12, tzinfo=timezone.utc).timestamp())
+            self.code = 404; self.w.now += 3601; post.check_usdm_source(CFG, self.state)
+            self.assertFalse(post.SOURCES.seen["U.S. Drought Monitor maps"]["ok"])
+
+    def test_every_page_has_a_quiet_limit(self):
+        for f in CFG["rss_app_feeds"] + CFG["official_feeds"]: self.assertGreater(f["quiet_after_days"], 0, f["name"])
+        labels = ["down-" + post._slug(f["name"]) for f in CFG["rss_app_feeds"]]
+        self.assertEqual(len(set(labels)), len(labels)); self.assertLess(max(map(len, labels)), 50)
 
 
 class Privacy(unittest.TestCase):

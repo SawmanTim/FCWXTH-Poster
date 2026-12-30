@@ -30,6 +30,7 @@ Other keys (also env vars / GitHub secrets): WU_API_KEY.
 from __future__ import annotations
 
 import argparse
+import calendar
 import html
 import json
 import math
@@ -39,6 +40,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -577,6 +579,29 @@ class Facebook:
 # --------------------------------------------------------------------------- #
 # Feed fetching
 # --------------------------------------------------------------------------- #
+class SourceHealth:
+    """What each source did this cycle; check_sources() turns it into phone alarms."""
+    def __init__(self):
+        self.seen: dict = {}
+
+    def report(self, name: str, ok, *, url: str = "", newest: float | None = None,
+               quiet_days: float | None = None) -> None:
+        """`newest` = when the source last published something (epoch seconds);
+        `quiet_days` = how long without anything new is NOT normal for it."""
+        host = re.sub(r"^https?://([^/]+).*$", r"\1", url)
+        self.seen[name] = {"ok": bool(ok), "host": host, "newest": newest,
+                           "quiet_days": quiet_days}
+
+
+SOURCES = SourceHealth()
+
+
+def _newest_entry(parsed) -> float | None:
+    times = [calendar.timegm(e["published_parsed"]) for e in (parsed.entries if parsed else [])
+             if e.get("published_parsed")]
+    return max(times) if times else None
+
+
 def fetch_feed(url: str):
     try:
         resp = requests.get(url, timeout=30, headers={"User-Agent": USER_AGENT})
@@ -596,6 +621,9 @@ def process_simple_feed(item, fb, state, *, seed, attach_image,
     first_time = key not in state
     seen = set(state.get(key, []))
     parsed = fetch_feed(item["url"])
+    # These feeds always list something, so an empty one is broken, not quiet.
+    SOURCES.report(item["name"], parsed and parsed.entries, url=item["url"],
+                   newest=_newest_entry(parsed), quiet_days=item.get("quiet_after_days"))
     if not parsed or (first_time and not parsed.entries):
         return
     for entry in reversed(parsed.entries):       # oldest first
@@ -1234,6 +1262,7 @@ def process_weather_conditions(cfg, fb, state, *, seed):
                 st["station_at"] = int(time.time())
         elif cached:
             st.pop("station_id", None)        # cached station may have died; re-resolve
+        working = bool(o)
         if o:
             # NWS servers sometimes hand back an OLDER reading for a minute, then
             # the newer one again (Paden, 2026-12-29: rain, cloudy, rain inside 5
@@ -1242,10 +1271,13 @@ def process_weather_conditions(cfg, fb, state, *, seed):
             stale = bool(at) and time.time() - at > max_age_s
             if stale:
                 st.pop("station_id", None)    # gone quiet: try the others next cycle
+                working = False
             if stale or (at and at < st.get("obs_at", 0)):
                 o = None
             else:
                 o["at"] = at or time.time()
+        SOURCES.report(f"NWS weather station for {name}", working,
+                       url="https://api.weather.gov/stations")
         obs[name] = o
 
     for p in posts:
@@ -1695,6 +1727,11 @@ def process_station(cfg, fb, state, *, seed):
     stt = state.setdefault("station", {})
     status: dict = {}
     data = fetch_wu_station(sc["station_id"], sc.get("max_obs_age_min", 30), status)
+    # A silent station has its own faster alarm below. This one is for Weather
+    # Underground itself: an outage, or our key being refused.
+    SOURCES.report("Weather Underground (your station's data)",
+                   data or status.get("reason") in ("stale", "offline"),
+                   url="https://api.weather.com")
     if not data:
         _station_offline_watch(stt, status, sc, seed=seed)
         return
@@ -1922,9 +1959,17 @@ def process_usgs_quakes(cfg, fb, state, *, seed):
     first_time = key not in state   # auto-seed first run so we don't dump the week's backlog
     seen = set(state.get(key, []))
     try:
-        feats = requests.get(uq["feed"], headers={"User-Agent": USER_AGENT},
-                             timeout=40).json().get("features", [])
-    except (requests.RequestException, ValueError) as exc:
+        data = requests.get(uq["feed"], headers={"User-Agent": USER_AGENT},
+                            timeout=40).json()
+        feats = data["features"]
+        made = (data.get("metadata") or {}).get("generated")
+        # Big quakes can be weeks apart, so judge by when USGS last rebuilt the file.
+        SOURCES.report("USGS earthquakes", True, url=uq["feed"],
+                       newest=made / 1000 if made else None,
+                       quiet_days=uq.get("quiet_after_days"))
+    except (requests.RequestException, ValueError, KeyError, TypeError,
+            AttributeError) as exc:
+        SOURCES.report("USGS earthquakes", False, url=uq["feed"])
         log(f"[usgs] fetch failed: {exc}")
         return
 
@@ -2049,11 +2094,18 @@ def process_swpc(cfg, fb, state, *, seed):
         alerts = requests.get("https://services.swpc.noaa.gov/products/alerts.json",
                               headers={"User-Agent": USER_AGENT}, timeout=30).json()
     except (requests.RequestException, ValueError) as exc:
+        SOURCES.report("NOAA space weather", False, url="https://services.swpc.noaa.gov")
         log(f"[swpc] fetch failed: {exc}")
         return
     if not isinstance(alerts, list):   # an error object here would crash the loop
         log(f"[swpc] unexpected response type ({type(alerts).__name__}) — skipping")
+        SOURCES.report("NOAA space weather", False, url="https://services.swpc.noaa.gov")
         return
+    issued = [_iso_epoch(str(a.get("issue_datetime", "")).replace(" ", "T") + "+00:00")
+              for a in alerts]
+    SOURCES.report("NOAA space weather", alerts, url="https://services.swpc.noaa.gov",
+                   newest=max((t for t in issued if t), default=None),
+                   quiet_days=c.get("quiet_after_days"))
     if first_time:
         state[key] = []
     for a in alerts:
@@ -2076,6 +2128,31 @@ def process_swpc(cfg, fb, state, *, seed):
         log(f"[swpc] {a.get('product_id')} -> posting (aurora={'y' if geo else 'n'})")
         for pk in c["pages"]:
             fb.post(pk, f"{body}\n\n{FOOTERS.get(pk, FOOTERS['FCWXTH'])}", img)
+
+
+def check_usdm_source(cfg, state) -> None:
+    """The drought maps are only fetched on Thursdays, so look in on them hourly —
+    otherwise a dead link would go unnoticed until the weekly post had no map."""
+    c = cfg.get("usdm_drought")
+    if not c or time.time() - state.get("usdm_checked", 0) < 3600:
+        return
+    state["usdm_checked"] = int(time.time())
+    urls = [s["image"] for s in c.get("states", []) if s.get("image")]
+    ok, dates = bool(urls), []
+    for u in urls:
+        try:
+            r = requests.head(u, headers={"User-Agent": USER_AGENT}, timeout=20,
+                              allow_redirects=True)
+            ok = ok and r.status_code == 200 and \
+                r.headers.get("content-type", "").startswith("image")
+            dates.append(parsedate_to_datetime(r.headers["last-modified"]).timestamp())
+        except requests.RequestException:
+            ok = False
+        except (KeyError, TypeError, ValueError):
+            pass                       # no date given: can't judge its age
+    SOURCES.report("U.S. Drought Monitor maps", ok, url=urls[0] if urls else "",
+                   newest=min(dates) if dates else None,
+                   quiet_days=c.get("quiet_after_days"))
 
 
 def process_usdm(cfg, fb, state, *, seed):
@@ -2181,6 +2258,12 @@ def process_spc_md(cfg, fb, state, *, seed):
     first_time = key not in state
     seen = set(state.get(key, []))
     parsed = fetch_feed(c["feed"])
+    # Always lists something, if only "No MDs are in effect". Quiet = the file
+    # itself has stopped being rebuilt.
+    built = (parsed.get("feed") or {}).get("updated_parsed") if parsed else None
+    SOURCES.report("SPC mesoscale discussions", parsed and parsed.entries, url=c["feed"],
+                   newest=calendar.timegm(built) if built else None,
+                   quiet_days=c.get("quiet_after_days"))
     if not parsed:
         return
     if first_time:
@@ -2224,6 +2307,99 @@ def process_spc_md(cfg, fb, state, *, seed):
         log(f"[spc_md] {title} -> posting (our area)")
         for pk in c["pages"]:
             fb.post(pk, f"{body}\n\n{FOOTERS.get(pk, FOOTERS['FCWXTH'])}", img, ttl=7200)
+
+
+# --------------------------------------------------------------------------- #
+# Source alarms — "can't be reached" and "gone quiet"
+# --------------------------------------------------------------------------- #
+def _slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40].strip("-")
+
+
+def check_sources(cfg, state) -> None:
+    """Phone alarm when a source fails for hours, or stops publishing.
+
+    WHY: a dead source looks exactly like one with no news. The NASA picture was
+    gone a month and two pages for longer before anyone knew (Dec 2026 audit).
+    The NWS alert feeds, the NASA picture and a silent home station have their own,
+    faster alarms; this covers everything else.
+
+    One alarm per problem, closed again when it clears. If half or more of the
+    sources on one website fail together, that is ONE problem with that website."""
+    rules = cfg.get("source_alarms") or {}
+    if not rules:
+        return
+    after_s = float(rules.get("unreachable_after_hours", 6)) * 3600
+    now = time.time()
+    box = state.setdefault("source_health", {})
+    failing, alarms = box.setdefault("failing", {}), box.setdefault("alarms", {})
+
+    for name, r in SOURCES.seen.items():
+        if r["ok"]:
+            failing.pop(name, None)
+            continue
+        f = failing.get(name)
+        if not f or now - f["last"] > 3 * 3600:    # we weren't looking in between
+            f = failing[name] = {"since": int(now), "fails": 0, "host": r["host"]}
+        f["last"] = int(now)
+        f["fails"] += 1
+    for name in [n for n, f in failing.items() if now - f["last"] > 3 * 86400]:
+        failing.pop(name)                          # no longer in feeds.yaml
+
+    down = {n: f for n, f in failing.items()
+            if now - f["since"] >= after_s and f["fails"] >= 3}
+    wanted, grouped = {}, set()
+    for host in {f["host"] for f in down.values()}:
+        ours = {n for n, r in SOURCES.seen.items() if r["host"] == host}
+        bad = sorted(n for n, f in down.items() if f["host"] == host)
+        if len(ours) >= 2 and len(bad) >= 2 and len(bad) * 2 >= len(ours):
+            grouped.update(bad)
+            wanted["down-" + _slug(host)] = (
+                host, f"\u26A0\uFE0F {host} can't be reached",
+                f"**{len(bad)} sources on {host}** have failed for over "
+                f"{after_s / 3600:.0f} hours:\n\n" + "\n".join("- " + n for n in bad)
+                + "\n\nThey fail together, so the trouble is most likely that website.")
+    for name, f in down.items():
+        if name not in grouped:
+            wanted["down-" + _slug(name)] = (
+                name, f"\u26A0\uFE0F Can't reach: {name}",
+                f"the poster has not been able to read **{name}** for over "
+                f"**{(now - f['since']) / 3600:.0f} hours**.")
+
+    hour = datetime.fromtimestamp(now, ZoneInfo("America/Chicago")).hour
+    for name, r in SOURCES.seen.items():
+        label = "quiet-" + _slug(name)
+        if not r["ok"] or not r["newest"] or not r["quiet_days"]:
+            if label in alarms:
+                wanted[label] = None               # can't tell: leave it as it is
+            continue
+        days = (now - r["newest"]) / 86400
+        if days > r["quiet_days"]:
+            # Not urgent, so never a buzz in the middle of the night.
+            if label in alarms or 8 <= hour < 20:
+                wanted[label] = (
+                    name, f"\U0001F507 Gone quiet: {name}",
+                    f"**{name}** has published nothing new for **{days:.0f} days**. "
+                    f"More than {r['quiet_days']:g} is not normal for it.\n\n"
+                    "The poster can still read it, so it has probably closed, moved or "
+                    "just stopped posting. Have a look at the source itself.")
+
+    for label, w in wanted.items():
+        if w and label not in alarms:
+            name, title, body = w
+            if _raise_alert(title, body + "\n\nOther posts are not affected. This issue "
+                            "closes itself when the source is back.", label):
+                alarms[label] = name
+                log(f"[sources] alarm raised: {title}")
+    for label in [x for x in alarms if x not in wanted]:
+        name = alarms[label]
+        if name in failing and label.startswith("down-"):
+            continue                               # now part of a website alarm
+        if label.startswith("quiet-") and name not in SOURCES.seen:
+            continue                               # not checked this cycle
+        alarms.pop(label)
+        _resolve_alert(label, f"{name} is working again.")
+        log(f"[sources] cleared: {label}")
 
 
 # --------------------------------------------------------------------------- #
@@ -2315,6 +2491,15 @@ def main() -> int:
     step("swpc", process_swpc, cfg, fb, state, seed=args.seed)
     step("usdm", process_usdm, cfg, fb, state, seed=args.seed)
     step("spc_md", process_spc_md, cfg, fb, state, seed=args.seed)
+
+    # Last: every source has reported in by now.
+    if not args.seed and not args.dry_run:
+        # Not step(): a fault in a health check must not count as a posting failure.
+        for check in (check_usdm_source, check_sources):
+            try:
+                check(cfg, state)
+            except Exception as exc:  # noqa: BLE001
+                log(f"[sources] {check.__name__} failed: {type(exc).__name__}: {exc}")
 
     if args.dry_run:
         log("Done (dry-run — state NOT saved).")

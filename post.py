@@ -2499,7 +2499,10 @@ def main() -> int:
             try:
                 check(cfg, state)
             except Exception as exc:  # noqa: BLE001
-                log(f"[sources] {check.__name__} failed: {type(exc).__name__}: {exc}")
+                log(f"[sources] {check.__name__} failed: {type(exc).__name__}: "
+                    f"{scrub_secrets(exc)}")
+        # step() normally does this. Without it the 6-hour clock restarts every cycle.
+        save_state(state)
 
     if args.dry_run:
         log("Done (dry-run — state NOT saved).")

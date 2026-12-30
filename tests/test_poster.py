@@ -579,6 +579,26 @@ class SourceAlarms(Base):
             self.code = 404; self.w.now += 3601; post.check_usdm_source(CFG, self.state)
             self.assertFalse(post.SOURCES.seen["U.S. Drought Monitor maps"]["ok"])
 
+    def test_whole_poster_remembers_between_cycles(self):
+        """Runs main() itself, with state.json on disk as the only memory."""
+        import tempfile
+        gone = mock.Mock(side_effect=post.requests.ConnectionError("down"))
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(post, "STATE_PATH", Path(d) / "state.json"), \
+                mock.patch.object(post.requests, "get", gone), mock.patch.object(post.requests, "head", gone), \
+                mock.patch.object(post, "process_station_health", lambda *a, **k: None), \
+                mock.patch.object(sys, "argv", ["post.py"]), mock.patch.dict(os.environ, {"WU_API_KEY": "k"}):
+            def run(n):
+                for _ in range(n):
+                    self.w.now += 1800; post.SOURCES.seen.clear(); post.main()
+            run(11); self.assertEqual([x for x in self.raised if x.startswith("down-")], [])
+            run(4)
+            down = [x for x in self.raised if x.startswith("down-")]
+            self.assertEqual(len(down), len(set(down)))
+            for x in ("down-rss-app", "down-usgs-earthquakes", "down-u-s-drought-monitor-maps",
+                      "down-weather-underground-your-station-s-data", "down-api-weather-gov"):
+                self.assertIn(x, down)
+
     def test_every_page_has_a_quiet_limit(self):
         for f in CFG["rss_app_feeds"] + CFG["official_feeds"]: self.assertGreater(f["quiet_after_days"], 0, f["name"])
         labels = ["down-" + post._slug(f["name"]) for f in CFG["rss_app_feeds"]]

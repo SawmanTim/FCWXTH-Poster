@@ -397,5 +397,109 @@ class Secrets(Base):
             self.assertEqual(post.load_state(), self.state)
 
 
+class NwsStation(Base):
+    """Franklin: the nearest station (K1M4) dropped out of the NWS feed."""
+    def serve(self, readings):
+        where = {"K1M4": (-87.60, 34.28), "KMSL": (-87.60, 34.74), "KFAR": (-86.0, 34.7)}
+        self.w.pages = {
+            "https://api.weather.gov/points/34.51,-87.73":
+                Resp(200, {"properties": {"observationStations": "https://st"}}),
+            "https://st": Resp(200, {"features": [
+                {"geometry": {"coordinates": where[s]}, "properties": {"stationIdentifier": s}} for s in where]})}
+        for s in where:
+            r = readings.get(s)
+            t = r and iso(datetime.fromtimestamp(self.w.now - r[1] * 60, timezone.utc))
+            self.w.pages[f"https://api.weather.gov/stations/{s}/observations/latest"] = \
+                Resp(200, {"properties": {"temperature": {"value": 0}, "textDescription": r[0], "timestamp": t}}) \
+                if r else Resp(404, {"title": "Not Found"})
+
+    def go(self, readings, minutes=5):
+        self.w.now += minutes * 60
+        self.serve(readings)
+        cfg = {"weather_locations": {"Franklin": CFG["weather_locations"]["Franklin"]},
+               "weather_condition_rules": CFG["weather_condition_rules"],
+               "weather_condition_posts": [p for p in CFG["weather_condition_posts"]
+                                           if p["loc"] == "Franklin" and "Snow" in p["trigger"]]}
+        post.process_weather_conditions(cfg, post.Facebook(CFG["pages"], state=self.state), self.state, seed=False)
+        return self.state["wx"]["Franklin"].get("station_id")
+
+    def test_dead_nearest_station_uses_the_next(self):
+        self.assertEqual(self.go({"KMSL": ("Cloudy", 5)}), "KMSL")
+        self.go({"KMSL": ("Light Snow", 5)}); self.go({"KMSL": ("Snow", 5)})
+        self.assertEqual(len(self.w.page), 1); self.assertIn("Light Snow was observed", self.msgs[0])
+
+    def test_nearest_is_used_again_when_it_returns(self):
+        self.go({"KMSL": ("Cloudy", 5)})
+        self.assertEqual(self.go({"K1M4": ("Cloudy", 5), "KMSL": ("Cloudy", 5)}), "KMSL")
+        self.assertEqual(self.go({"K1M4": ("Cloudy", 5), "KMSL": ("Cloudy", 5)}, 721), "K1M4")
+
+    def test_frozen_or_blank_station_is_skipped(self):
+        self.assertEqual(self.go({"K1M4": ("Snow", 500), "KMSL": ("Cloudy", 5)}), "KMSL")
+        self.state.clear()
+        self.assertEqual(self.go({"K1M4": ("", 5), "KMSL": ("Cloudy", 5)}), "KMSL")
+        self.go({"KMSL": ("Cloudy", 300)}, 300)                  # KMSL freezes later
+        self.assertEqual(self.go({"K1M4": ("Cloudy", 5)}), "K1M4"); self.assertEqual(self.w.page, [])
+
+    def test_far_station_never_used(self):
+        self.assertIsNone(self.go({"KFAR": ("Snow", 5)})); self.assertEqual(self.w.page, [])
+
+
+class Nasa(Base):
+    def entry(self, days_ago=0, **k):
+        t = datetime.now(timezone.utc) - timedelta(days=days_ago)
+        e = {"title": f"Pic {days_ago}", "link": "https://nasa/x", "published_parsed": t.timetuple(),
+             "apod_explanation": "<strong>Explanation:</strong> A <a href='x'>star</a> , far.",
+             "apod_credit": '<a href="mailto:someone@example.com">Jane Doe</a>', "content": [{"value": "<p>"}],
+             "apod_hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/a.jpg"}
+        return post.feedparser.FeedParserDict({**e, **k})
+
+    def go(self, entries, minutes=60):
+        self.w.now += minutes * 60
+        self.w.pages = {"https://assets.science.nasa.gov/dynamicimage/assets/science/cds/a.jpg?w=1536&h=1536&fit=clip":
+                        Resp(ctype="image/jpeg")}
+        got = None if entries is None else post.feedparser.FeedParserDict(entries=entries)
+        with mock.patch.object(post, "fetch_feed", lambda u: got):
+            post.process_nasa_apod(CFG, post.Facebook(CFG["pages"], state=self.state), self.state, seed=False)
+
+    def test_todays_picture_once_with_credit(self):
+        self.state["apod_date"] = "2026-11-30"
+        for _ in range(3): self.go([self.entry(0), self.entry(1), self.entry(20)])
+        self.assertEqual(len(self.w.page), 1); self.assertTrue(self.w.page[0]["photo"])
+        self.assertIn("Pic 0\n\nA star, far.\n\nImage credit: Jane Doe\n\nProvided by", self.msgs[0])
+        self.assertNotIn("@", self.msgs[0])
+
+    def test_video_gets_a_link(self):
+        self.go([self.entry(content=[{"value": "<video src=a>"}])])
+        self.assertIn("Watch: https://nasa/x", self.msgs[0])
+
+    def test_alarm_when_it_stops_and_clears(self):
+        for _ in range(20): self.go(None)
+        self.assertEqual(self.raised, [])
+        for _ in range(8): self.go([self.entry(9)])
+        self.assertEqual(self.raised, ["nasa-picture-down"]); self.assertEqual(self.w.page, [])
+        self.go([self.entry()]); self.assertEqual(self.resolved, ["nasa-picture-down"])
+
+
+class NewFeed(Base):
+    def test_backlog_is_not_posted_then_new_item_is(self):
+        item = next(f for f in CFG["rss_app_feeds"] if "Watch the Skies" in f["name"])
+        def go(ids):
+            es = [post.feedparser.FeedParserDict(id=i, title="T " + i, link="https://l/" + i, summary="short " + i,
+                                                 content=[{"value": "LONG ARTICLE"}]) for i in ids]
+            with mock.patch.object(post, "fetch_feed", lambda u: post.feedparser.FeedParserDict(entries=es)):
+                post.process_simple_feed(item, post.Facebook(CFG["pages"], state=self.state), self.state,
+                                         seed=False, attach_image=True)
+        go(["b", "a"]); self.assertEqual(self.w.page, [])
+        go(["c", "b", "a"]); go(["c", "b", "a"]); self.assertEqual(len(self.w.page), 1)
+        self.assertIn("T c\n\nshort c\n\nRead more: https://l/c", self.msgs[0]); self.assertNotIn("LONG", self.msgs[0])
+
+
+class Privacy(unittest.TestCase):
+    def test_no_personal_email_in_the_code(self):
+        root = Path(post.__file__).parent
+        for f in [*root.glob("*.py"), *root.glob("*.yaml"), *root.glob("*.md")]:
+            self.assertNotRegex(f.read_text(encoding="utf-8"), r"[\w.]+@(?:hotmail|gmail|outlook|yahoo)\.")
+
+
 if __name__ == "__main__":
     unittest.main()

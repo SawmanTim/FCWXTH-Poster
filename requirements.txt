@@ -1,6 +1,9 @@
-feedparser>=6.0.11
-requests>=2.32.0
-PyYAML>=6.0.2
-astral>=3.2
-tzdata>=2024.1
-Pillow>=10.1
+# Locked on purpose (2026-12-30): every run installs these, so an unpinned library
+# could change under the live poster overnight. To update, change a number here, run
+# the offline tests, then push.
+feedparser==6.0.14
+requests==2.34.2
+PyYAML==6.0.5
+astral==3.2
+tzdata==2026.6
+Pillow==13.0.0

@@ -62,10 +62,13 @@ rss_app_feeds:
     url: "https://rss.app/feeds/WHUa4Hr2dHd9DKIR.xml"
     pages: [FCWXTH]
     template: "Just for You, Space Lovers, from Your FCWXTH Staff.\n\n{content}"
-  - name: "FB NASA Meteor Watch"
-    url: "https://rss.app/feeds/eUaNPnoNqUFJFUYv.xml"
+  # NASA closed its Meteor Watch Facebook page in June 2025. The same team's Watch the
+  # Skies blog carries meteor and fireball news now (NASA's own feed, no RSS.app slot).
+  - name: "NASA Watch the Skies (meteors & fireballs)"
+    url: "https://www.nasa.gov/blogs/watch-the-skies/feed/"
     pages: [FCWXTH]
-    template: "Just for You, Fireball Lovers, from Your FCWXTH Staff.\n\n{content}"
+    text: summary         # the full entry is a whole article
+    template: "Just for You, Fireball Lovers, from Your FCWXTH Staff.\n\n{title}\n\n{content}\n\nRead more: {url}"
   # USGS moved off RSS.app to the official USGS feed (see usgs_quakes below) —
   # cleaner data + ShakeMap image. The old RSS.app USGS feed can be deleted to
   # free a slot.
@@ -215,6 +218,9 @@ weather_condition_rules:
   temp_rearm_f: 3
   # Ignore an NWS reading older than this. These stations report about hourly.
   max_obs_age_min: 120
+  # If the nearest NWS station is down, use the next one, but never farther than this.
+  # Franklin: K1M4 Haleyville and KMSL Muscle Shoals are both about 17 miles out.
+  max_station_miles: 30
 
 weather_condition_posts:
   - {loc: Paden,    trigger: "condition:Rain", template: "On {time} {condition} was observed in Paden, Mississippi."}
@@ -327,8 +333,9 @@ station:
 nasa_apod:                       # daily NASA Astronomy Picture of the Day
   pages: [FCWXTH]
   prefix: "NASA Astronomy Picture of the Day"
-  # needs a free NASA API key as secret NASA_API_KEY (get one at api.nasa.gov).
-  # Falls back to the shared DEMO_KEY if unset (rate-limited).
+  # NASA's own feed; no key needed. It replaced api.nasa.gov, which quit after
+  # 2026-11-30. A phone alarm goes out if no current picture shows up for a day.
+  feed: "https://science.nasa.gov/feed/apod-basic/"
 
 swpc_space_weather:              # NOAA space weather: geomagnetic storms / aurora / blackouts
   pages: [FCWXTH]

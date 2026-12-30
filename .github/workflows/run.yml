@@ -115,7 +115,6 @@ jobs:
         env:
           FB_TOKEN_FCWXTH: ${{ secrets.FB_TOKEN_FCWXTH }}
           FB_TOKEN_PVFD:   ${{ secrets.FB_TOKEN_PVFD }}
-          NASA_API_KEY:    ${{ secrets.NASA_API_KEY }}
           WU_API_KEY:      ${{ secrets.WU_API_KEY }}
           GH_TOKEN:        ${{ github.token }}
           # My AcuRite login for the station battery/signal check. OPTIONAL —

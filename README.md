@@ -80,7 +80,7 @@ python post.py --dry-run   # shows what it WOULD post
 ### 4. Go live on GitHub Actions
 
 1. Create a new GitHub repo and push this folder.
-2. Add the secrets (step 2) — plus `NASA_API_KEY` and `WU_API_KEY`.
+2. Add the secrets (step 2) — plus `WU_API_KEY`.
 3. The workflow polls every ~60 seconds (one long job, ~5.9 hours per window); it
    commits `state.json` back whenever it changes so it remembers across runs.
    Each window queues its own successor as soon as it starts, so the next one

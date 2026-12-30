@@ -24,7 +24,7 @@ Run modes:
 
 Facebook tokens come from env vars, one long-lived Page token per page:
   FB_TOKEN_FCWXTH , FB_TOKEN_PVFD   (named FB_TOKEN_<PAGEKEY> from feeds.yaml `pages`)
-Other keys (also env vars / GitHub secrets): NASA_API_KEY, WU_API_KEY.
+Other keys (also env vars / GitHub secrets): WU_API_KEY.
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import math
 import os
 import re
 import subprocess
@@ -61,7 +62,9 @@ CONFIG_PATH = ROOT / "feeds.yaml"
 STATE_PATH = ROOT / "state.json"
 GRAPH_VERSION = os.environ.get("GRAPH_VERSION", "v26.0")   # v21.0 is removed 2027-01-21
 ALERTS_API = "https://api.weather.gov/alerts/active"
-USER_AGENT = "FCWXTH-Poster (contact: sawmantim@hotmail.com)"
+# NWS asks clients to say who they are. The repo page does that without putting
+# a personal email address in public code.
+USER_AGENT = "FCWXTH-Poster/1.0 (+https://github.com/SawmanTim/FCWXTH-Poster)"
 
 # How many seen-IDs to keep per source before trimming (keeps state.json small).
 MAX_SEEN_PER_SOURCE = 400
@@ -588,9 +591,12 @@ def process_simple_feed(item, fb, state, *, seed, attach_image,
                         match_any=None):
     """Groups A, B, C — one post per new entry (C also keyword-filters)."""
     key = item["url"]
+    # A feed we have never read before: remember what's on it, post only what
+    # comes next. Otherwise adding a feed would post its whole backlog.
+    first_time = key not in state
     seen = set(state.get(key, []))
     parsed = fetch_feed(item["url"])
-    if not parsed:
+    if not parsed or (first_time and not parsed.entries):
         return
     for entry in reversed(parsed.entries):       # oldest first
         uid = entry_uid(entry)
@@ -603,7 +609,9 @@ def process_simple_feed(item, fb, state, *, seed, attach_image,
 
         title = strip_html(getattr(entry, "title", ""))
         body = ""
-        if getattr(entry, "content", None):
+        # `text: summary` = the feed's short summary, for blogs whose full entry is
+        # a whole article.
+        if getattr(entry, "content", None) and item.get("text") != "summary":
             body = entry.content[0].get("value", "")
         content = strip_html(body or getattr(entry, "summary", ""))
         if item.get("clean") == "nws":
@@ -621,7 +629,7 @@ def process_simple_feed(item, fb, state, *, seed, attach_image,
             if not any(c.lower() in haystack for c in match_any):
                 continue
 
-        if seed:
+        if seed or first_time:
             continue  # record as seen, don't post
 
         base = render(item["template"], title=title, content=content, url=link)
@@ -815,8 +823,9 @@ def fetch_alerts(params: dict) -> list:
 
 
 def _alert_source_watch(state: dict, key: str, ok: bool, what: str, label: str,
-                        after_min: float, *, quiet: bool) -> None:
-    """Phone alarm when NWS alerts can't be read for `after_min` minutes.
+                        after_min: float, *, quiet: bool,
+                        meaning: str = "") -> None:
+    """Phone alarm when a source can't be read for `after_min` minutes.
 
     WHY: a failed fetch looks exactly like a quiet day. Without this, warnings
     would stop and nothing would say so — the heartbeat only proves the poller
@@ -827,7 +836,7 @@ def _alert_source_watch(state: dict, key: str, ok: bool, what: str, label: str,
     if ok:
         old = watch.pop(key, None)
         if old and old.get("alerted"):
-            _resolve_alert(label, f"{what} can be read again. Alerts are posting.")
+            _resolve_alert(label, f"{what} can be read again. Posts have resumed.")
         return
     w = watch.setdefault(key, {"since": int(time.time()), "fails": 0})
     w["fails"] += 1
@@ -839,11 +848,13 @@ def _alert_source_watch(state: dict, key: str, ok: bool, what: str, label: str,
     if _raise_alert(
             f"\u26A0\uFE0F {what} can't be read",
             f"the poster has not been able to read **{what}** for "
-            f"**{mins:.0f} minutes**. New alerts are NOT reaching Facebook.\n\n"
-            "Watch weather.gov directly until this clears. The poster keeps trying "
-            "every minute, and this issue closes itself when it works again.", label):
+            + (f"**{mins:.0f} minutes**. " if mins < 180 else f"**{mins / 60:.0f} hours**. ")
+            + (meaning or "New alerts are NOT reaching Facebook.\n\n"
+               "Watch weather.gov directly until this clears.")
+            + "\n\nThe poster keeps trying, and this issue closes itself when it "
+              "works again.", label):
         w["alerted"] = True
-        log(f"[{key}] alarm raised: alerts unreadable for {mins:.0f} min")
+        log(f"[{key}] alarm raised: unreadable for {mins:.0f} min")
 
 
 def process_county_alerts(cfg, fb, state, *, seed, skip_events=()):
@@ -998,29 +1009,64 @@ def process_community_alerts(cfg, fb, state, *, seed):
 # --------------------------------------------------------------------------- #
 # Group E — weather-condition & sunrise/sunset posts (event-triggered)
 # --------------------------------------------------------------------------- #
-def fetch_current_obs(lat, lon, station_id: str | None = None) -> dict | None:
-    """Latest temperature (F) + condition text from the nearest NWS station.
-    Pass a cached station_id to skip the two nearest-station lookup calls —
-    the answer never changes, and api.weather.gov asks clients to cache it."""
+def _miles(lat1, lon1, lat2, lon2) -> float:
+    y = (lat2 - lat1) * 69.0
+    x = (lon2 - lon1) * 69.2 * math.cos(math.radians((lat1 + lat2) / 2))
+    return math.hypot(x, y)
+
+
+def _station_obs(sid: str) -> dict:
+    """One NWS station's latest reading. Raises if it has none."""
+    o = requests.get(f"https://api.weather.gov/stations/{sid}/observations/latest",
+                     headers={"User-Agent": USER_AGENT, "Accept": "application/geo+json"},
+                     timeout=30).json()["properties"]
+    c = (o.get("temperature") or {}).get("value")
+    return {"tempF": round(c * 9 / 5 + 32) if c is not None else None,
+            "cond": o.get("textDescription") or "",
+            "time": o.get("timestamp") or "",
+            "station": sid}
+
+
+def fetch_current_obs(lat, lon, station_id: str | None = None, *,
+                      max_age_min: float = 120, max_miles: float = 30) -> dict | None:
+    """Latest temperature (F) + condition text from the nearest WORKING NWS station.
+
+    Pass a cached station_id to skip the station lookup — api.weather.gov asks
+    clients to cache it. Without one, stations are tried nearest first and the
+    first with a current reading wins. WHY: Franklin's nearest, K1M4 (Haleyville),
+    dropped out of the NWS feed in December 2026, and with no second choice the
+    snow post could never fire. `max_miles` keeps far-off weather out."""
     ua = {"User-Agent": USER_AGENT, "Accept": "application/geo+json"}
+    errors = (requests.RequestException, KeyError, ValueError, IndexError,
+              TypeError, AttributeError)
+    if station_id:
+        try:
+            return _station_obs(station_id)
+        except errors as exc:
+            log(f"  obs fetch failed ({station_id}): {type(exc).__name__}")
+            return None
     try:
-        sid = station_id
-        if not sid:
-            pts = requests.get(f"https://api.weather.gov/points/{lat},{lon}",
-                               headers=ua, timeout=30).json()
-            st_url = pts["properties"]["observationStations"]
-            sid = requests.get(st_url, headers=ua, timeout=30).json() \
-                ["features"][0]["properties"]["stationIdentifier"]
-        o = requests.get(f"https://api.weather.gov/stations/{sid}/observations/latest",
-                         headers=ua, timeout=30).json()["properties"]
-        c = (o.get("temperature") or {}).get("value")
-        return {"tempF": round(c * 9 / 5 + 32) if c is not None else None,
-                "cond": o.get("textDescription") or "",
-                "time": o.get("timestamp") or "",
-                "station": sid}
-    except (requests.RequestException, KeyError, ValueError, IndexError) as exc:
-        log(f"  obs fetch failed ({lat},{lon}): {exc}")
+        pts = requests.get(f"https://api.weather.gov/points/{lat},{lon}",
+                           headers=ua, timeout=30).json()
+        stations = requests.get(pts["properties"]["observationStations"],
+                                headers=ua, timeout=30).json()["features"]
+    except errors as exc:
+        log(f"  station lookup failed ({lat},{lon}): {type(exc).__name__}")
         return None
+    for f in stations[:6]:
+        try:
+            slon, slat = f["geometry"]["coordinates"][:2]
+            sid = f["properties"]["stationIdentifier"]
+            if _miles(lat, lon, slat, slon) > max_miles:
+                continue
+            o = _station_obs(sid)
+        except errors:
+            continue
+        at = _iso_epoch(o["time"])
+        if o["cond"] and at and time.time() - at <= max_age_min * 60:
+            return o
+    log(f"  no working NWS station within {max_miles:.0f} miles of {lat},{lon}")
+    return None
 
 
 def _fmt_dt(iso_utc: str, tzname: str) -> str:
@@ -1174,17 +1220,29 @@ def process_weather_conditions(cfg, fb, state, *, seed):
     obs = {}
     for name, l in locs.items():
         st = wx.setdefault(name, {})
-        o = fetch_current_obs(l["lat"], l["lon"], station_id=st.get("station_id"))
+        # Start over from the nearest station twice a day, so a short outage there
+        # doesn't leave us on a farther one for good.
+        if time.time() - st.get("station_at", 0) > 12 * 3600:
+            st.pop("station_id", None)
+        cached = st.get("station_id")
+        o = fetch_current_obs(l["lat"], l["lon"], station_id=cached,
+                              max_age_min=max_age_s / 60,
+                              max_miles=float(rules.get("max_station_miles", 30)))
         if o:
-            st["station_id"] = o["station"]   # cache — skips 2 of 3 API calls next cycle
-        elif st.get("station_id"):
+            st["station_id"] = o["station"]   # cache — skips the lookup next cycle
+            if not cached:
+                st["station_at"] = int(time.time())
+        elif cached:
             st.pop("station_id", None)        # cached station may have died; re-resolve
         if o:
             # NWS servers sometimes hand back an OLDER reading for a minute, then
             # the newer one again (Paden, 2026-12-29: rain, cloudy, rain inside 5
             # minutes). Only move forward in time, and never report a stale one.
             at = _iso_epoch(o["time"])
-            if at and (at < st.get("obs_at", 0) or time.time() - at > max_age_s):
+            stale = bool(at) and time.time() - at > max_age_s
+            if stale:
+                st.pop("station_id", None)    # gone quiet: try the others next cycle
+            if stale or (at and at < st.get("obs_at", 0)):
                 o = None
             else:
                 o["at"] = at or time.time()
@@ -1907,42 +1965,69 @@ def process_usgs_quakes(cfg, fb, state, *, seed):
 # --------------------------------------------------------------------------- #
 # Extras — NASA APOD, space weather, drought monitor, SPC mesoscale discussions
 # --------------------------------------------------------------------------- #
+def _apod_text(s: str) -> str:
+    return re.sub(r"\s+([,;)])", r"\1", re.sub(r"\s+", " ", strip_html(s or ""))).strip()
+
+
 def process_nasa_apod(cfg, fb, state, *, seed):
-    """NASA Astronomy Picture of the Day — posts once per day."""
+    """NASA Astronomy Picture of the Day — posts once per day.
+
+    Reads NASA's own APOD RSS feed. The old api.nasa.gov/planetary/apod service
+    started failing after 2026-11-30, when NASA moved APOD to science.nasa.gov,
+    and nothing said the daily picture had stopped — hence the watch below."""
     c = cfg.get("nasa_apod")
     if not c:
         return
-    if time.time() - state.get("apod_fetch_ts", 0) < 3000:   # throttle ~50 min (DEMO_KEY safe)
+    if time.time() - state.get("apod_fetch_ts", 0) < 3000:   # throttle ~50 min
         return
-    try:
-        d = requests.get("https://api.nasa.gov/planetary/apod",
-                         params={"api_key": os.environ.get("NASA_API_KEY", "DEMO_KEY"),
-                                 "thumbs": "true"},
-                         headers={"User-Agent": USER_AGENT}, timeout=30).json()
-    except (requests.RequestException, ValueError) as exc:
-        # failed fetch: retry in ~5 min instead of waiting out the full 50
-        state["apod_fetch_ts"] = time.time() - 2700
-        log(f"[apod] fetch failed: {scrub_secrets(exc)}")
+    parsed = fetch_feed(c["feed"])
+    dated = []
+    for e in (parsed.entries if parsed else []):
+        ts = e.get("published_parsed")
+        if ts and e.get("title"):
+            dated.append((f"{ts.tm_year:04d}-{ts.tm_mon:02d}-{ts.tm_mday:02d}", e))
+    now = datetime.now(timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    oldest = (now - timedelta(days=2)).strftime("%Y-%m-%d")
+    fresh = [d for d in dated if oldest <= d[0] <= today]
+    _alert_source_watch(
+        state, "nasa_apod", bool(fresh), "NASA's Picture of the Day feed",
+        "nasa-picture-down", 24 * 60, quiet=seed or fb.dry_run,
+        meaning="The daily NASA picture has stopped posting. Weather alerts are "
+                "NOT affected.")
+    if not fresh:
+        state["apod_fetch_ts"] = time.time() - 2700     # try again in ~5 min
+        log("[apod] no current picture in the feed")
         return
     state["apod_fetch_ts"] = time.time()   # full throttle only after a good fetch
-    date = d.get("date", "")
-    if not date or state.get("apod_date") == date:
+    date, e = max(fresh, key=lambda d: d[0])
+    if date <= state.get("apod_date", ""):
         return
-    if seed:
-        state["apod_date"] = date
-        return
-    body = f"{c.get('prefix', 'NASA Astronomy Picture of the Day')}\n\n{d.get('title', '')}\n\n{d.get('explanation', '')}"
-    if d.get("copyright"):
-        body += f"\n\nImage credit: {d['copyright'].strip()}"
-    if d.get("media_type") == "video" and d.get("url"):
-        body += f"\n\nWatch: {d['url']}"
-        img = d.get("thumbnail_url")
-    else:
-        img = d.get("url")   # standard size (hdurl can be too large for FB)
     state["apod_date"] = date
-    log(f"[apod] {date}: {d.get('title', '')[:40]}")
+    if seed:
+        return
+    text = re.sub(r"^Explanation:\s*", "", _apod_text(e.get("apod_explanation")))
+    if not text:
+        text = _apod_text(e.get("summary"))
+    body = f"{c.get('prefix', 'NASA Astronomy Picture of the Day')}\n\n" \
+           f"{_apod_text(e.get('title'))}\n\n{text}"
+    credit = _apod_text(e.get("apod_credit") or e.get("apod_copyright"))
+    if credit:
+        body += f"\n\nImage credit: {credit}"
+    raw = " ".join(x.get("value", "") for x in e.get("content") or [])
+    if re.search(r"<(?:video|iframe)\b", raw) and e.get("link"):
+        body += f"\n\nWatch: {e['link']}"
+    # Full-size files can be too large for Facebook: ask for the web size first.
+    img = []
+    full = e.get("apod_hdurl") or ""
+    if full.startswith("https://"):
+        if "/content/dam/science/" in full:
+            img.append(full.replace("/content/dam/science/", "/dynamicimage/assets/science/")
+                       + "?w=1536&h=1536&fit=clip")
+        img.append(full)
+    log(f"[apod] {date}: {_apod_text(e.get('title'))[:40]}")
     for pk in c["pages"]:
-        fb.post(pk, f"{body}\n\n{FOOTERS.get(pk, FOOTERS['FCWXTH'])}", img)
+        fb.post(pk, f"{body}\n\n{FOOTERS.get(pk, FOOTERS['FCWXTH'])}", img or None)
 
 
 def _clean_swpc(msg: str) -> str:

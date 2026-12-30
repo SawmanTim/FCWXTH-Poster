@@ -129,6 +129,9 @@ iem_office_feeds_disabled:
 county_alert_feeds:
   # Consolidation is built into post.py (build_alert_message): one alert that
   # covers many counties always becomes ONE post listing all of them.
+  # Phone alarm after this many minutes without being able to read NWS alerts. Short,
+  # because warnings are not going out; long enough to ride out a brief NWS hiccup.
+  fetch_alarm_after_min: 10
   counties:
     - {county: "Tishomingo", state: "Mississippi", zone: "MSC141", pages: [FCWXTH, PVFD]}
     - {county: "Alcorn",     state: "Mississippi", zone: "MSC003", pages: [FCWXTH]}
@@ -204,6 +207,15 @@ weather_locations:
     tz: "America/Chicago"
     page: FCWXTH
 
+weather_condition_rules:
+  # Rain/snow counts as NEW only after this many hours without it. In December 2026
+  # showers stopped and restarted within minutes, and every restart was a post.
+  rearm_dry_hours: 6
+  # Degrees past a temperature line it must recover before that line can post again.
+  temp_rearm_f: 3
+  # Ignore an NWS reading older than this. These stations report about hourly.
+  max_obs_age_min: 120
+
 weather_condition_posts:
   - {loc: Paden,    trigger: "condition:Rain", template: "On {time} {condition} was observed in Paden, Mississippi."}
   - {loc: Paden,    trigger: "condition:Snow", template: "On {time} {condition} was observed in Paden, Mississippi."}
@@ -240,6 +252,8 @@ station:
   card_end: 21
   card_every_hours: 3
   rain: true            # post when rain first begins (precipRate > 0)
+  rain_rearm_dry_hours: 6   # ...and again only after this many dry hours (5 posts
+                            # in 18 h on 2026-12-22/23 came from passing showers)
   # Treat an observation older than this (minutes) as NO data, and skip the cycle.
   # A dead sensor battery does not make the WU API fail — the station stops
   # uploading and WU keeps serving the last reading — so without this the card
@@ -333,7 +347,16 @@ spc_mesoscale:                   # SPC Mesoscale Discussions that mention our ar
   feed: "https://www.spc.noaa.gov/products/spcmdrss.xml"
   pages: [FCWXTH]
   prefix: "***SPC MESOSCALE DISCUSSION***"
-  match: [Alabama, Tennessee, Mississippi, AL, TN, MS]
+  # Posts only when the discussion's outline touches this shape [lon, lat] = the outer
+  # edge of our 27 counties (from the NWS county maps). Matching on state names let in
+  # discussions for Louisiana and Florida.
+  area: [[-89.25, 34.60], [-89.25, 34.12], [-89.19, 33.74], [-88.27, 33.53], [-87.25, 33.51],
+         [-87.06, 33.66], [-86.45, 34.26], [-86.55, 34.30], [-86.55, 34.69], [-86.78, 34.60],
+         [-86.78, 35.00], [-86.83, 35.00], [-86.83, 35.30], [-86.94, 35.42],
+         [-87.12, 35.46], [-87.74, 35.49], [-88.36, 35.42], [-88.63, 35.36], [-88.78, 35.25],
+         [-89.02, 35.00]]
+  # Used only if a discussion has no outline: names to look for in "Areas affected".
+  match: [Alabama, Tennessee, Mississippi]
 
 # ---------------------------------------------------------------------
 # GROUP F — IFTTT applets intentionally NOT rebuilt (turned OFF in IFTTT)

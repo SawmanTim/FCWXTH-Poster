@@ -1,0 +1,401 @@
+"""Offline tests: a fake Facebook and fake NWS, so nothing can reach a real page.
+Run:  python -m unittest discover -s tests"""
+import copy
+import json
+import os
+import sys
+import tempfile
+import time
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import post  # noqa: E402
+import requests  # noqa: E402
+
+CFG = post.load_config()
+COUNTY = CFG["county_alert_feeds"]
+iso = lambda dt: dt.isoformat(timespec="seconds")  # noqa: E731
+
+
+class Resp:
+    def __init__(self, code=200, data=None, text="", ctype="application/json"):
+        self.status_code, self._d, self.content = code, data, b"img"
+        self.text = text or json.dumps(data)
+        self.headers = {"content-type": ctype}
+
+    def json(self):
+        if self._d is None:
+            raise ValueError("no json")
+        return self._d
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(str(self.status_code))
+
+
+class World:
+    """Fake internet. `fb` decides how Facebook answers each send."""
+    def __init__(self):
+        self.now = time.time()
+        self.page, self.sends = [], 0
+        self.fb = lambda n: "ok"
+        self.readable = True
+        self.features, self.nws_down = [], False
+        self.pages = {}                    # url -> Resp
+
+    def post(self, url, data=None, files=None, timeout=None, **k):
+        assert "graph.facebook.com/v26.0/" in url, url
+        self.sends += 1
+        how = self.fb(self.sends)
+        msg = data.get("caption") or data.get("message")
+        if how in ("ok", "slow", "500up"):
+            self.page.append({"to": url.split("/")[4], "message": msg, "photo": bool(files),
+                              "created_time": datetime.fromtimestamp(self.now, timezone.utc)
+                              .strftime("%Y-%m-%dT%H:%M:%S+0000")})
+        if how == "ok":
+            return Resp(200, {"id": "1"})
+        if how in ("slow", "lost"):
+            raise requests.ReadTimeout("read timed out")
+        if how == "offline":
+            raise requests.ConnectionError("NewConnectionError: refused")
+        if how == "500up":
+            return Resp(500, {"error": {"code": 1}})
+        return Resp(400 if how != 500 else 500, {"error": {"code": how if how != 500 else 2}})
+
+    def get(self, url, params=None, **k):
+        if "published_posts" in url:
+            if not self.readable:
+                return Resp(400, {"error": {"code": 10}})
+            pid = url.split("/")[4]
+            return Resp(200, {"data": [p for p in self.page if p["to"] == pid][::-1]})
+        if url == post.ALERTS_API:
+            if self.nws_down:
+                raise requests.ConnectionError("down")
+            return Resp(200, {"features": copy.deepcopy(self.features)})
+        if url in self.pages:
+            return self.pages[url]
+        if "mesonet" in url:
+            return Resp(200, {}, ctype="image/png")
+        raise AssertionError("unexpected fetch " + url)
+
+
+def alert(event="Tornado Warning", zones=("ALC059",), same=("001059",), id="a1", **p):
+    now = datetime.now(timezone.utc)
+    props = {"event": event, "status": "Actual", "headline": event + " issued",
+             "description": "text " + id, "instruction": "", "areaDesc": "Franklin",
+             "sent": iso(now), "onset": iso(now), "ends": iso(now + timedelta(hours=1)),
+             "affectedZones": ["https://api.weather.gov/zones/x/" + z for z in zones],
+             "geocode": {"SAME": list(same)}, "parameters": {}}
+    props.update(p)
+    return {"id": id, "properties": props}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.w, self.state, self.raised, self.resolved = World(), {}, [], []
+        self.log = []
+        for tgt, val in (
+                ("requests.post", self.w.post), ("requests.get", self.w.get),
+                ("time.sleep", lambda s: None), ("time.time", lambda: self.w.now),
+                ("_raise_alert", lambda t, b, l: self.raised.append(l) or True),
+                ("_resolve_alert", lambda l, c: self.resolved.append(l)),
+                ("log", self.log.append)):
+            p = mock.patch.object(*((getattr(post, tgt.split(".")[0]), tgt.split(".")[1])
+                                    if "." in tgt else (post, tgt)), val)
+            p.start(); self.addCleanup(p.stop)
+        p = mock.patch.dict(os.environ, {"FB_TOKEN_FCWXTH": "tok-one-x", "FB_TOKEN_PVFD": "tok-two-x"})
+        p.start(); self.addCleanup(p.stop)
+
+    def cycle(self, minutes=1, community=False):
+        self.w.now += minutes * 60
+        self.fbk = post.Facebook(CFG["pages"], state=self.state)
+        ev = CFG["community_service_alerts"]["events"]
+        post.process_county_alerts(COUNTY, self.fbk, self.state, seed=False, skip_events=ev)
+        if community:
+            post.process_community_alerts(CFG, self.fbk, self.state, seed=False)
+        self.fbk.flush_outbox()
+        json.dumps(self.state)              # must always be saveable
+        return self.fbk
+
+    @property
+    def msgs(self):
+        return [p["message"] for p in self.w.page]
+
+
+class ZoneAlerts(Base):
+    def test_wind_fog_winter_statement_post(self):
+        for i, ev in enumerate(("Wind Advisory", "Dense Fog Advisory",
+                                "Winter Storm Warning", "Special Weather Statement")):
+            self.w.features = [alert(ev, ["ALZ011"], id=f"z{i}")]
+            self.cycle(); self.cycle()
+            self.assertEqual(len(self.w.page), i + 1, ev)
+            self.assertIn("Franklin, Alabama", self.msgs[-1])
+
+    def test_paden_page_gets_tishomingo_zone_alert(self):
+        self.w.features = [alert("Wind Advisory", ["MSZ009"], ["028141"])]
+        self.cycle()
+        self.assertEqual({p["to"] for p in self.w.page}, set(CFG["pages"].values()))
+
+    def test_every_county_has_a_matching_code(self):
+        for c in COUNTY["counties"]:
+            code = "0" + {"AL": "01", "MS": "28", "TN": "47"}[c["zone"][:2]] + c["zone"][3:]
+            hit = post.alert_counties(alert(zones=(), same=(code,))["properties"], COUNTY["counties"])
+            self.assertEqual([h["zone"] for h in hit], [c["zone"]])
+        partial = post.alert_counties(alert(zones=(), same=("901059",))["properties"], COUNTY["counties"])
+        self.assertEqual(len(partial), 1)
+
+    def test_other_counties_ignored(self):
+        self.w.features = [alert("Wind Advisory", ["ALZ050"], ["001101"])]
+        self.cycle(); self.assertEqual(self.w.page, [])
+
+
+class Outage(Base):
+    def test_warning_posts_after_outage_exactly_once(self):
+        for how in ("offline", 500, 190, 4, 368):
+            with self.subTest(how=how):
+                self.w.page.clear(); self.state.clear()
+                self.w.features = [alert(zones=["MSC141"], same=["028141"])]
+                self.w.fb = lambda n: how
+                for _ in range(5):
+                    self.assertGreater(self.cycle().failures, 0)
+                self.assertEqual(self.w.page, [])
+                self.w.fb = lambda n: "ok"
+                for _ in range(4):
+                    self.cycle()
+                self.assertEqual(sorted(p["to"] for p in self.w.page),
+                                 sorted(CFG["pages"].values()))
+                self.assertEqual(self.state["fb_outbox"], [])
+
+    def test_missing_token_kept(self):
+        with mock.patch.dict(os.environ, {"FB_TOKEN_FCWXTH": ""}):
+            self.w.features = [alert()]; self.cycle()
+        self.assertEqual(self.w.page, [])
+        self.cycle(); self.assertEqual(len(self.w.page), 1)
+
+    def test_cancelled_warning_never_posts_late(self):
+        self.w.features = [alert()]; self.w.fb = lambda n: "offline"; self.cycle()
+        self.w.features = []; self.w.fb = lambda n: "ok"; self.cycle()
+        self.assertEqual(self.w.page, [])
+
+    def test_expired_warning_never_posts_late(self):
+        self.w.features = [alert()]; self.w.fb = lambda n: "offline"; self.cycle()
+        self.w.fb = lambda n: "ok"; self.cycle(minutes=90)
+        self.assertEqual(self.w.page, []); self.assertEqual(self.state["fb_outbox"], [])
+
+    def test_refused_post_gives_up(self):
+        self.w.features = [alert()]; self.w.fb = lambda n: 100
+        for _ in range(6): self.cycle()
+        self.assertEqual(self.state["fb_outbox"], [])
+
+    def test_bad_photo_falls_back_to_text(self):
+        self.w.features = [alert(parameters={"VTEC": ["/O.NEW.KHUN.TO.W.0001.261230T1500Z-261230T1600Z/"]})]
+        self.w.fb = lambda n: 100 if n == 1 else "ok"; self.cycle()
+        self.assertEqual([p["photo"] for p in self.w.page], [False])
+
+    def test_outbox_survives_a_save_and_stays_bounded(self):
+        fb = post.Facebook(CFG["pages"], state=self.state); fb.down.add("FCWXTH")
+        fb.post("FCWXTH", "warning", urgent=True)
+        for i in range(200): fb.post("FCWXTH", f"routine {i}")
+        box = self.state["fb_outbox"]
+        self.assertEqual(len(box), 150); self.assertTrue(box[0]["urgent"])
+        fb = post.Facebook(CFG["pages"], state=self.state); self.w.now += 200; fb.flush_outbox()
+        self.assertEqual(len(self.w.page), 11); self.assertEqual(self.msgs[0], "warning")
+
+
+class Duplicates(Base):
+    def test_slow_facebook_one_copy(self):
+        for how in ("slow", "500up"):
+            with self.subTest(how=how):
+                self.w.page.clear(); self.state.clear()
+                self.w.features = [alert()]; self.w.fb = lambda n: how
+                for _ in range(4): self.cycle()
+                self.assertEqual(len(self.w.page), 1)
+
+    def test_slow_and_unreadable_then_readable(self):
+        self.w.features = [alert()]; self.w.fb = lambda n: "slow"; self.w.readable = False
+        fb = post.Facebook(CFG["pages"], state=self.state); fb.post("FCWXTH", "routine")
+        self.assertEqual(len(self.w.page), 1)
+        for _ in range(4):
+            self.w.now += 1000
+            post.Facebook(CFG["pages"], state=self.state).flush_outbox()
+        self.assertEqual(len(self.w.page), 1)       # a routine post waits
+        self.w.readable = True; self.w.now += 1000
+        post.Facebook(CFG["pages"], state=self.state).flush_outbox()
+        self.assertEqual(len(self.w.page), 1); self.assertEqual(self.state["fb_outbox"], [])
+
+    def test_lost_in_timeout_is_resent(self):
+        self.w.features = [alert()]; self.w.fb = lambda n: "lost" if n == 1 else "ok"
+        self.cycle(); self.assertEqual(len(self.w.page), 1)
+
+    def test_card_not_doubled(self):
+        self.w.fb = lambda n: "slow"; self.w.readable = False
+        fb = post.Facebook(CFG["pages"], state=self.state)
+        self.assertTrue(fb.post_bytes("FCWXTH", "card 6:00", b"x"))
+        self.assertGreater(fb.failures, 0)
+
+    def test_malformed_alert_does_not_repeat_the_good_one(self):
+        bad = [{"id": "b1", "properties": {"affectedZones": 7}}, {"id": "b2", "properties": None},
+               alert(id="b3", parameters={"VTEC": 5}, description=["x"])]
+        self.w.features = [alert()] + bad + [alert(id="a2")]
+        for _ in range(3): self.cycle()
+        self.assertEqual(sum("text a1" in m for m in self.msgs), 1)
+        self.assertEqual(sum("text a2" in m for m in self.msgs), 1)
+        self.assertEqual(len(self.w.page), 3)       # b3 went out in short form
+
+    def test_civil_emergency_once_per_page(self):
+        self.w.features = [alert("Civil Emergency Message")]
+        self.cycle(community=True); self.cycle(community=True)
+        self.assertEqual(sorted(p["to"] for p in self.w.page), sorted(CFG["pages"].values()))
+
+
+class TestAlerts(Base):
+    def test_never_posted(self):
+        self.w.features = [alert(id="t1", status="Test"), alert(id="t2", status="Exercise"),
+                           alert("Test Message", id="t3"), alert("Civil Emergency Message", id="t4", status="Test"),
+                           alert(id="t5", parameters={"VTEC": ["/T.NEW.KHUN.TO.W.0001.261230T1500Z-261230T1600Z/"]})]
+        self.cycle(community=True); self.assertEqual(self.w.page, [])
+
+
+class NwsDown(Base):
+    def test_alarm_after_ten_minutes_once_and_clears(self):
+        self.w.nws_down = True
+        for _ in range(9): self.cycle(community=True)
+        self.assertEqual(self.raised, [])
+        for _ in range(10): self.cycle(community=True)
+        self.assertEqual(sorted(self.raised), ["nws-alerts-unreachable", "nws-emergencies-unreachable"])
+        self.w.nws_down = False; self.cycle(community=True)
+        self.assertEqual(sorted(self.resolved), sorted(self.raised))
+        self.assertEqual(self.state["alert_source_watch"], {})
+
+    def test_error_page_counts_as_down(self):
+        with mock.patch.object(post.requests, "get", lambda *a, **k: Resp(200, {"title": "oops"})):
+            self.cycle()
+        self.assertIn("county_alerts", self.state["alert_source_watch"])
+
+    def test_short_blip_silent(self):
+        self.w.nws_down = True; self.cycle(); self.w.nws_down = False; self.cycle()
+        self.assertEqual((self.raised, self.resolved), ([], []))
+
+
+class Maps(unittest.TestCase):
+    def years(self, vtec, sent, onset):
+        u = post.iem_map_url({"parameters": {"VTEC": [vtec]}, "sent": sent, "onset": onset})
+        return [int(x.split("year:")[1][:4]) for x in u]
+
+    def test_years(self):
+        up = "/O.CON.KMEG.TO.A.0741.000000T0000Z-261224T0000Z/"
+        self.assertEqual(self.years(up, "2026-12-23T16:16:00-06:00", "2026-12-23T16:16:00-06:00"), [2026])
+        new = "/O.NEW.KHUN.WS.W.0009.270101T0600Z-270102T0000Z/"
+        self.assertEqual(self.years(new, "2026-12-31T09:00:00-06:00", "2027-01-01T00:00:00-06:00"), [2026])
+        con = "/O.CON.KHUN.WS.W.0009.000000T0000Z-270102T0000Z/"
+        self.assertEqual(self.years(con, "2027-01-01T09:00:00-06:00", "2027-01-01T09:00:00-06:00"), [2027, 2026])
+
+
+class Rain(Base):
+    def station(self, rate, minutes):
+        self.w.now += minutes * 60
+        obs = {"tempF": 50.0, "heatIndexF": 50.0, "windChillF": 50.0, "precip_rate": rate, "humidity": 90}
+        cfg = copy.deepcopy(CFG); cfg["station"]["hourly_card"] = False
+        with mock.patch.object(post, "fetch_wu_station", lambda *a, **k: obs):
+            post.process_station(cfg, post.Facebook(CFG["pages"], state=self.state), self.state, seed=False)
+
+    def test_station_showers_are_one_event(self):
+        self.station(0, 1)
+        for rate, m in ((.1, 1), (0, 30), (.1, 60), (None, 5), (0, 5), (.1, 300)): self.station(rate, m)
+        self.assertEqual(len(self.w.page), 1)
+        self.station(0, 5); self.station(.1, 361); self.assertEqual(len(self.w.page), 2)
+
+    def test_going_live_mid_rain_is_silent(self):
+        self.state["station"] = {"heat": 0, "cold": 0, "raining": True}
+        self.station(.1, 1); self.assertEqual(self.w.page, [])
+
+    def paden(self, cond, temp, minutes, age=5):
+        self.w.now += minutes * 60
+        t = datetime.fromtimestamp(self.w.now - age * 60, timezone.utc)
+        o = {"tempF": temp, "cond": cond, "time": iso(t), "station": "KCRX"}
+        cfg = {"weather_locations": {"Paden": CFG["weather_locations"]["Paden"]},
+               "weather_condition_rules": CFG["weather_condition_rules"],
+               "weather_condition_posts": [p for p in CFG["weather_condition_posts"]
+                                           if p["loc"] == "Paden" and p["trigger"] != "sunset"]}
+        with mock.patch.object(post, "fetch_current_obs", lambda *a, **k: dict(o)):
+            post.process_weather_conditions(cfg, post.Facebook(CFG["pages"], state=self.state), self.state, seed=False)
+
+    def test_paden_rain(self):
+        self.paden("Cloudy", 50, 1); self.paden("Light Rain", 50, 5)
+        self.paden("Cloudy", 50, 3, age=60); self.paden("Light Rain", 50, 3); self.paden("Cloudy", 50, 60)
+        self.paden("Rain", 50, 120); self.assertEqual(len(self.w.page), 1)
+        self.paden("Cloudy", 50, 60); self.paden("Rain", 50, 400); self.assertEqual(len(self.w.page), 2)
+
+    def test_paden_stale_reading_ignored(self):
+        self.paden("Cloudy", 50, 1); self.paden("Rain", 50, 60, age=121); self.assertEqual(self.w.page, [])
+
+    def test_paden_freezing_hover(self):
+        for t in (35, 31, 33, 31, 34, 31): self.paden("Clear", t, 60)
+        self.assertEqual(len(self.w.page), 1)
+        for t in (35, 31): self.paden("Clear", t, 60)
+        self.assertEqual(len(self.w.page), 2)
+        self.paden("Clear", 19, 60); self.assertIn("EXTREME COLD", self.msgs[-1])
+
+    def test_old_memory_carries_over(self):
+        self.state["wx"] = {"Paden": {"cond": "light rain", "temp": 27, "station_id": "KCRX"}}
+        self.paden("Light Rain", 27, 1); self.assertEqual(self.w.page, [])
+
+
+class Spc(Base):
+    def run_md(self, uid, shape=None, code=200):
+        entry = post.feedparser.FeedParserDict(id=uid, title="MD", link=uid, summary="")
+        num = uid.split("/md")[-1][:4]
+        self.w.pages = {f"https://www.spc.noaa.gov/products/md/md{num}.html":
+                        Resp(code, text=f"<pre>Areas affected...Alabama\nLAT...LON {shape}\n</pre>"),
+                        f"https://www.spc.noaa.gov/products/md/mcd{num}.png": Resp(ctype="image/png")}
+        with mock.patch.object(post, "fetch_feed", lambda u: post.feedparser.FeedParserDict(entries=[entry])):
+            post.process_spc_md(CFG, post.Facebook(CFG["pages"], state=self.state), self.state, seed=False)
+
+    HERE, GULF = "34008900 35008900 35008600 34008600", "30008900 31008900 31008600 30008600"
+    U = "https://www.spc.noaa.gov/products/md/md%s.html/%s"
+
+    def test_area_and_midnight(self):
+        self.state["spc_md"] = []
+        self.run_md(self.U % ("2590", "20261223"), self.GULF); self.assertEqual(self.w.page, [])
+        self.run_md(self.U % ("2591", "20261231"), self.HERE)
+        self.run_md(self.U % ("2591", "20270101"), self.HERE); self.assertEqual(len(self.w.page), 1)
+        self.run_md(self.U % ("2591", "20271231"), self.HERE); self.assertEqual(len(self.w.page), 2)
+
+    def test_page_not_ready_is_retried(self):
+        self.state["spc_md"] = []
+        self.run_md(self.U % ("2592", "20261223"), self.HERE, code=503); self.assertEqual(self.w.page, [])
+        self.run_md(self.U % ("2592", "20261223"), self.HERE); self.assertEqual(len(self.w.page), 1)
+
+    def test_big_area_around_us_counts(self):
+        self.assertTrue(post._areas_overlap([(-95, 30), (-95, 40), (-80, 40), (-80, 30)],
+                                            [tuple(p) for p in CFG["spc_mesoscale"]["area"]]))
+
+
+class Quake(Base):
+    def test_renamed_quake_once(self):
+        self.state["usgs_quakes"] = ["us1"]
+        f = {"id": "ci9", "properties": {"ids": ",us1,ci9,", "mag": 6}, "geometry": {"coordinates": [1, 2, 3]}}
+        self.w.pages = {CFG["usgs_quakes"]["feed"]: Resp(200, {"features": [f]})}
+        post.process_usgs_quakes(CFG, post.Facebook(CFG["pages"], state=self.state), self.state, seed=False)
+        self.assertEqual(self.w.page, [])
+
+
+class Secrets(Base):
+    def test_token_never_logged_or_saved(self):
+        self.w.features = [alert()]
+        for how in ("slow", "offline", 190, 500, 100):
+            self.w.fb = lambda n: how; self.cycle()
+        self.assertNotIn("tok-", json.dumps(self.state) + "\n".join(map(str, self.log)))
+
+    def test_state_file_round_trip(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(post, "STATE_PATH", Path(d) / "state.json"):
+            fb = post.Facebook(CFG["pages"], state=self.state, checkpoint=lambda: post.save_state(self.state))
+            self.w.fb = lambda n: "offline"; fb.post("FCWXTH", "é 🌧️", ["u1"] and None)
+            self.assertEqual(post.load_state(), self.state)
+
+
+if __name__ == "__main__":
+    unittest.main()

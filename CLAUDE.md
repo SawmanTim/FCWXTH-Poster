@@ -35,11 +35,17 @@ Diagnostics: `wu_test.py` (Weather Underground pull), `acurite_test.py`
   the wall clock, not the observation time, so stale data becomes a *lie* on a
   public weather-safety page. `fetch_wu_station` enforces a staleness limit.
 - **Alarms dedupe by label**, one per label: `poster-alert` (posting failure),
-  `station-offline`, `station-battery`, `station-signal`. Never share a label
+  `station-offline`, `station-battery`, `station-signal`,
+  `nws-alerts-unreachable`, `nws-emergencies-unreachable`. Never share a label
   between unrelated failures — an open issue silences the others. Since
   2026-12-12 an open issue no longer silences its OWN label forever: a repeat
   alarm comments on it (max once per 6h, `RENOTIFY_HOURS`), and the station
   alarms close their own issue on recovery (`_resolve_alert`, `alert.py --resolve`).
+- **Failed posts wait in `state["fb_outbox"]`** and are retried every cycle, alerts
+  first. Sources mark an item seen BEFORE posting; the outbox is what keeps it from
+  being lost. Alerts NWS has cancelled or replaced are dropped, never posted late.
+- **Never blindly resend after a Facebook timeout.** The post is often already up;
+  `_landed()` reads the page back first (needs `pages_read_engagement`).
 - **"No data" is not "all clear."** `_heat_level_hyst` won't let a blank sample
   de-arm a heat/cold tier, and `_aggregate` won't let an unreadable sensor value
   count as a recovery. Preserve that three-state logic in anything you add.
@@ -76,7 +82,8 @@ Verizon phasing out through March 2027), so SMS alerts are silently dropped.
   here are scar tissue from a real incident, and the comment names it. Match that.
 - Validate before pushing: `python -m py_compile post.py acurite.py`,
   `python post.py --dry-run` (exit 0, `state.json` unmodified), plus a targeted
-  test of the logic you touched against mocked payloads.
+  test of the logic you touched against mocked payloads. The offline suite uses a
+  fake Facebook and NWS: `python -m unittest discover -s tests`.
 - Config over code: a new threshold goes in `feeds.yaml` with a comment saying
   why that number.
 

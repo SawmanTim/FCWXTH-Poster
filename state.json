@@ -3587,7 +3587,7 @@
     "temp_below:32": true,
     "temp_below:20": false
    },
-   "obs_at": 1798712100,
+   "obs_at": 1798714500,
    "station_at": 1798691213,
    "station_id": "KCRX"
   },
@@ -3596,7 +3596,7 @@
    "temp": 27,
    "sun_date": "2026-12-30",
    "station_at": 1798678914,
-   "obs_at": 1798712100,
+   "obs_at": 1798714500,
    "station_id": "K9A4"
   }
  },
@@ -4196,7 +4196,7 @@
   "cold": 1,
   "card_hour": "2026-12-30T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798716016.5480132,
+  "last_obs_at": 1798716081.9889982,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4208,16 +4208,16 @@
    "dewF": 23.0,
    "humidity": 99.0,
    "pressure_in": 30.35,
-   "wind_dir": "ENE",
+   "wind_dir": "NE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 25,
    "low_today": 23,
-   "obs_local": "2026-12-31 05:20:07",
+   "obs_local": "2026-12-31 05:21:19",
    "tz": "CST",
-   "saved": 1798716016
+   "saved": 1798716081
   }
  },
  "community_alerts": [

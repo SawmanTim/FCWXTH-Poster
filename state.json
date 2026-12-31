@@ -3594,10 +3594,10 @@
   },
   "Franklin": {
    "cond": "clear",
-   "temp": 50,
+   "temp": 52,
    "sun_date": "2026-12-30",
    "station_at": 1798722141,
-   "obs_at": 1798745400,
+   "obs_at": 1798746000,
    "station_id": "KMSL"
   }
  },
@@ -4197,7 +4197,7 @@
   "cold": 0,
   "card_hour": "2026-12-31T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798746817.2585258,
+  "last_obs_at": 1798746882.1200097,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4218,7 +4218,7 @@
    "low_today": 22,
    "obs_local": "2026-12-31 13:53:26",
    "tz": "CST",
-   "saved": 1798746817
+   "saved": 1798746882
   }
  },
  "community_alerts": [

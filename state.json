@@ -4188,35 +4188,35 @@
  "apod_date": "2026-12-31",
  "station": {
   "hilo_date": "2026-12-31",
-  "hi": 57,
+  "hi": 58,
   "lo": 22,
   "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-12-31T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798735860.5839958,
+  "last_obs_at": 1798735925.9363706,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 57.4,
-   "feelsF": 57.4,
+   "tempF": 57.6,
+   "feelsF": 57.6,
    "feels_label": "Feels Like",
-   "dewF": 32.6,
-   "humidity": 39.0,
+   "dewF": 32.2,
+   "humidity": 38.0,
    "pressure_in": 30.37,
-   "wind_dir": "SSW",
+   "wind_dir": "ESE",
    "wind_mph": 0.0,
    "gust_mph": 3.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
-   "high_today": 57,
+   "high_today": 58,
    "low_today": 22,
-   "obs_local": "2026-12-31 10:50:44",
+   "obs_local": "2026-12-31 10:51:55",
    "tz": "CST",
-   "saved": 1798735860
+   "saved": 1798735925
   }
  },
  "community_alerts": [
@@ -4241,9 +4241,9 @@
   "failing": {
    "NWS weather station for Paden": {
     "since": 1798733746,
-    "fails": 33,
+    "fails": 34,
     "host": "api.weather.gov",
-    "last": 1798735860
+    "last": 1798735926
    }
   },
   "alarms": {}

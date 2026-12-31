@@ -4195,7 +4195,7 @@
   "cold": 1,
   "card_hour": "2026-12-30T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798690473.891545,
+  "last_obs_at": 1798690538.5256195,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4216,7 +4216,7 @@
    "low_today": 26,
    "obs_local": "2026-12-30 22:14:25",
    "tz": "CST",
-   "saved": 1798690473
+   "saved": 1798690538
   }
  },
  "community_alerts": [
@@ -4241,9 +4241,9 @@
   "failing": {
    "NWS weather station for Paden": {
     "since": 1798688907,
-    "fails": 25,
+    "fails": 26,
     "host": "api.weather.gov",
-    "last": 1798690474
+    "last": 1798690538
    }
   },
   "alarms": {}

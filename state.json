@@ -4198,7 +4198,7 @@
   "cold": 0,
   "card_hour": "2026-12-31T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798756586.6243696,
+  "last_obs_at": 1798756651.5143995,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4219,7 +4219,7 @@
    "low_today": 22,
    "obs_local": "2026-12-31 16:36:20",
    "tz": "CST",
-   "saved": 1798756586
+   "saved": 1798756651
   }
  },
  "community_alerts": [
@@ -4240,7 +4240,7 @@
   "https://www.nasa.gov/?post_type=nasa-blog&p=1071281",
   "https://www.nasa.gov/?post_type=nasa-blog&p=1076942"
  ],
- "usdm_checked": 1798753037,
+ "usdm_checked": 1798756651,
  "source_health": {
   "failing": {},
   "alarms": {

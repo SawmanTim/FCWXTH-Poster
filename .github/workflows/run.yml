@@ -48,6 +48,7 @@ on:
       - feeds.yaml
       - requirements.txt
       - alert.py
+      - live_check.py
       - .github/workflows/run.yml
 
 permissions:
@@ -140,6 +141,7 @@ jobs:
             python alert.py --label station-offline               --title "TEST - station-offline alarm"               --body "this is a TEST of the STATION-OFFLINE alarm (the one that fires when KALPHILC8 stops uploading to Weather Underground). The real alarm looks like this. If your phone buzzed, it works. CLOSE THIS ISSUE NOW - while it is open, a real station outage will NOT alarm." || true
           fi
           had_failures=0
+          last_live=-180        # YouTube live check for the website banner: every ~3 min
           last_ping=-240        # seed negative so the FIRST cycle of a window pings
           end=$((SECONDS + 21240))      # ~5.9 hours, then let the schedule restart
           while [ $SECONDS -lt $end ]; do
@@ -187,8 +189,15 @@ jobs:
                 echo "::warning::heartbeat ping failed (poller itself is fine)"
               fi
             fi
-            if ! git diff --quiet -- state.json; then
+            # Website LIVE NOW banner. Its own process with a hard time limit, after
+            # all posting is done, and its result is ignored: it can't affect posts.
+            if [ $((SECONDS - last_live)) -ge 180 ]; then
+              last_live=$SECONDS
+              timeout 30 python live_check.py || true
+            fi
+            if ! git diff --quiet -- state.json live.json; then
               git add state.json
+              git add live.json || true
               git commit -m "update state [skip ci]" >/dev/null 2>&1 || true
               # -X theirs: if state.json conflicts, keep OUR (newest) values.
               # If the rebase still fails, ABORT it — never leave conflict

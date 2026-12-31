@@ -17,6 +17,7 @@ file is the orientation a fresh session needs before touching anything.
 | `wx_card.py` | Renders the conditions graphic (PIL). |
 | `acurite.py` | My AcuRite client — station battery + RF signal. **Unofficial API.** |
 | `alert.py` | Opens an @mention GitHub issue = instant phone alarm via GitHub Mobile. |
+| `live_check.py` | Is the YouTube channel live? Writes `live.json` every ~3 min for the FCWXTH website banner. Separate process; can never affect posting. |
 | `state.json` | What's already been posted. Committed back every cycle; never hand-edit. |
 | `.github/workflows/run.yml` | One ~5.9h job polling every 60s, which queues its own successor. |
 

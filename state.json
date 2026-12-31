@@ -4197,7 +4197,7 @@
   "cold": 0,
   "card_hour": "2026-12-31T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798738105.100321,
+  "last_obs_at": 1798738170.0020516,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4218,7 +4218,7 @@
    "low_today": 22,
    "obs_local": "2026-12-31 11:28:14",
    "tz": "CST",
-   "saved": 1798738105
+   "saved": 1798738170
   }
  },
  "community_alerts": [

@@ -3583,7 +3583,7 @@
   "Paden": {
    "cond": "clear",
    "temp": 55,
-   "sun_date": "2026-12-30",
+   "sun_date": "2026-12-31",
    "held": {
     "temp_above:100": false,
     "temp_below:32": false,
@@ -4198,28 +4198,28 @@
   "cold": 0,
   "card_hour": "2026-12-31T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798757522.93235,
+  "last_obs_at": 1798757589.686761,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 45.3,
-   "feelsF": 45.3,
+   "tempF": 45.1,
+   "feelsF": 45.1,
    "feels_label": "Feels Like",
-   "dewF": 27.8,
+   "dewF": 27.6,
    "humidity": 50.0,
    "pressure_in": 30.3,
-   "wind_dir": "SW",
+   "wind_dir": "S",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 65,
    "low_today": 22,
-   "obs_local": "2026-12-31 16:51:56",
+   "obs_local": "2026-12-31 16:52:50",
    "tz": "CST",
-   "saved": 1798757522
+   "saved": 1798757589
   }
  },
  "community_alerts": [

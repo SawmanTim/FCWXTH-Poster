@@ -3589,7 +3589,8 @@
     "temp_below:20": false
    },
    "obs_at": 1798738500,
-   "station_at": 1798737779
+   "station_at": 1798743754,
+   "station_id": "KCRX"
   },
   "Franklin": {
    "cond": "clear",
@@ -4196,44 +4197,35 @@
   "cold": 0,
   "card_hour": "2026-12-31T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798743689.9695475,
+  "last_obs_at": 1798743755.1663997,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 61.7,
-   "feelsF": 61.7,
+   "tempF": 62.2,
+   "feelsF": 62.2,
    "feels_label": "Feels Like",
-   "dewF": 29.1,
+   "dewF": 29.6,
    "humidity": 29.0,
-   "pressure_in": 30.3,
-   "wind_dir": "S",
+   "pressure_in": 30.29,
+   "wind_dir": "SE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 65,
    "low_today": 22,
-   "obs_local": "2026-12-31 13:01:14",
+   "obs_local": "2026-12-31 13:02:27",
    "tz": "CST",
-   "saved": 1798743689
+   "saved": 1798743755
   }
  },
  "community_alerts": [
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.01791a67b6d6e77940a2dd7ec7d49936c4f4fea2.001.1",
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1db021635d44924497626ead66559cb0c4cc0aa3.001.1"
  ],
- "alert_source_watch": {
-  "county_alerts": {
-   "since": 1798743686,
-   "fails": 1
-  },
-  "community_alerts": {
-   "since": 1798743689,
-   "fails": 1
-  }
- },
+ "alert_source_watch": {},
  "https://www.nasa.gov/blogs/watch-the-skies/feed/": [
   "https://www.nasa.gov/?post_type=nasa-blog&p=858954",
   "https://www.nasa.gov/?post_type=nasa-blog&p=893715",
@@ -4249,14 +4241,7 @@
  ],
  "usdm_checked": 1798742118,
  "source_health": {
-  "failing": {
-   "NWS weather station for Paden": {
-    "since": 1798743690,
-    "fails": 1,
-    "host": "api.weather.gov",
-    "last": 1798743690
-   }
-  },
+  "failing": {},
   "alarms": {}
  }
 }

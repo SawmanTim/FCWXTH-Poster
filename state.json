@@ -4188,35 +4188,35 @@
  "apod_date": "2026-12-31",
  "station": {
   "hilo_date": "2026-12-31",
-  "hi": 56,
+  "hi": 57,
   "lo": 22,
   "raining": false,
   "heat": 0,
   "cold": 0,
   "card_hour": "2026-12-31T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798734802.7455783,
+  "last_obs_at": 1798734868.8730128,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 55.6,
-   "feelsF": 55.6,
+   "tempF": 56.7,
+   "feelsF": 56.7,
    "feels_label": "Feels Like",
-   "dewF": 31.0,
-   "humidity": 39.0,
+   "dewF": 31.4,
+   "humidity": 38.0,
    "pressure_in": 30.38,
-   "wind_dir": "NE",
+   "wind_dir": "E",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
-   "high_today": 56,
+   "high_today": 57,
    "low_today": 22,
-   "obs_local": "2026-12-31 10:32:07",
+   "obs_local": "2026-12-31 10:34:14",
    "tz": "CST",
-   "saved": 1798734802
+   "saved": 1798734868
   }
  },
  "community_alerts": [
@@ -4236,14 +4236,14 @@
   "https://www.nasa.gov/?post_type=nasa-blog&p=1053592",
   "https://www.nasa.gov/?post_type=nasa-blog&p=1071281"
  ],
- "usdm_checked": 1798731234,
+ "usdm_checked": 1798734869,
  "source_health": {
   "failing": {
    "NWS weather station for Paden": {
     "since": 1798733746,
-    "fails": 17,
+    "fails": 18,
     "host": "api.weather.gov",
-    "last": 1798734803
+    "last": 1798734869
    }
   },
   "alarms": {}

@@ -2115,7 +2115,8 @@
   "3f011f04d678ee83b010f7e19f0d57a1",
   "e95d865cdd7c7d0e8c63f47fdb3a9dcf",
   "9f14b581277592bc402d78b62a430380",
-  "cf38fb92ddc6537038cda1599fe531b5"
+  "cf38fb92ddc6537038cda1599fe531b5",
+  "5224dd1ec9c6c308efad1adb6001daeb"
  ],
  "https://rss.app/feeds/WHUa4Hr2dHd9DKIR.xml": [
   "f068a2eaf3e067f0ab363d0b1c2b91e9",
@@ -4195,28 +4196,28 @@
   "cold": 0,
   "card_hour": "2026-12-31T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798737319.398452,
+  "last_obs_at": 1798737389.1652455,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 58.3,
-   "feelsF": 58.3,
+   "tempF": 58.1,
+   "feelsF": 58.1,
    "feels_label": "Feels Like",
-   "dewF": 31.5,
-   "humidity": 36.0,
+   "dewF": 32.0,
+   "humidity": 37.0,
    "pressure_in": 30.36,
-   "wind_dir": "S",
+   "wind_dir": "ESE",
    "wind_mph": 0.0,
    "gust_mph": 2.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 59,
    "low_today": 22,
-   "obs_local": "2026-12-31 11:15:02",
+   "obs_local": "2026-12-31 11:16:14",
    "tz": "CST",
-   "saved": 1798737319
+   "saved": 1798737389
   }
  },
  "community_alerts": [
@@ -4242,9 +4243,9 @@
   "failing": {
    "NWS weather station for Paden": {
     "since": 1798733746,
-    "fails": 54,
+    "fails": 55,
     "host": "api.weather.gov",
-    "last": 1798737319
+    "last": 1798737389
    }
   },
   "alarms": {}

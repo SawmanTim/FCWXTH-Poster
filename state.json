@@ -3588,8 +3588,7 @@
     "temp_below:20": false
    },
    "obs_at": 1798726500,
-   "station_at": 1798691213,
-   "station_id": "KCRX"
+   "station_at": 1798691213
   },
   "Franklin": {
    "cond": "clear",
@@ -3718,7 +3717,7 @@
   "us7000u727",
   "us7000u7bn"
  ],
- "apod_fetch_ts": 1798730707.214059,
+ "apod_fetch_ts": 1798733745.7797678,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4196,28 +4195,28 @@
   "cold": 0,
   "card_hour": "2026-12-31T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798733680.3774061,
+  "last_obs_at": 1798733745.5816326,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 53.8,
-   "feelsF": 53.8,
+   "tempF": 54.5,
+   "feelsF": 54.5,
    "feels_label": "Feels Like",
    "dewF": 33.0,
-   "humidity": 45.0,
+   "humidity": 44.0,
    "pressure_in": 30.38,
    "wind_dir": "NE",
-   "wind_mph": 2.0,
+   "wind_mph": 3.0,
    "gust_mph": 3.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 54,
    "low_today": 22,
-   "obs_local": "2026-12-31 10:14:25",
+   "obs_local": "2026-12-31 10:15:38",
    "tz": "CST",
-   "saved": 1798733680
+   "saved": 1798733745
   }
  },
  "community_alerts": [
@@ -4239,7 +4238,14 @@
  ],
  "usdm_checked": 1798731234,
  "source_health": {
-  "failing": {},
+  "failing": {
+   "NWS weather station for Paden": {
+    "since": 1798733746,
+    "fails": 1,
+    "host": "api.weather.gov",
+    "last": 1798733746
+   }
+  },
   "alarms": {}
  }
 }

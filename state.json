@@ -3596,7 +3596,7 @@
    "temp": 27,
    "sun_date": "2026-12-30",
    "station_at": 1798678914,
-   "obs_at": 1798698900,
+   "obs_at": 1798701300,
    "station_id": "K9A4"
   }
  },
@@ -4196,7 +4196,7 @@
   "cold": 1,
   "card_hour": "2026-12-30T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798703014.4367416,
+  "last_obs_at": 1798703079.233751,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4215,9 +4215,9 @@
    "precip_accum": 0.0,
    "high_today": 25,
    "low_today": 23,
-   "obs_local": "2026-12-31 01:43:31",
+   "obs_local": "2026-12-31 01:44:27",
    "tz": "CST",
-   "saved": 1798703014
+   "saved": 1798703079
   }
  },
  "community_alerts": [

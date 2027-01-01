@@ -3584,7 +3584,7 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "",
+   "cond": "cloudy",
    "temp": 43,
    "sun_date": "2026-12-31",
    "held": {
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798824524.654486,
+  "last_obs_at": 1798824589.1965492,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4222,7 +4222,7 @@
    "low_today": 32,
    "obs_local": "2027-01-01 11:28:34",
    "tz": "CST",
-   "saved": 1798824524
+   "saved": 1798824589
   }
  },
  "community_alerts": [

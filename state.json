@@ -4201,28 +4201,28 @@
   "cold": 0,
   "card_hour": "2027-01-01T09",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798825619.7058413,
+  "last_obs_at": 1798825684.0006747,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 57.4,
-   "feelsF": 57.4,
+   "tempF": 57.0,
+   "feelsF": 57.0,
    "feels_label": "Feels Like",
-   "dewF": 39.9,
-   "humidity": 52.0,
+   "dewF": 40.0,
+   "humidity": 53.0,
    "pressure_in": 30.3,
-   "wind_dir": "SSW",
+   "wind_dir": "S",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 11:45:40",
+   "obs_local": "2027-01-01 11:46:52",
    "tz": "CST",
-   "saved": 1798825619
+   "saved": 1798825684
   }
  },
  "community_alerts": [
@@ -4243,7 +4243,7 @@
   "https://www.nasa.gov/?post_type=nasa-blog&p=1071281",
   "https://www.nasa.gov/?post_type=nasa-blog&p=1076942"
  ],
- "usdm_checked": 1798822058,
+ "usdm_checked": 1798825684,
  "source_health": {
   "failing": {},
   "alarms": {}

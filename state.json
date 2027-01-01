@@ -3592,7 +3592,7 @@
     "temp_below:32": false,
     "temp_below:20": false
    },
-   "obs_at": 1798829700,
+   "obs_at": 1798832100,
    "station_at": 1798833120,
    "station_id": "KCRX"
   },
@@ -4201,18 +4201,18 @@
   "cold": 0,
   "card_hour": "2027-01-01T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798833185.1729982,
+  "last_obs_at": 1798833249.3747213,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 48.2,
-   "feelsF": 48.2,
+   "tempF": 48.4,
+   "feelsF": 48.4,
    "feels_label": "Feels Like",
-   "dewF": 47.7,
+   "dewF": 47.9,
    "humidity": 98.0,
-   "pressure_in": 30.27,
+   "pressure_in": 30.28,
    "wind_dir": "NNE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
@@ -4220,9 +4220,9 @@
    "precip_accum": 0.0,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 13:51:58",
+   "obs_local": "2027-01-01 13:52:52",
    "tz": "CST",
-   "saved": 1798833185
+   "saved": 1798833249
   }
  },
  "community_alerts": [

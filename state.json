@@ -3599,7 +3599,7 @@
    "temp": 37,
    "sun_date": "2026-12-31",
    "station_at": 1798765386,
-   "obs_at": 1798765800,
+   "obs_at": 1798766100,
    "station_id": "KMSL"
   }
  },
@@ -4199,7 +4199,7 @@
   "cold": 0,
   "card_hour": "2026-12-31T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798767516.3739557,
+  "last_obs_at": 1798767580.2309577,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4218,9 +4218,9 @@
    "precip_accum": 0.0,
    "high_today": 65,
    "low_today": 22,
-   "obs_local": "2026-12-31 19:36:56",
+   "obs_local": "2026-12-31 19:38:27",
    "tz": "CST",
-   "saved": 1798767516
+   "saved": 1798767580
   }
  },
  "community_alerts": [
@@ -4241,7 +4241,7 @@
   "https://www.nasa.gov/?post_type=nasa-blog&p=1071281",
   "https://www.nasa.gov/?post_type=nasa-blog&p=1076942"
  ],
- "usdm_checked": 1798763919,
+ "usdm_checked": 1798767580,
  "source_health": {
   "failing": {},
   "alarms": {}

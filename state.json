@@ -3597,11 +3597,11 @@
    "station_id": "KCRX"
   },
   "Franklin": {
-   "cond": "light rain",
+   "cond": "cloudy",
    "temp": 48,
    "sun_date": "2026-12-31",
    "station_at": 1798830288,
-   "obs_at": 1798837500,
+   "obs_at": 1798838100,
    "station_id": "KMSL"
   }
  },
@@ -3790,7 +3790,6 @@
  ],
  "usdm_week": "2026-W53",
  "spc_md": [
-  "https://www.spc.noaa.gov/products/md/md2316.html/20260920",
   "https://www.spc.noaa.gov/products/md/md2317.html/20260920",
   "https://www.spc.noaa.gov/products/md/md2318.html/20260920",
   "https://www.spc.noaa.gov/products/md/md2317.html/20260921",
@@ -4189,7 +4188,8 @@
   "https://www.spc.noaa.gov/products/md/md0004.html/20270101",
   "https://www.spc.noaa.gov/products/md/md0005.html/20270101",
   "https://www.spc.noaa.gov/products/md/md0006.html/20270101",
-  "https://www.spc.noaa.gov/products/md/md0007.html/20270101"
+  "https://www.spc.noaa.gov/products/md/md0007.html/20270101",
+  "https://www.spc.noaa.gov/products/md/md0008.html/20270101"
  ],
  "apod_date": "2027-01-01",
  "station": {
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798838804.026922,
+  "last_obs_at": 1798838868.43811,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4213,16 +4213,16 @@
    "dewF": 46.6,
    "humidity": 99.0,
    "pressure_in": 30.27,
-   "wind_dir": "SSE",
+   "wind_dir": "S",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.01,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 15:25:34",
+   "obs_local": "2027-01-01 15:26:28",
    "tz": "CST",
-   "saved": 1798838804
+   "saved": 1798838868
   },
   "rain_last_wet": 1798838259
  },

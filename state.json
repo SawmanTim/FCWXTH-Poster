@@ -1206,7 +1206,6 @@
   "5a4d7f56e8198f32289a84a0ec8a6b73"
  ],
  "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml": [
-  "1ec4728418db6279d4f2a0143255f1d7",
   "331032a83523ee06727003db09ca1005",
   "eb997566823e6cd66f90df94b4229e6a",
   "654792f79561910d9dbc9628652bf684",
@@ -1605,7 +1604,8 @@
   "46fae5425348974d81843441c00b4b0a",
   "01d7b448e9f2d6b0cbd71daf048c02d3",
   "92ee75f1a966fc394d130f09f3210c8d",
-  "bde9e0d98332ed0045ef44a34a0a7887"
+  "bde9e0d98332ed0045ef44a34a0a7887",
+  "1ebe13d55d65e96b46b3b7e28c1f9fa3"
  ],
  "https://rss.app/feeds/hfPdH4pNvoCWmLsu.xml": [
   "76e6e3b05f1c1b151050f79a224be8e2",
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798837613.9958866,
+  "last_obs_at": 1798837682.0669594,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4212,19 +4212,19 @@
    "feels_label": "Feels Like",
    "dewF": 46.6,
    "humidity": 99.0,
-   "pressure_in": 30.27,
-   "wind_dir": "S",
+   "pressure_in": 30.26,
+   "wind_dir": "SSE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.01,
    "precip_accum": 0.01,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 15:05:46",
+   "obs_local": "2027-01-01 15:07:52",
    "tz": "CST",
-   "saved": 1798837613
+   "saved": 1798837682
   },
-  "rain_last_wet": 1798837613
+  "rain_last_wet": 1798837682
  },
  "community_alerts": [
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.01791a67b6d6e77940a2dd7ec7d49936c4f4fea2.001.1",

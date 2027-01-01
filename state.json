@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T15",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798837938.5222216,
+  "last_obs_at": 1798838002.830653,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4220,11 +4220,11 @@
    "precip_accum": 0.01,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 15:11:10",
+   "obs_local": "2027-01-01 15:12:04",
    "tz": "CST",
-   "saved": 1798837938
+   "saved": 1798838002
   },
-  "rain_last_wet": 1798837938
+  "rain_last_wet": 1798838002
  },
  "community_alerts": [
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.01791a67b6d6e77940a2dd7ec7d49936c4f4fea2.001.1",

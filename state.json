@@ -4196,12 +4196,12 @@
   "hilo_date": "2027-01-01",
   "hi": 63,
   "lo": 32,
-  "raining": false,
+  "raining": true,
   "heat": 0,
   "cold": 0,
   "card_hour": "2027-01-01T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798834815.292941,
+  "last_obs_at": 1798834879.5204172,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4213,17 +4213,18 @@
    "dewF": 47.0,
    "humidity": 99.0,
    "pressure_in": 30.27,
-   "wind_dir": "S",
+   "wind_dir": "SSE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
-   "precip_rate": 0.0,
-   "precip_accum": 0.0,
+   "precip_rate": 0.01,
+   "precip_accum": 0.01,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 14:18:58",
+   "obs_local": "2027-01-01 14:20:10",
    "tz": "CST",
-   "saved": 1798834815
-  }
+   "saved": 1798834879
+  },
+  "rain_last_wet": 1798834881
  },
  "community_alerts": [
   "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.01791a67b6d6e77940a2dd7ec7d49936c4f4fea2.001.1",

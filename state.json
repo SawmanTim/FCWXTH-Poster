@@ -3601,8 +3601,7 @@
    "temp": 55,
    "sun_date": "2026-12-31",
    "station_at": 1798808609,
-   "obs_at": 1798828200,
-   "station_id": "KMSL"
+   "obs_at": 1798828200
   }
  },
  "usgs_quakes": [
@@ -4201,7 +4200,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T12",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798830117.250183,
+  "last_obs_at": 1798830204.944639,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4210,19 +4209,19 @@
    "tempF": 53.1,
    "feelsF": 53.1,
    "feels_label": "Feels Like",
-   "dewF": 46.4,
-   "humidity": 78.0,
-   "pressure_in": 30.28,
-   "wind_dir": "NW",
+   "dewF": 46.8,
+   "humidity": 79.0,
+   "pressure_in": 30.29,
+   "wind_dir": "SW",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 13:01:52",
+   "obs_local": "2027-01-01 13:03:22",
    "tz": "CST",
-   "saved": 1798830117
+   "saved": 1798830204
   }
  },
  "community_alerts": [
@@ -4245,7 +4244,14 @@
  ],
  "usdm_checked": 1798829319,
  "source_health": {
-  "failing": {},
+  "failing": {
+   "NWS weather station for Franklin": {
+    "since": 1798830205,
+    "fails": 1,
+    "host": "api.weather.gov",
+    "last": 1798830205
+   }
+  },
   "alarms": {}
  }
 }

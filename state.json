@@ -4201,28 +4201,28 @@
   "cold": 0,
   "card_hour": "2027-01-01T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798851360.4715793,
+  "last_obs_at": 1798851426.2818615,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 44.2,
-   "feelsF": 44.2,
+   "tempF": 44.1,
+   "feelsF": 44.1,
    "feels_label": "Feels Like",
-   "dewF": 43.9,
+   "dewF": 43.8,
    "humidity": 99.0,
    "pressure_in": 30.27,
-   "wind_dir": "ENE",
+   "wind_dir": "NE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.01,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 18:55:53",
+   "obs_local": "2027-01-01 18:56:47",
    "tz": "CST",
-   "saved": 1798851360
+   "saved": 1798851426
   },
   "rain_last_wet": 1798838259
  },
@@ -4249,9 +4249,9 @@
   "failing": {
    "NASA Watch the Skies (meteors & fireballs)": {
     "since": 1798850182,
-    "fails": 19,
+    "fails": 20,
     "host": "www.nasa.gov",
-    "last": 1798851360
+    "last": 1798851426
    }
   },
   "alarms": {}

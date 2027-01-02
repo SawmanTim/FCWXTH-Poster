@@ -1206,7 +1206,6 @@
   "0a9248d5ff82d56dbd304030b109700c"
  ],
  "https://rss.app/feeds/8SPWQbJnOzYdaxTi.xml": [
-  "331032a83523ee06727003db09ca1005",
   "eb997566823e6cd66f90df94b4229e6a",
   "654792f79561910d9dbc9628652bf684",
   "717a28919de324d3a6b6a0d6d6dde653",
@@ -1605,7 +1604,8 @@
   "01d7b448e9f2d6b0cbd71daf048c02d3",
   "92ee75f1a966fc394d130f09f3210c8d",
   "bde9e0d98332ed0045ef44a34a0a7887",
-  "1ebe13d55d65e96b46b3b7e28c1f9fa3"
+  "1ebe13d55d65e96b46b3b7e28c1f9fa3",
+  "8caefa13dd16c11c6d1b037d494288f4"
  ],
  "https://rss.app/feeds/hfPdH4pNvoCWmLsu.xml": [
   "76e6e3b05f1c1b151050f79a224be8e2",
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798862661.2341506,
+  "last_obs_at": 1798862734.28085,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4213,16 +4213,16 @@
    "dewF": 46.1,
    "humidity": 97.0,
    "pressure_in": 30.25,
-   "wind_dir": "SSW",
+   "wind_dir": "ESE",
    "wind_mph": 0.0,
    "gust_mph": 2.0,
    "precip_rate": 0.0,
    "precip_accum": 0.01,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 22:04:17",
+   "obs_local": "2027-01-01 22:05:29",
    "tz": "CST",
-   "saved": 1798862661
+   "saved": 1798862734
   },
   "rain_last_wet": 1798838259
  },
@@ -4246,14 +4246,7 @@
  ],
  "usdm_checked": 1798861875,
  "source_health": {
-  "failing": {
-   "NASA Watch the Skies (meteors & fireballs)": {
-    "since": 1798862666,
-    "fails": 1,
-    "host": "www.nasa.gov",
-    "last": 1798862666
-   }
-  },
+  "failing": {},
   "alarms": {}
  }
 }

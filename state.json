@@ -3601,7 +3601,7 @@
    "temp": 48,
    "sun_date": "2027-01-01",
    "station_at": 1798830288,
-   "obs_at": 1798850400,
+   "obs_at": 1798851000,
    "station_id": "KMSL"
   }
  },
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798851946.6716206,
+  "last_obs_at": 1798852013.1982372,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4213,16 +4213,16 @@
    "dewF": 43.8,
    "humidity": 99.0,
    "pressure_in": 30.27,
-   "wind_dir": "ESE",
+   "wind_dir": "SE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.01,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 19:05:28",
+   "obs_local": "2027-01-01 19:06:41",
    "tz": "CST",
-   "saved": 1798851946
+   "saved": 1798852013
   },
   "rain_last_wet": 1798838259
  },
@@ -4249,9 +4249,9 @@
   "failing": {
    "NASA Watch the Skies (meteors & fireballs)": {
     "since": 1798851946,
-    "fails": 1,
+    "fails": 2,
     "host": "www.nasa.gov",
-    "last": 1798851946
+    "last": 1798852013
    }
   },
   "alarms": {}

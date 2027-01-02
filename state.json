@@ -3584,15 +3584,15 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "mostly cloudy",
-   "temp": 48,
+   "cond": "mostly clear",
+   "temp": 46,
    "sun_date": "2027-01-01",
    "held": {
     "temp_above:100": false,
     "temp_below:32": false,
     "temp_below:20": false
    },
-   "obs_at": 1798886100,
+   "obs_at": 1798887300,
    "station_at": 1798876359,
    "station_id": "KCRX"
   },
@@ -3601,7 +3601,7 @@
    "temp": 48,
    "sun_date": "2027-01-01",
    "station_at": 1798873537,
-   "obs_at": 1798887300,
+   "obs_at": 1798887900,
    "station_id": "KMSL"
   }
  },
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798889202.8276603,
+  "last_obs_at": 1798889267.7978725,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4222,7 +4222,7 @@
    "low_today": 50,
    "obs_local": "2027-01-02 05:26:30",
    "tz": "CST",
-   "saved": 1798889202
+   "saved": 1798889267
   },
   "rain_last_wet": 1798838259
  },

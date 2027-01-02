@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798862267.5590587,
+  "last_obs_at": 1798862332.4216187,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4222,7 +4222,7 @@
    "low_today": 32,
    "obs_local": "2027-01-01 21:57:41",
    "tz": "CST",
-   "saved": 1798862267
+   "saved": 1798862332
   },
   "rain_last_wet": 1798838259
  },
@@ -4246,14 +4246,7 @@
  ],
  "usdm_checked": 1798861875,
  "source_health": {
-  "failing": {
-   "NASA Watch the Skies (meteors & fireballs)": {
-    "since": 1798862201,
-    "fails": 2,
-    "host": "www.nasa.gov",
-    "last": 1798862267
-   }
-  },
+  "failing": {},
   "alarms": {}
  }
 }

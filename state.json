@@ -3723,7 +3723,7 @@
   "us7000u727",
   "us7000u7bn"
  ],
- "apod_fetch_ts": 1798867286.0792236,
+ "apod_fetch_ts": 1798870307.855964,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4191,7 +4191,7 @@
   "https://www.spc.noaa.gov/products/md/md0008.html/20270101",
   "https://www.spc.noaa.gov/products/md/md0009.html/20270102"
  ],
- "apod_date": "2027-01-01",
+ "apod_date": "2027-01-02",
  "station": {
   "hilo_date": "2027-01-02",
   "hi": 50,
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798870244.0634751,
+  "last_obs_at": 1798870307.6745744,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4213,16 +4213,16 @@
    "dewF": 47.3,
    "humidity": 89.0,
    "pressure_in": 30.22,
-   "wind_dir": "SE",
+   "wind_dir": "S",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 50,
    "low_today": 50,
-   "obs_local": "2027-01-02 00:09:25",
+   "obs_local": "2027-01-02 00:10:37",
    "tz": "CST",
-   "saved": 1798870244
+   "saved": 1798870307
   },
   "rain_last_wet": 1798838259
  },

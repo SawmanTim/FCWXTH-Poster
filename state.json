@@ -3723,7 +3723,7 @@
   "us7000u727",
   "us7000u7bn"
  ],
- "apod_fetch_ts": 1798846089.4784825,
+ "apod_fetch_ts": 1798849127.2477286,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798849062.4039483,
+  "last_obs_at": 1798849126.9663076,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4213,16 +4213,16 @@
    "dewF": 44.7,
    "humidity": 99.0,
    "pressure_in": 30.28,
-   "wind_dir": "SSE",
+   "wind_dir": "SE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.01,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 18:17:28",
+   "obs_local": "2027-01-01 18:18:40",
    "tz": "CST",
-   "saved": 1798849062
+   "saved": 1798849126
   },
   "rain_last_wet": 1798838259
  },
@@ -4249,9 +4249,9 @@
   "failing": {
    "NASA Watch the Skies (meteors & fireballs)": {
     "since": 1798847858,
-    "fails": 19,
+    "fails": 20,
     "host": "www.nasa.gov",
-    "last": 1798849062
+    "last": 1798849127
    }
   },
   "alarms": {}

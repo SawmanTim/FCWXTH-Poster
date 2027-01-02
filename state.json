@@ -3601,7 +3601,7 @@
    "temp": 48,
    "sun_date": "2027-01-01",
    "station_at": 1798830288,
-   "obs_at": 1798867800,
+   "obs_at": 1798869000,
    "station_id": "KMSL"
   }
  },
@@ -4201,28 +4201,28 @@
   "cold": 0,
   "card_hour": "2027-01-01T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798869923.0062478,
+  "last_obs_at": 1798869987.3665693,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
   ],
   "live": {
-   "tempF": 50.4,
-   "feelsF": 50.4,
+   "tempF": 50.5,
+   "feelsF": 50.5,
    "feels_label": "Feels Like",
-   "dewF": 47.0,
+   "dewF": 47.1,
    "humidity": 88.0,
    "pressure_in": 30.22,
-   "wind_dir": "SSE",
+   "wind_dir": "S",
    "wind_mph": 0.0,
-   "gust_mph": 0.0,
+   "gust_mph": 1.0,
    "precip_rate": 0.0,
    "precip_accum": 0.0,
    "high_today": 50,
    "low_today": 50,
-   "obs_local": "2027-01-02 00:03:59",
+   "obs_local": "2027-01-02 00:05:13",
    "tz": "CST",
-   "saved": 1798869923
+   "saved": 1798869987
   },
   "rain_last_wet": 1798838259
  },

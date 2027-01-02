@@ -3584,15 +3584,15 @@
  ],
  "wx": {
   "Paden": {
-   "cond": "cloudy",
-   "temp": 48,
+   "cond": "mostly cloudy",
+   "temp": 46,
    "sun_date": "2027-01-01",
    "held": {
     "temp_above:100": false,
     "temp_below:32": false,
     "temp_below:20": false
    },
-   "obs_at": 1798851300,
+   "obs_at": 1798852500,
    "station_at": 1798833120,
    "station_id": "KCRX"
   },
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T18",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798854115.701671,
+  "last_obs_at": 1798854181.3565016,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4213,16 +4213,16 @@
    "dewF": 45.7,
    "humidity": 99.0,
    "pressure_in": 30.26,
-   "wind_dir": "SE",
+   "wind_dir": "SSE",
    "wind_mph": 0.0,
    "gust_mph": 0.0,
    "precip_rate": 0.0,
    "precip_accum": 0.01,
    "high_today": 63,
    "low_today": 32,
-   "obs_local": "2027-01-01 19:41:47",
+   "obs_local": "2027-01-01 19:42:59",
    "tz": "CST",
-   "saved": 1798854115
+   "saved": 1798854181
   },
   "rain_last_wet": 1798838259
  },
@@ -4246,14 +4246,7 @@
  ],
  "usdm_checked": 1798851032,
  "source_health": {
-  "failing": {
-   "NASA Watch the Skies (meteors & fireballs)": {
-    "since": 1798853984,
-    "fails": 3,
-    "host": "www.nasa.gov",
-    "last": 1798854115
-   }
-  },
+  "failing": {},
   "alarms": {}
  }
 }

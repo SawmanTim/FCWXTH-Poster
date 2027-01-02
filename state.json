@@ -3593,7 +3593,7 @@
     "temp_below:20": false
    },
    "obs_at": 1798872900,
-   "station_at": 1798833120,
+   "station_at": 1798876359,
    "station_id": "KCRX"
   },
   "Franklin": {
@@ -3723,7 +3723,7 @@
   "us7000u727",
   "us7000u7bn"
  ],
- "apod_fetch_ts": 1798873344.0385957,
+ "apod_fetch_ts": 1798876360.0378382,
  "swpc": [
   "2026-06-03 14:52:28.343|A50F",
   "2026-06-14 08:30:13.163|A30F",
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798876294.918246,
+  "last_obs_at": 1798876359.8561473,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4220,9 +4220,9 @@
    "precip_accum": 0.0,
    "high_today": 51,
    "low_today": 50,
-   "obs_local": "2027-01-02 01:50:29",
+   "obs_local": "2027-01-02 01:52:35",
    "tz": "CST",
-   "saved": 1798876294
+   "saved": 1798876359
   },
   "rain_last_wet": 1798838259
  },
@@ -4244,7 +4244,7 @@
   "https://www.nasa.gov/?post_type=nasa-blog&p=1071281",
   "https://www.nasa.gov/?post_type=nasa-blog&p=1076942"
  ],
- "usdm_checked": 1798872753,
+ "usdm_checked": 1798876360,
  "source_health": {
   "failing": {},
   "alarms": {}

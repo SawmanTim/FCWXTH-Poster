@@ -3597,11 +3597,11 @@
    "station_id": "KCRX"
   },
   "Franklin": {
-   "cond": "cloudy",
-   "temp": 48,
+   "cond": "mostly cloudy",
+   "temp": 46,
    "sun_date": "2027-01-01",
    "station_at": 1798830288,
-   "obs_at": 1798869000,
+   "obs_at": 1798870500,
    "station_id": "KMSL"
   }
  },
@@ -4201,7 +4201,7 @@
   "cold": 0,
   "card_hour": "2027-01-01T21",
   "health_checked_at": 1788651127.9197035,
-  "last_obs_at": 1798871468.8850856,
+  "last_obs_at": 1798871532.9531515,
   "was_offline": false,
   "outage_starts": [
    1797618408.9762976
@@ -4220,9 +4220,9 @@
    "precip_accum": 0.0,
    "high_today": 51,
    "low_today": 50,
-   "obs_local": "2027-01-02 00:29:49",
+   "obs_local": "2027-01-02 00:31:01",
    "tz": "CST",
-   "saved": 1798871468
+   "saved": 1798871532
   },
   "rain_last_wet": 1798838259
  },
